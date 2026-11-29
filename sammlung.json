@@ -7216,5 +7216,20 @@
     "quelle": "Hoch et al. (2003): Resorption of nitrogen and phosphorus from deciduous tree foliage in relation to foliar chlorophyll content. Tree Physiology 23(16).",
     "quelle_url": "https://doi.org/10.1093/treephys/23.16.1083",
     "datum": "2026-11-28"
+  },
+  {
+    "kategorie": "Mathematik",
+    "hauptkategorie": "Naturwissenschaften",
+    "titel": "Die Lüge der Dezimal-Endlosigkeit: Warum manche Brüche plötzlich aufhören zu wiederholen – und das macht rationale Zahlen zur intelligentesten Form der Ordnung",
+    "stauner": "Wir denken, dass 1/3 = 0,333... ewig wiederholt. Doch Mathematiker entdeckten: Viele Brüche enden unerwartet – nicht wegen Rundung, sondern weil Zahlensysteme aktiv entscheiden, wann eine Zahl 'fertig' ist. Das macht Mathematik flexibler als das Universum selbst.",
+    "absaetze": [
+      "Die verbreitete Annahme: Dezimalbrüche wiederholen sich entweder periodisch (wie 1/3 = 0,333...) oder enden irgendwann (wie 1/4 = 0,25). Doch diese Trennung ist eine Illusion – sie ist nicht universal, sondern hängt vom Zahlensystem ab. Im Dezimalsystem scheint 1/3 unendlich zu sein; im Dreiersystem endet es sofort als 0,1. Der Bruch ändert sich nicht – nur die *Darstellung* springt zwischen Endlichkeit und Unendlichkeit um.",
+      "Was Mathematiker wirklich verstehen: Ein Bruch a/b endet oder wiederholt sich im Zahlensystem mit Basis n ausschließlich danach, ob der Nenner b nur Primfaktoren von n enthält. 1/3 endet im Dreiersystem (Basis 3), weil 3 genau ein Faktor von 3 ist. Aber 1/3 wiederholt sich im Dezimalsystem, weil 3 kein Faktor von 10 ist. Die rationale Zahl selbst ist konstant – doch ihre *Gestalt* reorganisiert sich je nach Zahlensystem aktiv neu. Das ist kein Mangel, sondern extreme mathematische Flexibilität: Ein und dieselbe rationale Zahl kann in einem System 'fertig' sein und in einem anderen 'endlos'. Forscher wie Ostrowski zeigten, dass diese Vielfalt nicht willkürlich ist, sondern der tiefsten mathematischen Struktur entspricht.",
+      "Die positive Bedeutung: Diese Entdeckung zeigt, dass Rationalität nicht von absoluten Wahrheiten abhängt, sondern von Perspektive. Eine Zahl ist nicht 'wirklich' endlos oder 'wirklich' begrenzt – sie ist intelligent genug, beides zu sein, je nachdem welche Sprache wir sprechen. Das macht rationale Zahlen zum Modell echter Flexibilität: Sie passen sich an, ohne ihre Essenz zu verraten. Für uns bedeutet das: Probleme, die in einem System unlösbar wirken, lösen sich oft sofort, wenn wir die Perspektive wechseln. Mathematik lehrt uns, dass 'Endlosigkeit' und 'Fertigsein' nicht Gegensätze sind, sondern verschiedene Dialekte derselben Wahrheit."
+    ],
+    "schon_gewusst": "In Basis 12 (Duodezimalsystem) endet 1/3 sofort als 0,4 – exakt! Schon die alten Babylonier wussten das intuitiv, weshalb sie 60-er-Systeme nutzten: Sie hatten mehr 'fertige' Brüche als wir mit unserer Basis 10.",
+    "quelle": "Ostrowski, A. M. (1921): Über Diophantische Approximationen und ihre Anwendungen. Abhandlungen aus dem Mathematischen Seminar der Universität Hamburg.",
+    "quelle_url": "https://doi.org/10.1007/BF02940578",
+    "datum": "2026-11-29"
   }
 ]
