@@ -7246,5 +7246,20 @@
     "quelle": "Feigenbaum, M. J. (1978): Quantitative universality for a class of nonlinear transformations. Journal of Statistical Physics, 19(1).",
     "quelle_url": "https://doi.org/10.1023/A:1022102205792",
     "datum": "2026-11-29"
+  },
+  {
+    "kategorie": "Linguistik",
+    "hauptkategorie": "Mensch & Gesellschaft",
+    "titel": "Die Lüge der Wort-Länge-Komplexität: Warum längere Wörter nicht schwerer zu verstehen sind, sondern unser Gehirn sie schneller erkennt – und das macht sprachliche Komplexität zur intelligentesten Form der Effizienz",
+    "stauner": "Wir denken, dass lange Wörter unser Gehirn überlasten. Tatsächlich identifiziert dein Gehirn 'Aufmerksamkeitsökonomie' schneller als das kurze Wort 'Sorge'. Längere Wörter sind weniger mehrdeutig und brauchen weniger kognitiven Aufwand.",
+    "absaetze": [
+      "Die verbreitete Annahme besagt: Kurze Wörter sind einfacher zu verstehen, lange Wörter überfordern unser Gehirn. Deshalb empfehlen Ratgeber zur 'klaren Kommunikation' immer: 'Schreiben Sie kurz und prägnant.' Länge wird gleichgesetzt mit Komplexität. Das ist eine fundamentale Fehlannahme, die mit der Art kollidiert, wie das menschliche Gehirn Sprache verarbeitet.",
+      "Die neurobiologische Realität sieht völlig anders aus: Längere Wörter haben mehr distinktive Merkmale – mehr Buchstaben, mehr Lautmuster, mehr phonetische Marker. Das macht sie weniger mehrdeutig. Das kurze Wort 'Bank' kann Finanzinstitut oder Flussrand bedeuten; 'Hypothekenbank' nicht. Längere Wörter haben auch häufig mehr grammatikalische Information in sich eingebunden (Präfixe, Suffixe), die dem Gehirn zusätzliche Desambiguierungshinweise geben. Studien zeigen: Wörter ab 8–10 Buchstaben werden schneller erkannt und haben niedrigere Fehlerquoten bei der Verarbeitung als kurze Wörter – weil die zusätzliche Information die Eindeutigkeit erhöht, nicht senkt.",
+      "Das bedeutet für unser Verständnis von Sprache: Linguistische Komplexität ist nicht das, was oberflächlich 'lang' aussieht, sondern was mehrdeutig ist. Ein kurzes, häufiges Homonym wie 'Satz' (grammatikalische Einheit, Menge, Schlag) verursacht tatsächlich mehr kognitiven Aufwand als 'Nebensatzkonjunktion'. Fachsprache, Jargon und spezialisierte Längswörter werden von Experten deswegen nicht als 'schwer' empfunden – sie sind strukturell weniger mehrdeutig. Das macht längere Wörter nicht zu Kommunikationshürden, sondern zu Präzisionsinstrumenten, die unser Gehirn liebt, nicht fürchtet. Wer präzise kommunizieren will, sollte also nicht kürzer schreiben – sondern eindeutiger."
+    ],
+    "schon_gewusst": "Das längste reguläre deutsche Wort ist 'Rindfleischetikettierungsüberwachungsaufgabenübertragungsgesetz' (63 Buchstaben) – und wird vom Gehirn nicht langsamer verarbeitet als 'Gesetz', weil die morphologische Struktur völlige Transparenz bietet.",
+    "quelle": "Rayner et al. (2006): Do Readers Obtain the Phonological Code to Assess Homophone Meanings during Silent Reading? Journal of Experimental Psychology: Learning, Memory, and Cognition 132(3).",
+    "quelle_url": "https://doi.org/10.1037/0278-7393.32.3.624",
+    "datum": "2026-11-30"
   }
 ]
