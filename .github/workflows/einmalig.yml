@@ -1,0 +1,261 @@
+# Einmalig: Quellen-Links reparieren und alle Geschichten ins Englische übersetzen.
+#
+# 1. Quellen (kostenlos, ohne Konto): Jede Quelle wird bei Crossref abgeglichen, dem Verzeichnis,
+#    in dem Verlage ihre Fachartikel registrieren. Es wird keine Geschichte ausgeblendet.
+#    - DOI passt zur angegebenen Quelle               → Link bleibt
+#    - DOI falsch oder fehlt, Crossref findet das Paper → Link zeigt auf die richtige DOI
+#    - nichts eindeutig gefunden                       → Link öffnet eine Google-Scholar-Suche
+#    Der angezeigte Quellentext bleibt immer gleich. Ergebnis: quellen.json
+# 2. Übersetzung (nur mit Secret DEEPL_KEY): ganze Geschichten, in der Reihenfolge, in der sie
+#    ab heute im Kreislauf drankommen. Fertige Übersetzungen werden nie erneut gesendet.
+#    Ist das Kontingent aufgebraucht, bleiben die restlichen (spätesten) Geschichten deutsch.
+#
+# Ablage: .github/workflows/einmalig.yml → Actions → "Einmalig: Quellen + Übersetzung" → Run workflow.
+# Danach Datei und Secret wieder löschen.
+
+name: "Einmalig: Quellen + Übersetzung"
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'Max. Zeichen an DeepL'
+        default: '950000'
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Quellen abgleichen
+        run: |
+          python3 - <<'PY'
+          import json, os, re, time, urllib.parse, urllib.request, urllib.error
+
+          UA = {'User-Agent': 'hirnholz-source-check/1.0 (https://hirnholz.cnud.me)'}
+          stories = json.load(open('sammlung.json', encoding='utf-8'))
+          # hand-corrected versions replace the original fields, exactly like on the website
+          fixes = json.load(open('korrekturen.json', encoding='utf-8')) if os.path.exists('korrekturen.json') else {}
+          stories = [{**s, **fixes.get(str(i), {})} if s else s for i, s in enumerate(stories, 1)]
+
+          def get(url):
+              for attempt in range(4):
+                  try:
+                      with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
+                          return json.load(r)
+                  except urllib.error.HTTPError as e:
+                      if e.code == 404:
+                          return None
+                      if e.code in (429, 500, 502, 503, 504):
+                          time.sleep(2 * 2 ** attempt)
+                          continue
+                      return None
+                  except (urllib.error.URLError, TimeoutError, ValueError):
+                      time.sleep(2 * 2 ** attempt)
+              return None
+
+          def words(s):
+              s = re.sub(r'<[^>]+>', ' ', s or '').lower()
+              return [w for w in re.findall(r'[a-zäöüß0-9]+', s) if len(w) >= 4]
+
+          def share(a, b):
+              # how many of a's words appear in b
+              a, b = words(a), set(words(b))
+              return sum(w in b for w in a) / len(a) if a else 0.0
+
+          # "Ley RE et al. (2006): Ecological and evolutionary forces … Cell 124(4)." → title, year, author
+          def parse(q):
+              m = re.search(r'\((\d{4})[a-z]?\)\s*[:.,–-]?\s*(.+)', q or '')
+              if not m:
+                  return None, None, None
+              title = re.split(r'(?<=[.?!])\s+', m.group(2))[0].rstrip('.')
+              author = re.match(r"\s*([A-ZÄÖÜ][\w'’-]+)", q)
+              return title, int(m.group(1)), author.group(1) if author else ''
+
+          # same rule as scholarUrl() in stauner.js: exact title in quotes plus first author
+          def scholar(q, fallback):
+              title, year, author = parse(q)
+              if title and len(title.split()) >= 4:
+                  query = f'"{title}" {author}'.strip()
+              else:
+                  query = ' '.join((q or fallback).split()[:32])
+              return 'https://scholar.google.com/scholar?q=' + urllib.parse.quote(query)
+
+          def search_crossref(q):
+              title, year, _ = parse(q)
+              res = get('https://api.crossref.org/works?rows=5&select=DOI,title,issued&query.bibliographic='
+                        + urllib.parse.quote(q))
+              for item in ((res or {}).get('message') or {}).get('items') or []:
+                  t = ' '.join(item.get('title') or [])
+                  base = title or q
+                  y = ((item.get('issued') or {}).get('date-parts') or [[None]])[0][0]
+                  if len(words(t)) >= 3 and share(t, base) >= .75 and share(base, t) >= .6 \
+                          and (not year or not y or abs(y - year) <= 1):
+                      return item['DOI'], t
+              return None, None
+
+          result, counts = {}, {}
+          for nr, s in enumerate(stories, 1):
+              if not s or not s.get('titel'):
+                  continue
+              q, url = s.get('quelle') or '', s.get('quelle_url') or ''
+              m = re.search(r'doi\.org/(10\.\S+)', url)
+              entry = None
+              if m:
+                  doi = m.group(1).rstrip('.,;)')
+                  meta = get('https://api.crossref.org/works/' + urllib.parse.quote(doi, safe='/'))
+                  if meta:
+                      t = ' '.join(meta['message'].get('title') or [])
+                      if len(words(t)) < 3 or share(t, q) >= .5:
+                          entry = {'status': 'ok'}
+                  elif (get('https://doi.org/api/handles/' + urllib.parse.quote(doi, safe='/')) or {}).get('responseCode') == 1:
+                      entry = {'status': 'ok'}  # exists outside Crossref (e.g. DataCite), titles can't be compared
+              elif url and urllib.parse.urlparse(url).path.strip('/'):
+                  entry = {'status': 'ok'}  # a specific non-DOI page, left as it is
+              if entry is None:
+                  doi, t = search_crossref(q) if q else (None, None)
+                  if doi:
+                      entry = {'status': 'repariert', 'url': 'https://doi.org/' + doi, 'gefunden': t}
+                  else:
+                      entry = {'status': 'suche', 'url': scholar(q, s['titel'])}
+              result[str(nr)] = entry
+              counts[entry['status']] = counts.get(entry['status'], 0) + 1
+              time.sleep(0.12)
+
+          with open('quellen.json', 'w', encoding='utf-8') as f:
+              json.dump(result, f, ensure_ascii=False, indent=2)
+              f.write('\n')
+
+          total = sum(counts.values()) or 1
+          wrong = total - counts.get('ok', 0)
+          print('Ergebnis:', counts)
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
+              f.write('## Quellen\n\n')
+              f.write(f'{total} geprüft · **{counts.get("ok", 0)} korrekt** · '
+                      f'{counts.get("repariert", 0)} repariert · {counts.get("suche", 0)} auf Suche umgestellt · '
+                      f'Fehlerquote {wrong / total:.0%}\n\n')
+              f.write('| Nr. | Status | Angegebene Quelle | Gefunden |\n|---|---|---|---|\n')
+              for nr, r in result.items():
+                  if r['status'] != 'ok':
+                      q = (stories[int(nr) - 1].get('quelle') or '').replace('|', '/')[:120]
+                      f.write(f"| {nr} | {r['status']} | {q} | {(r.get('gefunden') or '–').replace('|', '/')[:120]} |\n")
+          PY
+
+      - name: Übersetzen (nur mit DEEPL_KEY)
+        env:
+          DEEPL_KEY: ${{ secrets.DEEPL_KEY }}
+          CHAR_LIMIT: ${{ inputs.limit }}
+        run: |
+          if [ -z "$DEEPL_KEY" ]; then echo "Kein DEEPL_KEY gesetzt, Übersetzung übersprungen."; exit 0; fi
+          python3 - <<'PY'
+          import datetime, json, os, re, time, urllib.request, urllib.error
+
+          KEY = os.environ['DEEPL_KEY'].strip()
+          HOST = 'api-free.deepl.com' if KEY.endswith(':fx') else 'api.deepl.com'
+          LIMIT = int(os.environ.get('CHAR_LIMIT') or 950000)
+
+          class QuotaReached(Exception):
+              pass
+
+          # read the cycle settings from stauner.js, so the order matches the website exactly
+          js = open('stauner.js', encoding='utf-8').read()
+          block = re.search(r'hidden:\s*\{(.*?)\n  \}', js, re.S).group(1)
+          hidden = {int(n) for n in re.findall(r"(\d+):\s*'", block)}
+          stride = int(re.search(r'stride:\s*(\d+)', js).group(1))
+          start = datetime.date.fromisoformat(re.search(r"start:\s*'([\d-]+)'", js).group(1))
+          only_checked = re.search(r'onlyChecked:\s*true', js) is not None
+          kept = {int(n) for n in re.findall(r'\d+', re.search(r'kept:\s*\[(.*?)\]', js, re.S).group(1))}
+
+          stories = json.load(open('sammlung.json', encoding='utf-8'))
+          fixes = json.load(open('korrekturen.json', encoding='utf-8')) if os.path.exists('korrekturen.json') else {}
+          stories = [{**s, **fixes.get(str(i), {})} if s else s for i, s in enumerate(stories, 1)]
+          total = len(stories)
+          # same rule as the website: archived stories are not translated
+          order = [n for n in ((p * stride) % total + 1 for p in range(total))
+                   if n not in hidden and (stories[n - 1] or {}).get('titel')
+                   and (not only_checked or str(n) in fixes or n in kept)]
+          today = (datetime.date.today() - start).days % len(order)
+          order = order[today:] + order[:today]  # today's story first, then tomorrow's, …
+
+          try:
+              en = json.load(open('sammlung_en.json', encoding='utf-8'))
+          except FileNotFoundError:
+              en = {}
+
+          def translate(texts):
+              body = json.dumps({'text': texts, 'source_lang': 'DE', 'target_lang': 'EN-US',
+                                 'preserve_formatting': True}).encode()
+              req = urllib.request.Request(f'https://{HOST}/v2/translate', data=body, headers={
+                  'Authorization': f'DeepL-Auth-Key {KEY}', 'Content-Type': 'application/json'})
+              for attempt in range(5):
+                  try:
+                      with urllib.request.urlopen(req, timeout=60) as r:
+                          return [t['text'] for t in json.load(r)['translations']]
+                  except urllib.error.HTTPError as e:
+                      if e.code == 456:
+                          raise QuotaReached()
+                      if e.code in (429, 500, 502, 503, 504):
+                          time.sleep(3 * 2 ** attempt)
+                          continue
+                      raise
+              raise RuntimeError('DeepL antwortet nicht')
+
+          def save():
+              ordered = {k: en[k] for k in sorted(en, key=int)}
+              with open('sammlung_en.json', 'w', encoding='utf-8') as f:
+                  json.dump(ordered, f, ensure_ascii=False, indent=2)
+                  f.write('\n')
+
+          todo = [n for n in order if str(n) not in en]
+          print(f'{len(todo)} von {len(order)} Geschichten noch ohne Englisch, Limit {LIMIT:,} Zeichen')
+          used = done = 0
+          try:
+              for i in todo:
+                  s = stories[i - 1]
+                  fields = [s['titel'], s.get('stauner', ''), s.get('schon_gewusst', '')] + list(s.get('absaetze') or [])
+                  size = sum(len(t) for t in fields)
+                  if used + size > LIMIT:
+                      print(f'Stopp vor Nr. {i}: Zeichenlimit erreicht')
+                      break
+                  filled = [n for n, t in enumerate(fields) if t.strip()]
+                  try:
+                      out = translate([fields[n] for n in filled])
+                  except QuotaReached:
+                      print(f'Stopp vor Nr. {i}: DeepL-Kontingent aufgebraucht')
+                      break
+                  result = [''] * len(fields)
+                  for n, t in zip(filled, out):
+                      result[n] = t
+                  # same title pattern as the hand-made translations
+                  result[0] = re.sub(r'^The (lie|lies) (of|about) ', 'The myth of ', result[0])
+                  en[str(i)] = {'titel': result[0], 'stauner': result[1],
+                                'absaetze': result[3:], 'schon_gewusst': result[2]}
+                  used += size
+                  done += 1
+                  if done % 20 == 0:
+                      save()
+                      print(f'{done} fertig, {used:,} Zeichen')
+          finally:
+              # whatever happens, keep every translation that was paid for
+              save()
+              rest = len(todo) - done
+              print(f'Fertig: {done} übersetzt, {used:,} Zeichen, {rest} bleiben deutsch')
+              with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
+                  f.write(f'\n## Übersetzung\n\n{done} Geschichten übersetzt ({used:,} Zeichen). '
+                          f'{len(order) - rest} von {len(order)} sind jetzt auf Englisch'
+                          + (f'; die letzten {rest} im Kreislauf bleiben vorerst deutsch.\n' if rest else '.\n'))
+          PY
+
+      - name: Ergebnis speichern
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -f quellen.json ] && git add quellen.json
+          [ -f sammlung_en.json ] && git add sammlung_en.json
+          git diff --cached --quiet || git commit -m "Quellen-Links und Übersetzungen"
+          git push
