@@ -1,12 +1,11 @@
 {
   "1": {
-    "status": "suche",
-    "url": "https://scholar.google.com/scholar?q=%22in%20%27Conservation%20Biology%27%3B%20Vera%2C%20F.W.M%22%20Kuemmerle"
+    "status": "repariert",
+    "url": "https://doi.org/10.1111/j.1365-2745.2004.00964.x"
   },
   "2": {
     "status": "repariert",
-    "url": "https://doi.org/10.1121/1.4786172",
-    "gefunden": "Listening to fish: Applications of passive acoustics to fisheries"
+    "url": "https://doi.org/10.1577/1548-8446(2006)31[433:LTF]2.0.CO;2"
   },
   "3": {
     "status": "repariert",
@@ -109,13 +108,11 @@
   },
   "30": {
     "status": "repariert",
-    "url": "https://doi.org/10.1098/rspb.2022.0538/v1/review1",
-    "gefunden": "Review for \"Extensive polyploid clonality was a successful strategy for seagrass to expand into a newly submerged environment\""
+    "url": "https://doi.org/10.1098/rspb.2022.0538"
   },
   "31": {
-    "status": "repariert",
-    "url": "https://doi.org/10.2501/s0265048709200862",
-    "gefunden": "Predictably Irrational: The Hidden Forces That Shape Our Decisions Dan Ariely (2009)"
+    "status": "suche",
+    "url": "https://scholar.google.com/scholar?q=%22Predictably%20Irrational%22%20Ariely"
   },
   "32": {
     "status": "ok"
@@ -514,9 +511,8 @@
     "url": "https://scholar.google.com/scholar?q=%22On%20Chloroform%20and%20Other%20Anaesthetics%22%20Snow"
   },
   "134": {
-    "status": "repariert",
-    "url": "https://doi.org/10.1353/pbm.1987.0060",
-    "gefunden": "Great and Desperate Cures: The Rise and Decline of Psychosurgery and Other Radical Treatments for Mental Illness by Elliot S. Valenstein (review)"
+    "status": "suche",
+    "url": "https://scholar.google.com/scholar?q=%22Great%20and%20Desperate%20Cures%22%20Valenstein"
   },
   "135": {
     "status": "ok"
@@ -617,9 +613,8 @@
     "url": "https://scholar.google.com/scholar?q=%22Catecholaminergic%20Dysfunction%20in%20Attention-Deficit/Hyperactivity%20Disorder%3A%20An%20Update%22%20Thome"
   },
   "161": {
-    "status": "repariert",
-    "url": "https://doi.org/10.1007/s10745-006-9075-4",
-    "gefunden": "M. Kat Anderson: Tending the Wild: Native American Knowledge and the Management of California’s Natural Resources"
+    "status": "suche",
+    "url": "https://scholar.google.com/scholar?q=%22Tending%20the%20Wild%22%20Anderson"
   },
   "162": {
     "status": "suche",
@@ -663,9 +658,8 @@
     "url": "https://scholar.google.com/scholar?q=%22Polyhydroxyalkanoates%3A%20Formation%2C%20Structure%2C%20Properties%20and%20Applications%22%20Obruca"
   },
   "173": {
-    "status": "repariert",
-    "url": "https://doi.org/10.1119/1.19544",
-    "gefunden": "<i>Quantum Chaos: An Introduction</i>"
+    "status": "suche",
+    "url": "https://scholar.google.com/scholar?q=%22Quantum%20Chaos%3A%20An%20Introduction%22%20St%C3%B6ckmann"
   },
   "174": {
     "status": "repariert",
@@ -1274,7 +1268,7 @@
   "325": {
     "status": "repariert",
     "url": "https://doi.org/10.1117/12.152707",
-    "gefunden": "&lt;title&gt;Void-and-cluster method for dither array generation&lt;/title&gt;"
+    "gefunden": "&amp;lt;title&amp;gt;Void-and-cluster method for dither array generation&amp;lt;/title&amp;gt;"
   },
   "326": {
     "status": "ok"
@@ -1415,9 +1409,8 @@
     "status": "ok"
   },
   "361": {
-    "status": "repariert",
-    "url": "https://doi.org/10.1016/0032-0633(91)90047-e",
-    "gefunden": "Comets: A Chronological History of Observation, Science, Myth and Folklore"
+    "status": "suche",
+    "url": "https://scholar.google.com/scholar?q=%22Comets%3A%20A%20Chronological%20History%20of%20Observation%22%20Yeomans"
   },
   "362": {
     "status": "ok"
@@ -1438,9 +1431,8 @@
     "status": "ok"
   },
   "367": {
-    "status": "repariert",
-    "url": "https://doi.org/10.26498/zrgra-2017-1340124",
-    "gefunden": "Roman London’s first voices: writing tablets from the Bloomberg excavations, 2010−14, hg. von Roger S.O. Tomlin"
+    "status": "suche",
+    "url": "https://scholar.google.com/scholar?q=%22Roman%20London%27s%20First%20Voices%22%20Tomlin"
   },
   "368": {
     "status": "suche",
@@ -1558,8 +1550,7 @@
   },
   "397": {
     "status": "repariert",
-    "url": "https://doi.org/10.1037/e502412013-138",
-    "gefunden": "Thinking in a Foreign Tongue Reduces Decision Biases"
+    "url": "https://doi.org/10.1177/0956797611432178"
   },
   "398": {
     "status": "repariert",
@@ -1882,18 +1873,16 @@
     "status": "ok"
   },
   "480": {
-    "status": "repariert",
-    "url": "https://doi.org/10.5860/choice.32-0111",
-    "gefunden": "Fatal words: communication clashes and aircraft crashes"
+    "status": "suche",
+    "url": "https://scholar.google.com/scholar?q=%22Fatal%20Words%3A%20Communication%20Clashes%20and%20Aircraft%20Crashes%22%20Cushing"
   },
   "481": {
     "status": "suche",
     "url": "https://scholar.google.com/scholar?q=%22Shell%20and%20bone%20dental%20implants%20from%20Southeast%20Asia%3A%20Bioarchaeological%20evidence%20of%20prehistoric%20implantology%22%20Freyne"
   },
   "482": {
-    "status": "repariert",
-    "url": "https://doi.org/10.2307/2801305",
-    "gefunden": "Experimental Determination of Stone Tool Uses: A Microwear Analysis."
+    "status": "suche",
+    "url": "https://scholar.google.com/scholar?q=%22Experimental%20Determination%20of%20Stone%20Tool%20Uses%22%20Keeley"
   },
   "483": {
     "status": "suche",

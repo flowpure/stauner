@@ -71,7 +71,7 @@ const I18N = {
     locale: 'de-DE', brand: 'Hirnholz', daily: 'Der tägliche Stauner', dailySub: 'Jeden Tag eine neue Geschichte.',
     navToday: 'Heute', navCollection: 'Sammlung', navTime: 'Zeitsprung', nr: 'Nr.',
     wonderTag: 'Das Staunen des Tages', didYouKnow: 'Schon gewusst?', source: 'Quelle', sourceSearch: 'Auf Google Scholar suchen',
-    disclaimer: 'KI-generiert und ausgewählt, nicht redaktionell geprüft. Fakten können Fehler enthalten. Prüf die Quelle, bevor du es weitererzählst.',
+    disclaimer: 'Mit KI entworfen, danach Geschichte für Geschichte überarbeitet: Erfundene Studien und Zahlen wurden ersetzt, jede Geschichte verweist auf veröffentlichte Forschung. Fehler bleiben möglich, die Quelle hilft beim Nachprüfen.',
     toCollection: 'Zur Sammlung', random: 'Zufällige Geschichte', todayStory: 'Heutige Geschichte',
     fromCollection: 'Aus der Sammlung', readingArchive: 'Du liest eine Geschichte aus der Sammlung.', toToday: 'Zur heutigen →',
     notTranslated: '', loading: 'Wird geladen …', error: 'Die Geschichte konnte nicht geladen werden.',
@@ -86,7 +86,7 @@ const I18N = {
     locale: 'en-US', brand: 'BrainGrain', daily: 'The Daily Wonder', dailySub: 'A new story every day.',
     navToday: 'Today', navCollection: 'Collection', navTime: 'Time Leap', nr: 'No.',
     wonderTag: "Today's wonder", didYouKnow: 'Did you know?', source: 'Source', sourceSearch: 'Search on Google Scholar',
-    disclaimer: 'Generated and selected with AI, not professionally fact-checked. Facts may contain errors, so check the source before you pass it on.',
+    disclaimer: 'Drafted with AI, then revised story by story: invented studies and numbers were replaced, and every story points to published research. Mistakes are still possible, and the source is there so you can check.',
     toCollection: 'Browse the collection', random: 'Random story', todayStory: "Today's story",
     fromCollection: 'From the collection', readingArchive: "You're reading a story from the collection.", toToday: "Today's story →",
     notTranslated: 'This story is only available in German so far.', loading: 'Loading …', error: "The story couldn't be loaded.",
@@ -150,9 +150,18 @@ async function loadStories() {
     if (!s || !s.titel || STAUNER.hidden[nr]) return;
     if (STAUNER.onlyChecked && !fixes[nr] && !STAUNER.kept.includes(nr)) return;
     const fixed = checked[nr] && checked[nr].url;
-    stories.push({ ...s, nr, quelle_url: fixed || s.quelle_url, area: AREA_OF[s.kategorie] || 'Mensch & Gesellschaft', en: en[nr] || null });
+    // an "en" block in korrekturen.json replaces the DeepL text (for stories corrected after translation)
+    const english = (fixes[nr] && fixes[nr].en) || en[nr];
+    if (english) english.titel = enTitle(english.titel);
+    stories.push({ ...s, nr, quelle_url: fixed || s.quelle_url, area: AREA_OF[s.kategorie] || 'Mensch & Gesellschaft', en: english || null });
   });
   return { stories, total: all.length };
+}
+
+// DeepL renders "Die Lüge vom …" in several ways; the English series title is always "The Myth of …"
+function enTitle(t) {
+  return (t || '').replace(/^The (lies?|deception|illusion|myth) (of|about|that|behind) /i, (m, w, prep) =>
+    'The Myth ' + (/that/i.test(prep) ? 'that ' : 'of '));
 }
 
 // The story in the current language. fallback = English was asked for but isn't there yet.

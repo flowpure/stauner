@@ -1,354 +1,224 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-look="holz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Der tägliche Zeitsprung · Hirnholz</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="description" content="Was heute vor Jahren geschah. Jeden Tag ein Ereignis aus der Wikipedia.">
+<link rel="stylesheet" href="stauner.css">
 <style>
-  :root {
-    --paper:#f0ebe0;--paper-2:#e6e0d2;--paper-3:#d8d0c0;
-    --ink:#1a1814;--ink-2:#2c2820;--ink-3:#48443a;
-    --muted:#7e7868;--rule:#c4bfb0;
-    --accent:#6e6254;--accent-2:#524e42;--accent-3:#9a9080;--accent-pale:#ddd8cc;
-    --serif:'Playfair Display',Georgia,serif;
-    --body:'Source Serif 4',Georgia,serif;
-    --sans:'DM Sans',system-ui,sans-serif;
-  }
-  @media(prefers-color-scheme:dark){
-    :root{
-      --paper:#1c1a16;--paper-2:#242018;--paper-3:#2c2820;
-      --ink:#eee8d8;--ink-2:#d4cebb;--ink-3:#a8a494;
-      --muted:#807c6e;--rule:#383428;--accent-pale:#2a2820;
-    }
-  }
-  [data-theme="dark"]{
-    --paper:#1c1a16;--paper-2:#242018;--paper-3:#2c2820;
-    --ink:#eee8d8;--ink-2:#d4cebb;--ink-3:#a8a494;
-    --muted:#807c6e;--rule:#383428;--accent-pale:#2a2820;
-  }
-  [data-theme="light"]{
-    --paper:#f0ebe0;--paper-2:#e6e0d2;--paper-3:#d8d0c0;
-    --ink:#1a1814;--ink-2:#2c2820;--ink-3:#48443a;
-    --muted:#7e7868;--rule:#c4bfb0;--accent-pale:#ddd8cc;
-  }
-  :root {
-    --space-xs:clamp(.5rem,1.5vw,.75rem);
-    --space-s:clamp(.75rem,2vw,1.25rem);
-    --space-m:clamp(1rem,3vw,2rem);
-    --space-l:clamp(1.5rem,4vw,3.5rem);
-    --space-xl:clamp(2rem,6vw,7rem);
-    --pad-x:clamp(1rem,5vw,2rem);
-    --max-w:960px;
-    --max-text:720px;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{font-size:clamp(15px,1.4vw,18px)}
-  body{background:var(--paper);color:var(--ink);font-family:var(--body);min-height:100vh}
-
-  .masthead{background:#161614;position:relative;overflow:hidden}
-  .masthead-texture{position:absolute;right:-4%;top:50%;transform:translateY(-50%);width:clamp(150px,40vw,440px);opacity:.15;pointer-events:none;user-select:none;mix-blend-mode:screen;filter:blur(.15px)}
-  @media(max-width:540px){.masthead-texture{opacity:.04;width:clamp(110px,32vw,220px)}}
-  .masthead-inner{max-width:var(--max-w);margin:0 auto;padding:var(--space-m) var(--pad-x) var(--space-s);position:relative;z-index:1}
-  .m-top{display:flex;justify-content:space-between;align-items:center;gap:var(--space-s);margin-bottom:var(--space-s);padding-bottom:var(--space-xs);border-bottom:1px solid rgba(255,255,255,0.1);flex-wrap:wrap}
-  .m-tag{font-family:var(--sans);font-size:clamp(.55rem,.8vw,.7rem);font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#9a9080;text-decoration:none}
-  .m-date-top{font-family:var(--sans);font-size:clamp(.55rem,.8vw,.7rem);letter-spacing:.1em;color:rgba(255,255,255,0.5)}
-  .m-title-row{display:flex;align-items:baseline;gap:var(--space-s);flex-wrap:wrap}
-  .m-title{font-family:var(--serif);font-size:clamp(2rem,7vw,5.8rem);font-weight:900;line-height:.9;letter-spacing:-.02em;color:#eee8d8;flex-shrink:0}
-  .m-title-accent{color:#9a9080;font-style:italic}
-  .m-tagline{font-family:var(--body);font-style:italic;font-size:clamp(.8rem,1.2vw,1rem);color:rgba(255,255,255,0.5);line-height:1.4;max-width:300px;align-self:flex-end;padding-bottom:.2rem}
-  .switch-btn{font-size:.8rem;background:rgba(255,255,255,0.88);border:none;color:#161614;width:2rem;height:2rem;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0;line-height:1}
-  .switch-btn:hover{background:#fff;transform:scale(1.05)}
-
-  .band{background:#524e42;padding:clamp(.35rem,.8vw,.6rem) 0}
-  .band-inner{max-width:var(--max-w);margin:0 auto;padding:0 var(--pad-x);display:flex;justify-content:space-between;align-items:center;gap:var(--space-s);flex-wrap:wrap}
-  .band-motto{font-family:var(--sans);font-size:clamp(.55rem,.8vw,.65rem);font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,0.78)}
-  .band-date{font-family:var(--sans);font-size:clamp(.55rem,.8vw,.65rem);color:rgba(255,255,255,0.5);letter-spacing:.08em}
-
-  .main{max-width:var(--max-w);margin:0 auto;padding:var(--space-l) var(--pad-x) var(--space-xl)}
-
-  .state-loading{text-align:center;padding:var(--space-xl) var(--pad-x)}
-  .loading-leaf{display:block;font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:var(--space-m);animation:sway 3s ease-in-out infinite}
-  @keyframes sway{0%,100%{transform:rotate(-8deg) scale(.95);opacity:.4}50%{transform:rotate(8deg) scale(1.05);opacity:1}}
-  .loading-text{font-family:var(--sans);font-size:clamp(.55rem,.8vw,.65rem);font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
-
-  .state-error{text-align:center;padding:var(--space-l) var(--pad-x);border:1px solid var(--rule);max-width:500px;margin:0 auto;background:var(--paper-2)}
-  .state-error h2{font-family:var(--serif);font-size:clamp(1.2rem,2.5vw,1.5rem);font-weight:700;margin-bottom:var(--space-xs)}
-  .state-error p{color:var(--muted);font-size:clamp(.8rem,1.2vw,.9rem);line-height:1.75;margin-bottom:var(--space-m)}
-  .btn{font-family:var(--sans);font-size:clamp(.55rem,.8vw,.65rem);font-weight:600;letter-spacing:.18em;text-transform:uppercase;background:var(--accent);color:#fff;border:none;padding:.8em 2em;cursor:pointer;transition:background .2s;border-radius:2px}
-  .btn:hover{background:var(--accent-2)}
-
-  .article{animation:rise .6s cubic-bezier(.22,.68,0,1.15) both}
-  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-
-  .year-badge{display:inline-flex;align-items:center;gap:.75rem;margin-bottom:var(--space-m)}
-  .year-num{font-family:var(--serif);font-size:clamp(2.8rem,8vw,5rem);font-weight:900;line-height:1;color:var(--accent);letter-spacing:-.03em}
-  .year-ago{display:flex;flex-direction:column;gap:.1rem}
-  .year-ago-num{font-family:var(--sans);font-size:clamp(.65rem,1vw,.75rem);font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
-  .year-ago-label{font-family:var(--sans);font-size:clamp(.55rem,.8vw,.65rem);letter-spacing:.1em;color:var(--muted);opacity:.7}
-
-  .a-kicker{display:inline-flex;align-items:center;gap:.6rem;margin-bottom:var(--space-s)}
-  .kicker-dot{width:clamp(6px,1vw,8px);height:clamp(6px,1vw,8px);border-radius:50%;background:var(--accent);flex-shrink:0}
-  .kicker-text{font-family:var(--sans);font-size:clamp(.55rem,.8vw,.65rem);font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
-
-  .a-headline{font-family:var(--serif);font-size:clamp(1.5rem,4.5vw,3.4rem);font-weight:900;line-height:1.08;letter-spacing:-.02em;color:var(--ink);margin-bottom:var(--space-m);max-width:var(--max-text)}
-
-  .stauner-box{max-width:var(--max-text);margin-bottom:var(--space-l);background:var(--accent-pale);border-left:clamp(3px,0.5vw,5px) solid var(--accent);padding:clamp(1rem,3vw,2rem) clamp(1rem,3vw,2.25rem)}
-  .stauner-label{font-family:var(--sans);font-size:clamp(.5rem,.75vw,.6rem);font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem}
-  .stauner-label::before{content:'✦';font-size:.5rem}
-  .stauner-text{font-family:var(--serif);font-size:clamp(1rem,2.2vw,1.25rem);font-style:italic;line-height:1.65;color:var(--ink-2)}
-
-  .context-box{max-width:var(--max-text);margin-bottom:var(--space-l);background:var(--paper-2);border:1px solid var(--rule);border-left:clamp(3px,0.5vw,5px) solid var(--accent-3);padding:clamp(.85rem,2.5vw,1.5rem) clamp(1rem,3vw,2rem)}
-  .context-label{font-family:var(--sans);font-size:clamp(.5rem,.75vw,.6rem);font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-3);margin-bottom:.65rem;display:flex;align-items:center;gap:.5rem}
-  .context-label::before{content:'▸';font-size:.6rem}
-  .context-text{font-family:var(--body);font-size:clamp(.88rem,1.7vw,1rem);line-height:1.75;color:var(--ink-3)}
-  .context-loading{font-family:var(--sans);font-size:clamp(.55rem,.8vw,.65rem);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);opacity:.7}
-
-  .a-body{font-size:clamp(.95rem,1.8vw,1.08rem);line-height:clamp(1.7,2.5vw,1.95);max-width:var(--max-text);color:var(--ink-3)}
-  .a-body p{margin-bottom:clamp(.9em,2vw,1.4em)}
-  .a-body p:last-child{margin-bottom:0}
-  .a-body p:first-child::first-letter{font-family:var(--serif);font-size:clamp(2.4rem,6vw,3.8rem);font-weight:900;line-height:.8;float:left;margin-right:.1em;margin-top:.05em;color:var(--accent)}
-
-  .divider{max-width:var(--max-text);display:flex;align-items:center;gap:1rem;margin:var(--space-l) 0}
-  .divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--rule)}
-  .divider-mark{font-family:var(--serif);font-size:.8rem;letter-spacing:.5em;color:var(--rule)}
-
-  .colophon{max-width:var(--max-text);padding-top:var(--space-s);border-top:2px solid var(--accent-pale)}
-  .colophon-source{font-family:var(--sans);font-size:clamp(.58rem,.85vw,.65rem);color:var(--muted);letter-spacing:.05em;line-height:1.6}
-  .colophon-source strong{color:var(--ink-3);font-weight:600}
-
-  .site-footer{background:var(--paper-3);border-top:1px solid var(--rule)}
-  .footer-inner{max-width:var(--max-w);margin:0 auto;padding:var(--space-s) var(--pad-x);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-s)}
-  .footer-brand{font-family:var(--serif);font-size:clamp(.85rem,1.5vw,1rem);font-weight:700;color:var(--ink-3);letter-spacing:-.01em}
-  .footer-brand span{color:var(--accent);font-style:italic}
-  .footer-copy{font-family:var(--sans);font-size:clamp(.52rem,.75vw,.6rem);letter-spacing:.1em;color:var(--muted)}
-
-  @media(max-width:540px){
-    .m-tagline{display:none}
-    .m-date-top{display:none}
-    .band-date{display:none}
-    .footer-inner{flex-direction:column;text-align:center}
-    .year-num{font-size:clamp(2rem,10vw,3rem)}
-  }
+  .year { font-family: var(--serif); font-weight: 700; font-size: clamp(64px, 11vw, 150px); line-height: .9; letter-spacing: -.03em; color: var(--accent); margin-bottom: 18px; font-variant-numeric: lining-nums; }
+  .wonder .tag b { font-weight: 600; color: var(--ink); letter-spacing: .08em; text-transform: none; margin-left: 4px; }
+  .also { margin-top: 64px; }
+  .also .entry { grid-template-columns: 90px minmax(0,1fr) auto; }
+  .also .entry .no { font-family: var(--serif); font-size: 19px; color: var(--ink); }
 </style>
 </head>
 <body>
 
-<header class="masthead">
-  <img class="masthead-texture" src="texture-stein.webp" alt="">
-  <div class="masthead-inner">
-    <div class="m-top">
-      <a href="index.html" class="m-tag">✦ Hirnholz</a>
-      <div style="display:flex;align-items:center;gap:.6rem">
-        <span class="m-date-top" id="js-date-top"></span>
-        <button class="switch-btn" id="js-theme-btn" onclick="toggleTheme()" title="Dark/Light Mode">☾</button>
+<nav class="top" aria-label="Hirnholz">
+  <div class="bar">
+    <a href="index.html" class="logo" data-i18n="brand">Hirnholz</a>
+    <ul>
+      <li><a href="stauner.html" data-i18n="navToday">Heute</a></li>
+      <li><a href="sammlung.html" data-i18n="navCollection">Sammlung</a></li>
+      <li><a href="zeitsprung.html" aria-current="page" data-i18n="navTime">Zeitsprung</a></li>
+    </ul>
+    <div class="lang" role="group" aria-label="Sprache / Language">
+      <button type="button" data-lang="de">DE</button><button type="button" data-lang="en">EN</button>
+    </div>
+  </div>
+</nav>
+
+<div id="loading" class="state" data-i18n="loading">Wird geladen …</div>
+
+<main id="event" hidden>
+  <header class="hero">
+    <div class="wrap">
+      <div class="mast reveal">
+        <h1><span data-i18n="timeDaily">Der tägliche Zeitsprung</span><span class="dot">.</span></h1>
+        <div class="meta"><b id="today"></b><span data-i18n="timeSub">Was heute vor Jahren geschah.</span></div>
+      </div>
+      <div class="year reveal" id="year"></div>
+      <div class="label reveal">
+        <span class="eyebrow kicker"><i></i><span id="ago"></span></span>
+      </div>
+      <h2 class="headline story reveal" id="text"></h2>
+    </div>
+  </header>
+
+  <section class="stage" id="content">
+    <div class="wrap narrow">
+      <div class="card wonder reveal" id="bg" hidden>
+        <div class="tag"><span data-i18n="background">Hintergrund</span><b id="bgTitle"></b></div>
+        <p id="bgText"></p>
+      </div>
+      <div class="source reveal" id="source"></div>
+      <p class="fine reveal" data-i18n="timeFine"></p>
+      <div class="also reveal" id="also"></div>
+      <div class="actions reveal">
+        <a href="stauner.html" class="btn btn-ink" data-i18n="toDaily">Zum täglichen Stauner</a>
       </div>
     </div>
-    <div class="m-title-row">
-      <h1 class="m-title">Der tägliche <span class="m-title-accent">Zeitsprung</span></h1>
-      <p class="m-tagline">Was heute vor Jahren geschah. Und warum es sich lohnt, daran zu erinnern.</p>
-    </div>
-  </div>
-</header>
-
-<div class="band">
-  <div class="band-inner">
-    <span class="band-motto">Bereichernde Momente aus der Weltgeschichte. Täglich neu.</span>
-    <span class="band-date" id="js-date-band"></span>
-  </div>
-</div>
-
-<main class="main">
-  <div id="js-loading" class="state-loading">
-    <span class="loading-leaf">🕰</span>
-    <p class="loading-text">Der Zeitsprung des Tages wird gesucht …</p>
-  </div>
-  <div id="js-error" class="state-error" style="display:none">
-    <h2>Heute kein Zeitsprung</h2>
-    <p>Der Eintrag konnte nicht geladen werden. Bitte versuche es gleich noch einmal.</p>
-    <button class="btn" onclick="loadZeitsprung()">Erneut versuchen</button>
-  </div>
-  <div id="js-article" style="display:none"></div>
+  </section>
 </main>
 
-<footer class="site-footer">
-  <div class="footer-inner">
-    <span class="footer-brand">Hirn<span>holz</span></span>
-    <span class="footer-copy" id="js-year"></span>
+<div id="error" class="state" hidden data-i18n="timeError"></div>
+
+<footer>
+  <div class="wrap">
+    <a href="index.html" class="logo" data-i18n="brand">Hirnholz</a>
+    <a href="stauner.html" data-i18n="toDaily">Zum täglichen Stauner</a>
   </div>
 </footer>
 
+<script src="stauner.js"></script>
 <script>
-const HARD_NEGATIVE = [
-  'massaker','hinrichtung','hingerichtet','bombardierung','bombardiert',
-  'völkermord','erschossen','erschießung','attentat auf','ermordung',
-  'erdbeben.*tot','flugzeugabsturz.*tot','schiffsunglück.*tot',
-  'explosion.*tot','brand.*tot','überschwemmung.*tot'
-];
-const REDEMPTION = [
-  'verhindert','verhinderte','gerettet','rettete','abgewendet',
-  'abwenden','überlebte','überlebt','friedensschluss','befreiung',
-  'befreit','ende des','kapitulation','waffenstillstand'
-];
-const POSITIVE = [
-  'entdeckt','entdeckung','erfunden','erfindung','erstmals',
-  'erste','ersten','nobelpreis','friedensvertrag','gründung',
-  'gegründet','eingeweiht','uraufführung','weltrekord','rekord',
-  'geburtstag','geboren','abschluss','fertiggestellt','eröffnet',
-  'eröffnung','revolution','durchbruch','besteigung','erstbesteigung',
-  'missionsstart','landung','rückkehr','beendet','unterzeichnet',
-  'ratifiziert','verabschiedet','inauguriert','eingeführt',
-  'ausgezeichnet','verliehen','anerkannt','rehabilitiert',
-  'veröffentlicht','erschienen','urgeführt'
-];
+  Object.assign(I18N.de, {
+    timeDaily: 'Der tägliche Zeitsprung', timeSub: 'Was heute vor Jahren geschah.',
+    ago: n => n === 1 ? 'Vor einem Jahr' : `Vor ${n.toLocaleString('de-DE')} Jahren`, bc: 'v. Chr.',
+    background: 'Hintergrund', alsoToday: 'Auch an diesem Tag', toDaily: 'Zum täglichen Stauner',
+    wikiSource: 'Wikipedia', readOn: 'Den ganzen Artikel lesen',
+    timeFine: 'Ereignis und Hintergrund kommen jeden Tag direkt aus der Wikipedia. Ausgewählt wird automatisch, Entdeckungen und Aufbrüche zuerst, Kriege und Katastrophen bewusst zuletzt.',
+    timeError: 'Die Wikipedia ist gerade nicht erreichbar. Versuch es gleich noch einmal.'
+  });
+  Object.assign(I18N.en, {
+    timeDaily: 'The Daily Time Leap', timeSub: 'What happened on this day, years ago.',
+    ago: n => n === 1 ? 'One year ago' : `${n.toLocaleString('en-US')} years ago`, bc: 'BC',
+    background: 'Background', alsoToday: 'Also on this day', toDaily: 'The Daily Wonder',
+    wikiSource: 'Wikipedia', readOn: 'Read the full article',
+    timeFine: 'The event and its background come straight from Wikipedia every day. The pick is automatic: discoveries and firsts come first, wars and disasters deliberately last.',
+    timeError: "Wikipedia can't be reached right now. Please try again in a moment."
+  });
 
-function scoreEvent(text) {
-  const t = text.toLowerCase();
-  let score = 0;
-  const hasHardNeg = HARD_NEGATIVE.some(p => new RegExp(p).test(t));
-  const hasRedemption = REDEMPTION.some(w => t.includes(w));
-  if (hasHardNeg && !hasRedemption) return -999;
-  POSITIVE.forEach(w => { if (t.includes(w)) score += 2; });
-  if (hasRedemption) score += 5;
-  const names = text.match(/\b[A-ZÄÖÜ][a-zäöüß]+ [A-ZÄÖÜ][a-zäöüß]+\b/g);
-  if (names && names.length > 0) score += 1;
-  const ym = text.match(/\b(1[0-9]{3}|20[0-6][0-9])\b/);
-  if (ym) {
-    const age = new Date().getFullYear() - parseInt(ym[1]);
-    if (age > 50) score += 2;
-    if (age > 100) score += 1;
-    if (age > 200) score += 1;
+  // Words that push an event up or down. Wars and disasters only pass if something was saved or ended.
+  const WORDS = {
+    de: {
+      bad: ['massaker', 'hinrichtung', 'hingerichtet', 'bombard', 'völkermord', 'erschossen', 'erschießung',
+            'attentat', 'ermord', 'getötet', 'tote', 'todesopfer', 'kommen ums leben', 'starben', 'anschlag', 'terror'],
+      saved: ['verhindert', 'gerettet', 'rettete', 'abgewendet', 'überlebte', 'friedens', 'befreiung', 'befreit',
+              'ende des', 'waffenstillstand'],
+      good: ['entdeck', 'erfind', 'erfunden', 'erstmals', 'erste', 'nobelpreis', 'gründ', 'eröffn', 'eingeweiht',
+             'uraufführung', 'rekord', 'durchbruch', 'besteig', 'landung', 'landet', 'start', 'unterzeichn',
+             'veröffentlich', 'erschein', 'fertiggestellt', 'eingeführt', 'patent', 'flug']
+    },
+    en: {
+      bad: ['massacre', 'execut', 'bomb', 'genocide', 'shot', 'assassinat', 'murder', 'killed', 'killing',
+            'deaths', 'dead', 'die in', 'terror', 'attack'],
+      saved: ['prevent', 'rescued', 'saved', 'averted', 'survive', 'peace', 'liberat', 'end of', 'ceasefire', 'armistice'],
+      good: ['discover', 'invent', 'first', 'nobel', 'found', 'opened', 'opens', 'premiere', 'record', 'breakthrough',
+             'ascent', 'landing', 'lands', 'launch', 'signed', 'published', 'completed', 'introduced', 'patent',
+             'flight', 'unveiled']
+    }
+  };
+
+  function score(ev, w) {
+    const text = ev.text.toLowerCase();
+    const has = list => list.some(x => text.includes(x));
+    if (has(w.bad) && !has(w.saved)) return -100 + Math.min(ev.age, 2000) / 100;
+    let s = w.good.filter(x => text.includes(x)).length * 2 + (has(w.saved) ? 5 : 0);
+    if (ev.page) s += 2;                  // an article with background reads much better
+    if (ev.age > 50) s += 2;
+    if (ev.age > 100) s += 1;
+    if (ev.age > 200) s += 1;
+    return s;
   }
-  return score;
-}
 
-function pickBestEvent(events) {
-  if (!events || events.length === 0) return null;
-  let best = null, bestScore = -Infinity;
-  for (const ev of events) {
-    const s = scoreEvent(ev.text || '');
-    if (s > bestScore) { bestScore = s; best = ev; }
+  // The linked article that best explains the event. Feeds often list the place first
+  // (Bali, Kiew), so an article with the event's year in its title wins, places lose.
+  const PLACE = /stadt|insel|staat in|land in|gemeinde|region|provinz|fluss|kontinent|city|capital|island|country|town|province|river|continent/i;
+  function mainPage(pages, year) {
+    const ok = (pages || []).filter(p =>
+      p.type === 'standard' && p.extract && p.extract.length > 80 &&
+      !/^\d+( v\. Chr\.| BC)?$/.test(p.titles?.normalized || p.title || ''));
+    const rank = p => (String(p.titles?.normalized || p.title).includes(String(Math.abs(year))) ? 10 : 0)
+      - (PLACE.test(p.description || '') ? 5 : 0) + Math.min(p.extract.length, 600) / 100;
+    return ok.sort((a, b) => rank(b) - rank(a))[0] || null;
   }
-  if (bestScore === -999 && events.length > 0)
-    return events.reduce((a,b) => ((a.year||9999) < (b.year||9999) ? a : b));
-  return best;
-}
 
-async function fetchWikipediaIntro(pages) {
-  if (!pages || pages.length === 0) return null;
-  for (const page of pages.slice(0, 3)) {
-    try {
-      const title = page.title;
-      if (!title) continue;
-      const url = `https://de.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`;
-      const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
-      if (!res.ok) continue;
-      const data = await res.json();
-      const extract = data.extract || '';
-      if (extract.length > 80) {
-        const para = extract.split('\n').find(p => p.trim().length > 60) || '';
-        if (para.length > 60) return para.trim();
-      }
-    } catch {}
-  }
-  return null;
-}
-
-async function renderEvent(ev) {
-  const currentYear = new Date().getFullYear();
-  const eventYear = ev.year || 0;
-  const yearsAgo = currentYear - eventYear;
-  const rawText = ev.text || '';
-  const searchWords = rawText.replace(/[^a-zA-Z0-9äöüÄÖÜß ]/g,' ').split(/\s+/).filter(w=>w.length>3).slice(0,4).join(' ');
-  window._zeitsprungSearch = eventYear + ' ' + searchWords;
-  const yearsAgoText = yearsAgo === 1 ? 'vor 1 Jahr' : `vor ${yearsAgo} Jahren`;
-
-  const el = document.getElementById('js-article');
-  el.className = 'article';
-  el.innerHTML = `
-    <div class="year-badge">
-      <span class="year-num">${eventYear}</span>
-      <div class="year-ago">
-        <span class="year-ago-num">${yearsAgoText}</span>
-        <span class="year-ago-label">Heute in der Geschichte</span>
-      </div>
-    </div>
-    <div class="stauner-box">
-      <div class="stauner-label">Der Zeitsprung des Tages</div>
-      <p class="stauner-text">${rawText}</p>
-    </div>
-    <div id="js-context-container"></div>
-    <div class="divider"><span class="divider-mark">✦ ✦ ✦</span></div>
-    <div class="colophon">
-      <span class="colophon-source">
-        <strong>Mehr erfahren:</strong>
-        <a href="#" onclick="window.open('https://www.google.com/search?q='+encodeURIComponent(window._zeitsprungSearch),'_blank');return false;" style="color:var(--accent);text-decoration:none;cursor:pointer;">Historische Quellen zum Ereignis →</a>
-      </span>
-    </div>
-  `;
-
-  const ctx = document.getElementById('js-context-container');
-  if (ctx) {
-    ctx.innerHTML = `<div class="context-box"><div class="context-label">Hintergrund</div><p class="context-loading">Wird geladen …</p></div>`;
-    const intro = await fetchWikipediaIntro(ev.pages || []);
-    ctx.innerHTML = intro
-      ? `<div class="context-box"><div class="context-label">Hintergrund</div><p class="context-text">${intro}</p></div>`
-      : '';
-  }
-}
-
-async function loadZeitsprung() {
-  show('loading');
-  const now = new Date();
-  const month = now.getMonth() + 1;
-  const day = now.getDate();
-  const cacheKey = `zeitsprung_${now.getFullYear()}_${month}_${day}`;
-  try {
-    const cached = JSON.parse(localStorage.getItem(cacheKey));
-    if (cached) { show('article'); await renderEvent(cached); return; }
-  } catch {}
-  try {
-    const res = await fetch(`https://de.wikipedia.org/api/rest_v1/feed/onthisday/events/${month}/${day}`, {headers:{'Accept':'application/json'}});
-    if (!res.ok) throw new Error('API nicht erreichbar');
+  const cache = {};
+  async function loadDay(lang) {
+    if (cache[lang]) return cache[lang];
+    const d = new Date();
+    const mm = String(d.getMonth() + 1).padStart(2, '0'), dd = String(d.getDate()).padStart(2, '0');
+    const res = await fetch(`https://${lang}.wikipedia.org/api/rest_v1/feed/onthisday/events/${mm}/${dd}`,
+      { headers: { Accept: 'application/json' } });
+    if (!res.ok) throw new Error('Wikipedia ' + res.status);
     const data = await res.json();
-    const events = (data.events || []).map(e => ({text:e.text||'',year:e.year||0,pages:e.pages||[]}));
-    if (events.length === 0) throw new Error('Keine Ereignisse');
-    const best = pickBestEvent(events);
-    if (!best) throw new Error('Kein passendes Ereignis');
-    try { localStorage.setItem(cacheKey, JSON.stringify(best)); } catch {}
-    show('article');
-    await renderEvent(best);
-  } catch(e) {
-    console.error(e);
-    show('error');
+    const thisYear = d.getFullYear();
+    const events = (data.events || []).filter(e => e.text && typeof e.year === 'number').map(e => ({
+      text: e.text, year: e.year,
+      age: e.year < 0 ? thisYear - e.year - 1 : thisYear - e.year,   // there is no year 0
+      page: mainPage(e.pages, e.year)
+    }));
+    events.forEach(e => { e.score = score(e, WORDS[lang]); });
+    // same order for every visitor: best score first, then the older event
+    events.sort((a, b) => b.score - a.score || a.year - b.year);
+    if (!events.length) throw new Error('no events');
+    return (cache[lang] = events);
   }
-}
 
-function show(id) {
-  ['loading','error','article'].forEach(k =>
-    document.getElementById(`js-${k}`).style.display = k === id ? 'block' : 'none'
-  );
-}
+  const $ = id => document.getElementById(id);
+  const yearText = y => y < 0 ? `${-y} ${t('bc')}` : String(y);
+  const pageUrl = p => p?.content_urls?.desktop?.page || '';
+  let pick = 0;
 
-let currentTheme = localStorage.getItem('stauner-theme') || 'auto';
-function applyTheme(t) {
-  document.documentElement[t==='auto'?'removeAttribute':'setAttribute']('data-theme',t);
-  const btn = document.getElementById('js-theme-btn');
-  if (btn) btn.textContent = t === 'dark' ? '☀' : '☾';
-}
-function toggleTheme() {
-  currentTheme = (currentTheme==='auto'||currentTheme==='light') ? 'dark' : 'light';
-  localStorage.setItem('stauner-theme', currentTheme);
-  applyTheme(currentTheme);
-}
+  async function render() {
+    const events = await loadDay(LANG);
+    const asked = Number(new URLSearchParams(location.search).get('e'));
+    pick = asked > 0 && asked < events.length ? asked : 0;
+    const ev = events[pick];
 
-applyTheme(currentTheme);
-const now = new Date();
-document.getElementById('js-date-top').textContent = now.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-document.getElementById('js-date-band').textContent = now.toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'});
-document.getElementById('js-year').textContent = now.getFullYear();
-loadZeitsprung();
+    $('today').textContent = new Date().toLocaleDateString(t('locale'), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    $('year').textContent = yearText(ev.year);
+    $('ago').textContent = t('ago', ev.age);
+    $('text').textContent = ev.text;
+
+    $('bg').hidden = !ev.page;
+    if (ev.page) {
+      $('bgTitle').textContent = '· ' + (ev.page.titles?.normalized || ev.page.title);
+      $('bgText').textContent = ev.page.extract;
+      $('source').innerHTML =
+        `<a class="row" href="${esc(pageUrl(ev.page))}" target="_blank" rel="noopener">
+           <span class="k">${esc(t('wikiSource'))}</span><span>${esc(t('readOn'))}</span><span class="go">↗</span>
+         </a>`;
+    } else {
+      $('source').innerHTML = '';
+    }
+
+    const others = events.filter((e, i) => i !== pick && e.score > 0).slice(0, 5);
+    $('also').innerHTML = others.length
+      ? `<div class="group-head"><h2>${esc(t('alsoToday'))}</h2><span></span><span></span></div>` +
+        others.map(e => `<a class="entry" href="zeitsprung.html?e=${events.indexOf(e)}">
+            <span class="no">${esc(yearText(e.year))}</span>
+            <span class="t">${esc(e.text)}</span>
+            <span class="go">→</span></a>`).join('')
+      : '';
+
+    // Wikipedia texts are in the page language
+    $('text').lang = LANG;
+    $('content').lang = LANG;
+    document.title = yearText(ev.year) + ' · ' + t('timeDaily');
+  }
+
+  async function show() {
+    try {
+      await render();
+      $('loading').hidden = true;
+      $('error').hidden = true;
+      $('event').hidden = false;
+      revealAll();
+    } catch (err) {
+      console.error(err);
+      $('loading').hidden = true;
+      $('event').hidden = true;
+      $('error').hidden = false;
+    }
+  }
+
+  lookSwitcher();
+  initLang(show);
+  show();
 </script>
 </body>
 </html>

@@ -1,4 +1,26 @@
 {
+  "1": {
+    "titel": "Die Lüge vom immer wilderen Wald: Warum manche Artenvielfalt den Menschen braucht – und Urwald trotzdem unersetzlich ist",
+    "stauner": "Die artenreichsten Lebensräume Mitteleuropas sind oft keine Wälder, sondern Wiesen, Heiden und Hutewälder, die durch jahrhundertelange Beweidung und Mahd entstanden sind. Hört die Nutzung auf, wachsen sie zu, und viele lichtliebende Arten verschwinden.",
+    "absaetze": [
+      "Ein Kalkmagerrasen auf der Schwäbischen Alb kann auf einem Quadratmeter Dutzende Pflanzenarten tragen, darunter Orchideen und Enziane. Solche Flächen gibt es, weil Schafe und Ziegen sie über Jahrhunderte kurz gehalten haben. Werden sie nicht mehr beweidet oder gemäht, wandern zuerst Gräser und Sträucher ein, später Bäume. Die kleinen, lichtbedürftigen Pflanzen und die Insekten, die von ihnen leben, verlieren ihren Lebensraum. Naturschutzverbände lassen deshalb vielerorts gezielt Schafe weiden oder entbuschen Flächen von Hand.",
+      "Wie offen Europa vor dem Ackerbau war, ist umstritten. Der niederländische Forscher Frans Vera vertrat 2000 die These, große Pflanzenfresser wie Auerochsen, Wisente und Wildpferde hätten eine halboffene Parklandschaft geschaffen. Fraser Mitchell prüfte das 2005 anhand von Pollen aus Seesedimenten und kam zu einem anderen Ergebnis: In weiten Teilen Mitteleuropas war der Wald damals überwiegend geschlossen. Offene Flächen gab es, aber wohl kleinräumiger, als Vera annahm.",
+      "Daraus folgt nicht, dass man überall eingreifen sollte. Viele Käfer, Pilze und Höhlenbrüter brauchen alte Bäume und viel Totholz, und das entsteht vor allem in Wäldern, die über Jahrzehnte sich selbst überlassen bleiben. Naturschutz in Europa braucht deshalb beides: Flächen, die genutzt werden, und Flächen, die man in Ruhe lässt."
+    ],
+    "schon_gewusst": "Ein großer Teil der Pflanzenarten auf der Roten Liste Deutschlands wächst auf Grünland, Heiden und Äckern, also auf Flächen, die der Mensch geprägt hat, und nicht im geschlossenen Wald.",
+    "quelle": "Mitchell FJG (2005): How open were European primeval forests? Hypothesis testing using palaeoecological data. Journal of Ecology 93(1). Sowie Vera FWM (2000): Grazing Ecology and Forest History. CABI Publishing.",
+    "quelle_url": "https://doi.org/10.1111/j.1365-2745.2004.00964.x",
+    "en": {
+      "titel": "The Myth of the Ever-Wilder Forest: Why Some Biodiversity Needs People – and Old-Growth Forest Is Still Irreplaceable",
+      "stauner": "Central Europe’s most species-rich habitats are often not forests but meadows, heaths and wood pastures, shaped by centuries of grazing and mowing. When that use stops, they grow over, and many light-loving species disappear.",
+      "absaetze": [
+        "A limestone grassland in the Swabian Jura can hold dozens of plant species in a single square metre, including orchids and gentians. These places exist because sheep and goats kept them short for centuries. Once grazing and mowing stop, grasses and shrubs move in first, then trees. The small, light-hungry plants and the insects that live on them lose their habitat. Conservation groups therefore often bring sheep back on purpose or clear the scrub by hand.",
+        "How open Europe was before farming is disputed. In 2000 the Dutch researcher Frans Vera argued that large grazers such as aurochs, bison and wild horses had created a half-open, park-like landscape. In 2005 Fraser Mitchell tested this against pollen preserved in lake sediments and reached a different conclusion: across much of Central Europe the forest was mostly closed. Open patches existed, but probably on a smaller scale than Vera assumed.",
+        "That does not mean people should intervene everywhere. Many beetles, fungi and cavity-nesting birds need old trees and plenty of dead wood, which mostly develops in forests left alone for decades. Conservation in Europe therefore needs both: land that is used, and land that is left in peace."
+      ],
+      "schon_gewusst": "A large share of the plant species on Germany’s Red List grow in grassland, heath and fields – land shaped by people – rather than in closed forest."
+    }
+  },
   "78": {
     "titel": "Die Lüge der Opium-Barbarei: Warum Ärzte früher zu Opium griffen – und warum die Sucht trotzdem aus ihren Praxen kam",
     "stauner": "Ärzte des 17. bis 19. Jahrhunderts verschrieben Opium nicht aus Gleichgültigkeit: Es war das einzige wirklich wirksame Schmerzmittel, das sie hatten. Und doch entstand die erste große Suchtwelle der Moderne genau dort, in ihren Behandlungszimmern.",
