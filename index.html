@@ -23,13 +23,13 @@
     --bg: #16100b; --bg-rgb: 22,16,11; --line: rgba(239,230,216,.1); --line-2: rgba(239,230,216,.18);
     --ink: #efe6d8; --ink-2: #c9bead; --muted: #8f8170; --oak: #c8955a; --red: #d9442f;
     --ring: #a98767; --ring-hover: #dcbf98;
-    --glass: .6; --glass-shadow: .55;
+    --glass: .6; --glass-shadow: .55; --nav-bg: rgba(29,21,15,.66);
   }
   [data-look="paper"] {
     --bg: #f3eee5; --bg-rgb: 243,238,229; --line: rgba(28,22,17,.12); --line-2: rgba(28,22,17,.22);
     --ink: #1c1611; --ink-2: #4b4037; --muted: #85776a; --oak: #96652f; --red: #c6321d;
     --ring: #a8825a; --ring-hover: #5f3f22;
-    --glass: .55; --glass-shadow: .16;
+    --glass: .55; --glass-shadow: .16; --nav-bg: rgba(248,244,236,.72);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { background: var(--bg); -webkit-text-size-adjust: 100%; }
@@ -43,8 +43,11 @@
   .wm { font-family: var(--serif); font-weight: 700; letter-spacing: -.025em; }
 
   /* ---------- top ---------- */
-  header.top { position: relative; z-index: 3; }
-  header.top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-top: 26px; padding-bottom: 26px; }
+  /* the top bar floats above everything, like on the other pages: soft glass, no frame */
+  header.top { position: fixed; z-index: 30; top: 16px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 24px); }
+  header.top .bar { display: flex; align-items: center; gap: 28px; padding: 7px 10px 7px 20px; border-radius: 14px;
+    background: var(--nav-bg); -webkit-backdrop-filter: saturate(160%) blur(24px); backdrop-filter: saturate(160%) blur(24px);
+    box-shadow: 0 10px 30px -18px rgba(0,0,0,var(--glass-shadow)); }
   header.top .wm { font-size: 20px; line-height: 1; }
   .switches { display: flex; align-items: center; gap: 22px; }
   .switches .sep { width: 1px; height: 14px; background: var(--line-2); }
@@ -55,16 +58,16 @@
   .seg button[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); }
 
   /* ---------- hero ---------- */
-  .hero { position: relative; min-height: min(100vh, 940px); display: flex; align-items: center; overflow: hidden; margin-top: -76px; padding: 110px 0 70px; }
+  .hero { position: relative; min-height: min(100vh, 940px); display: flex; align-items: center; overflow: hidden; padding: 110px 0 70px; }
   .hero .wrap { position: relative; z-index: 2; width: 100%; pointer-events: none; }
   /* the text sits on frosted glass, no frame: just a soft lift, the rings run on underneath, blurred */
-  .glass { display: inline-block; pointer-events: auto; max-width: 560px; padding: clamp(28px, 3.4vw, 44px) clamp(26px, 3.4vw, 46px) clamp(26px, 3vw, 38px);
+  .glass { display: inline-block; pointer-events: auto; width: fit-content; max-width: 100%; padding: clamp(28px, 3.4vw, 44px) clamp(26px, 3.4vw, 46px) clamp(26px, 3vw, 38px);
     margin-left: calc(-1 * clamp(26px, 3.4vw, 46px)); border-radius: 22px;
     background: rgba(var(--bg-rgb), var(--glass));
     box-shadow: 0 30px 70px -34px rgba(0,0,0,var(--glass-shadow));
     -webkit-backdrop-filter: saturate(140%) blur(12px); backdrop-filter: saturate(140%) blur(12px); }
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .glass { background: rgba(var(--bg-rgb), .94); } }
-  .hero .wm { display: block; font-size: clamp(56px, 8.2vw, 112px); line-height: .95; margin-left: -.03em; }
+  .hero .wm { display: block; font-size: clamp(56px, 7.4vw, 104px); line-height: .95; margin-left: -.03em; white-space: nowrap; }
   .hero .sub { max-width: 470px; margin-top: 28px; font: 400 clamp(18px, 1.8vw, 21px)/1.5 var(--sans); color: var(--ink-2); text-wrap: pretty; }
   .hero .sub b { color: var(--ink); font-weight: 700; }
   .hero .meta { display: flex; gap: 10px 26px; flex-wrap: wrap; margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line); max-width: 470px; }
@@ -118,13 +121,19 @@
     .hero { display: block; min-height: 0; padding: 92px 0 56px; }
     /* phones: the trunk first, the glass slides up over its lower part */
     .trunk { position: relative; right: auto; top: auto; transform: none; width: min(112vw, 640px); margin: 0 0 0 50%; left: 0; translate: -50% 0; }
-    .glass { display: block; margin: -26% -6px 0; position: relative; }
-    .hero .wm { font-size: clamp(52px, 15vw, 84px); }
+    .glass { display: block; width: auto; margin: -26% -6px 0; position: relative; }
+    .hero .wm { font-size: clamp(40px, 13vw, 84px); }
     .entry { grid-template-columns: 40px minmax(0, 1fr) 24px; padding: 28px 0 30px; }
     .entry .today { grid-column: 2; grid-row: auto; padding-top: 16px; }
     .entry .go { grid-column: 3; }
     .about { grid-template-columns: 1fr; }
-    .switches { gap: 12px; }
+    .switches { gap: 10px; }
+    header.top .bar { gap: 14px; padding-left: 16px; }
+  }
+  /* small phones: the big wordmark is right below, so the bar only keeps the switches */
+  @media (max-width: 420px) {
+    header.top .wm { display: none; }
+    header.top .bar { padding-left: 10px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .reveal { opacity: 1; transform: none; transition: none; }
@@ -134,7 +143,7 @@
 <body>
 
 <header class="top">
-  <div class="wrap">
+  <div class="bar">
     <a href="index.html" class="wm" data-i18n="brand">Hirnholz</a>
     <div class="switches">
       <div class="seg" id="looks" role="group" aria-label="Aussehen / Look">
