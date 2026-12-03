@@ -127,47 +127,81 @@
   // The linked article that best explains the event. Feeds often list the place first
   // (Bali, Kiew), so an article with the event's year in its title wins, places lose.
   const PLACE = /stadt|insel|staat in|land in|gemeinde|region|provinz|fluss|kontinent|city|capital|island|country|town|province|river|continent/i;
-  function mainPage(pages, year) {
-    const ok = (pages || []).filter(p =>
-      p.type === 'standard' && p.extract && p.extract.length > 80 &&
-      !/^\d+( v\. Chr\.| BC)?$/.test(p.titles?.normalized || p.title || ''));
-    const rank = p => (String(p.titles?.normalized || p.title).includes(String(Math.abs(year))) ? 10 : 0)
-      - (PLACE.test(p.description || '') ? 5 : 0) + Math.min(p.extract.length, 600) / 100;
-    return ok.sort((a, b) => rank(b) - rank(a))[0] || null;
-  }
+  const isYear = p => /^\d+( v\. Chr\.| BC)?$/.test(p.titles?.normalized || p.title || '');
+  const okPage = p => p.type === 'standard' && p.extract && p.extract.length > 80 && !isYear(p);
+  const rankPage = (p, year) => (String(p.titles?.normalized || p.title).includes(String(Math.abs(year))) ? 10 : 0)
+    - (PLACE.test(p.description || '') ? 5 : 0) + Math.min(p.extract.length, 600) / 100;
+  const best = (pages, rank) => pages.slice().sort((a, b) => rank(b) - rank(a))[0] || null;
+  const mainPage = (pages, year) => best(pages.filter(okPage), p => rankPage(p, year));
 
-  const cache = {};
-  async function loadDay(lang) {
-    if (cache[lang]) return cache[lang];
-    const d = new Date();
+  async function fetchDay(lang, d) {
     const mm = String(d.getMonth() + 1).padStart(2, '0'), dd = String(d.getDate()).padStart(2, '0');
     const res = await fetch(`https://${lang}.wikipedia.org/api/rest_v1/feed/onthisday/events/${mm}/${dd}`,
       { headers: { Accept: 'application/json' } });
     if (!res.ok) throw new Error('Wikipedia ' + res.status);
     const data = await res.json();
-    const thisYear = d.getFullYear();
-    const events = (data.events || []).filter(e => e.text && typeof e.year === 'number').map(e => ({
-      text: e.text, year: e.year,
-      age: e.year < 0 ? thisYear - e.year - 1 : thisYear - e.year,   // there is no year 0
-      page: mainPage(e.pages, e.year)
+    return (data.events || []).filter(e => e.text && typeof e.year === 'number').map(e => ({
+      text: e.text, year: e.year, pages: e.pages || [],
+      ids: new Set((e.pages || []).filter(p => p.wikibase_item && !isYear(p)).map(p => p.wikibase_item))
     }));
-    events.forEach(e => { e.score = score(e, WORDS[lang]); });
-    // same order for every visitor: best score first, then the older event
-    events.sort((a, b) => b.score - a.score || a.year - b.year);
+  }
+
+  // Background for a matched pair: the same article in both languages whenever possible.
+  function pagesFor(de, en, year) {
+    const enById = new Map(en.pages.filter(okPage).map(p => [p.wikibase_item, p]));
+    const shared = de.pages.filter(p => okPage(p) && enById.has(p.wikibase_item));
+    const d = best(shared, p => rankPage(p, year) + rankPage(enById.get(p.wikibase_item), year));
+    if (d) return { de: d, en: enById.get(d.wikibase_item) };
+    return { de: mainPage(de.pages, year), en: mainPage(en.pages, year) };
+  }
+
+  // German and English show the same events in the same order. A German and an English entry
+  // count as one event when they share the year and link at least one same article (Wikidata item).
+  let day = null;
+  async function loadDay() {
+    if (day) return day;
+    const d = new Date(), thisYear = d.getFullYear();
+    const [de, en] = await Promise.allSettled([fetchDay('de', d), fetchDay('en', d)]);
+    const feeds = { de: de.value || [], en: en.value || [] };
+    let events = [];
+    const used = new Set();
+    feeds.de.forEach(a => {
+      let match = null, most = 0;
+      feeds.en.forEach(b => {
+        if (used.has(b) || b.year !== a.year) return;
+        const n = [...a.ids].filter(id => b.ids.has(id)).length;
+        if (n > most) { most = n; match = b; }
+      });
+      if (!match) return;
+      used.add(match);
+      const pages = pagesFor(a, match, a.year);
+      events.push({ year: a.year, de: { text: a.text, page: pages.de }, en: { text: match.text, page: pages.en } });
+    });
+    const matched = events.length >= 3;
+    // Rare fallback (one wiki unreachable, hardly any matches): each language shows its own feed.
+    if (!matched) events = feeds[LANG].map(e => ({ year: e.year, [LANG]: { text: e.text, page: mainPage(e.pages, e.year) } }));
     if (!events.length) throw new Error('no events');
-    return (cache[lang] = events);
+    events.forEach(e => {
+      e.age = e.year < 0 ? thisYear - e.year - 1 : thisYear - e.year;   // there is no year 0
+      e.score = ['de', 'en'].filter(l => e[l]).reduce((s, l) => s + score({ ...e[l], age: e.age }, WORDS[l]), 0);
+    });
+    // same order for every visitor and both languages: best score first, then the older event
+    events.sort((a, b) => b.score - a.score || a.year - b.year);
+    if (matched) day = events;
+    return events;
   }
 
   const $ = id => document.getElementById(id);
   const yearText = y => y < 0 ? `${-y} ${t('bc')}` : String(y);
   const pageUrl = p => p?.content_urls?.desktop?.page || '';
+  const inLang = e => ({ ...e, ...(e[LANG] || e.de || e.en) });
   let pick = 0;
 
   async function render() {
-    const events = await loadDay(LANG);
+    const events = await loadDay();
     const asked = Number(new URLSearchParams(location.search).get('e'));
     pick = asked > 0 && asked < events.length ? asked : 0;
-    const ev = events[pick];
+    const ev = inLang(events[pick]);
 
     $('today').textContent = new Date().toLocaleDateString(t('locale'), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     $('year').textContent = yearText(ev.year);
@@ -186,10 +220,10 @@
       $('source').innerHTML = '';
     }
 
-    const others = events.filter((e, i) => i !== pick && e.score > 0).slice(0, 5);
+    const others = events.filter((e, i) => i !== pick && e.score > 0).slice(0, 5).map(e => ({ ...inLang(e), i: events.indexOf(e) }));
     $('also').innerHTML = others.length
       ? `<div class="group-head"><h2>${esc(t('alsoToday'))}</h2><span></span><span></span></div>` +
-        others.map(e => `<a class="entry" href="zeitsprung.html?e=${events.indexOf(e)}">
+        others.map(e => `<a class="entry" href="zeitsprung.html?e=${e.i}">
             <span class="no">${esc(yearText(e.year))}</span>
             <span class="t">${esc(e.text)}</span>
             <span class="go">→</span></a>`).join('')
