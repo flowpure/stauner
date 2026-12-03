@@ -1,4 +1,4 @@
-/* Hirnholz / BrainGrain · shared styles for stauner.html and sammlung.html
+/* Hirnholz / Brainwood · shared styles for stauner.html and sammlung.html
    Same building blocks as cnud.me (type, radii, fine-line labels, glass nav, the dot),
    but its own surface: a fine paper grain and one soft glow, in three looks. */
 
@@ -68,7 +68,7 @@ nav.top .bar {
   display: flex; align-items: center; gap: 26px; padding: 7px 7px 7px 20px; border-radius: 14px;
   background: var(--nav-bg); backdrop-filter: saturate(160%) blur(24px); -webkit-backdrop-filter: saturate(160%) blur(24px);
 }
-.logo { font-weight: 700; letter-spacing: -.03em; font-size: 18px; text-decoration: none; white-space: nowrap; }
+.logo { font-family: var(--serif); font-weight: 700; letter-spacing: -.02em; font-size: 19px; text-decoration: none; white-space: nowrap; }
 nav.top ul { display: flex; gap: 22px; list-style: none; font-size: 14px; }
 nav.top ul a { text-decoration: none; color: var(--grey-2); transition: color .2s; white-space: nowrap; }
 nav.top ul a:hover, nav.top ul a[aria-current] { color: var(--ink); }

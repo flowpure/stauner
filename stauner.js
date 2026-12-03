@@ -1,4 +1,4 @@
-/* Hirnholz / BrainGrain · Der tägliche Stauner / The Daily Wonder
+/* Hirnholz / Brainwood · Der tägliche Stauner / The Daily Wonder
    Shows one story from sammlung.json per day and cycles through all of them.
    English texts come from sammlung_en.json (same Nr. as key). No API, no workflow. */
 
@@ -83,7 +83,7 @@ const I18N = {
     texFein: 'Körnung', texAus: 'Glatt'
   },
   en: {
-    locale: 'en-US', brand: 'BrainGrain', daily: 'The Daily Wonder', dailySub: 'A new story every day.',
+    locale: 'en-US', brand: 'Brainwood', daily: 'The Daily Wonder', dailySub: 'A new story every day.',
     navToday: 'Today', navCollection: 'Collection', navTime: 'Time Leap', nr: 'No.',
     wonderTag: "Today's wonder", didYouKnow: 'Did you know?', source: 'Source', sourceSearch: 'Search on Google Scholar',
     disclaimer: 'Drafted with AI, then revised story by story: invented studies and numbers were replaced, and every story points to published research. Mistakes are still possible, and the source is there so you can check.',

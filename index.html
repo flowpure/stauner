@@ -1,100 +1,197 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-look="walnut">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hirnholz · Futter für den Kopf</title>
-<meta name="description" content="Futter für den Kopf: jeden Tag eine geprüfte Geschichte und ein Blick zurück. Food for thought: a checked story and a look back, every day.">
-<link rel="stylesheet" href="stauner.css">
+<meta name="description" content="Futter für den Kopf: jeden Tag eine geprüfte Geschichte und ein Blick zurück. Brainwood, a grain of thought for every day.">
+<meta name="theme-color" content="#16100b">
+<script>
+  // set the look before the first paint, so nothing flashes
+  try { const l = localStorage.getItem('hirnholz-home-look'); if (l === 'paper' || l === 'walnut') document.documentElement.dataset.look = l; } catch (e) {}
+</script>
 <style>
-  /* projects: one card per live project, built from PROJECTS below */
-  .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 28px; }
-  .project {
-    display: flex; flex-direction: column; gap: 14px; min-height: 340px; text-decoration: none;
-    transition: transform .4s var(--ease), background .3s;
+  /* The front door has its own look: the inside of a trunk. Two looks, Walnut (dark) and Paper (light).
+     The growth rings are made of the stories themselves, set as type on circles.
+     All fonts are system fonts, so the page looks the same everywhere and loads instantly. */
+  :root {
+    --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+    --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --ease: cubic-bezier(.2,.7,.1,1);
   }
-  .project:hover { transform: translateY(-3px); background: var(--e3); }
-  .project .top-line { display: flex; justify-content: space-between; align-items: baseline; font: 600 12px/1 var(--sans);
-    letter-spacing: .16em; text-transform: uppercase; color: var(--grey); font-variant-numeric: tabular-nums; }
-  .project .top-line .tag { color: var(--accent); display: inline-flex; align-items: center; gap: 10px; }
-  .project .top-line .tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
-  .project h3 { font: 700 clamp(30px, 3.4vw, 42px)/1.02 var(--serif); letter-spacing: -.02em; margin-top: 18px; text-wrap: balance; }
-  .project p { font: 400 18px/1.55 var(--serif); color: var(--ink-2); text-wrap: pretty; }
-  .project .today { margin-top: auto; padding: 16px 34px 0 0; border-top: 1px solid var(--line); font-size: 15px; color: var(--grey-2); }
-  .project .today b { display: block; font: 600 12px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--grey); margin-bottom: 8px; }
-  .project .today span { color: var(--ink); font-weight: 600; letter-spacing: -.01em; }
-  .project .go { position: absolute; right: 30px; bottom: 30px; transition: transform .3s var(--ease); color: var(--grey-2); }
-  .project:hover .go { transform: translate(3px,-3px); color: var(--ink); }
+  [data-look="walnut"] {
+    --bg: #16100b; --bg-rgb: 22,16,11; --line: rgba(239,230,216,.1); --line-2: rgba(239,230,216,.18);
+    --ink: #efe6d8; --ink-2: #c9bead; --muted: #8f8170; --oak: #c8955a; --red: #d9442f;
+    --ring: #a98767; --ring-hover: #dcbf98;
+    --glass: .6; --glass-shadow: .55;
+  }
+  [data-look="paper"] {
+    --bg: #f3eee5; --bg-rgb: 243,238,229; --line: rgba(28,22,17,.12); --line-2: rgba(28,22,17,.22);
+    --ink: #1c1611; --ink-2: #4b4037; --muted: #85776a; --oak: #96652f; --red: #c6321d;
+    --ring: #a8825a; --ring-hover: #5f3f22;
+    --glass: .55; --glass-shadow: .16;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.55;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden; transition: background .5s, color .5s; }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 1px solid var(--oak); outline-offset: 4px; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 clamp(22px, 5vw, 56px); }
+  .caps { font: 700 11px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+  /* the wordmark: the same everywhere, bold serif */
+  .wm { font-family: var(--serif); font-weight: 700; letter-spacing: -.025em; }
 
-  /* the two short texts under the projects */
-  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 56px; margin-top: 80px; }
-  .about h2 { font: 600 12px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--grey); padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
-  .about p { font: 400 19px/1.6 var(--serif); color: var(--ink-2); text-wrap: pretty; }
-  .about .source { margin-top: 26px; }
-  .about .row { grid-template-columns: 110px minmax(0,1fr) 24px; }
-  @media (max-width: 760px) {
-    .about { grid-template-columns: 1fr; gap: 56px; margin-top: 56px; }
-    .project { min-height: 0; }
-    .project .go { right: 22px; bottom: 24px; }
+  /* ---------- top ---------- */
+  header.top { position: relative; z-index: 3; }
+  header.top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-top: 26px; padding-bottom: 26px; }
+  header.top .wm { font-size: 20px; line-height: 1; }
+  .switches { display: flex; align-items: center; gap: 22px; }
+  .switches .sep { width: 1px; height: 14px; background: var(--line-2); }
+  .seg { display: flex; gap: 2px; }
+  .seg button { font: 700 11px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; border: 0; background: none; color: var(--muted);
+    padding: 8px 6px; cursor: pointer; border-bottom: 1px solid transparent; transition: color .3s, border-color .3s; }
+  .seg button:hover { color: var(--ink); }
+  .seg button[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; min-height: min(100vh, 940px); display: flex; align-items: center; overflow: hidden; margin-top: -76px; padding: 110px 0 70px; }
+  .hero .wrap { position: relative; z-index: 2; width: 100%; pointer-events: none; }
+  /* the text sits on frosted glass, no frame: just a soft lift, the rings run on underneath, blurred */
+  .glass { display: inline-block; pointer-events: auto; max-width: 560px; padding: clamp(28px, 3.4vw, 44px) clamp(26px, 3.4vw, 46px) clamp(26px, 3vw, 38px);
+    margin-left: calc(-1 * clamp(26px, 3.4vw, 46px)); border-radius: 22px;
+    background: rgba(var(--bg-rgb), var(--glass));
+    box-shadow: 0 30px 70px -34px rgba(0,0,0,var(--glass-shadow));
+    -webkit-backdrop-filter: saturate(140%) blur(12px); backdrop-filter: saturate(140%) blur(12px); }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .glass { background: rgba(var(--bg-rgb), .94); } }
+  .hero .wm { display: block; font-size: clamp(56px, 8.2vw, 112px); line-height: .95; margin-left: -.03em; }
+  .hero .sub { max-width: 470px; margin-top: 28px; font: 400 clamp(18px, 1.8vw, 21px)/1.5 var(--sans); color: var(--ink-2); text-wrap: pretty; }
+  .hero .sub b { color: var(--ink); font-weight: 700; }
+  .hero .meta { display: flex; gap: 10px 26px; flex-wrap: wrap; margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line); max-width: 470px; }
+  .hero .meta b { color: var(--ink); }
+
+  /* ---------- the trunk: text makes the rings ---------- */
+  .trunk { position: absolute; z-index: 1; width: min(920px, 72vw, calc(100vh - 40px)); aspect-ratio: 1; right: max(-8vw, calc((100vw - 1440px) / 2)); top: 50%; transform: translateY(-50%); }
+  .trunk canvas { position: absolute; left: 50%; top: 50%; pointer-events: none; opacity: 0; transition: opacity 1.4s var(--ease); will-change: transform; }
+  .trunk.on canvas { opacity: 1; }
+  .trunk.point { cursor: pointer; }
+  /* the same links for keyboards and screen readers */
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; list-style: none; }
+  .sr a:focus { position: fixed; left: 16px; top: 16px; width: auto; height: auto; clip: auto; padding: 10px 14px; background: var(--ink); color: var(--bg); z-index: 9; }
+
+  /* ---------- contents, like the first page of a well-made book ---------- */
+  .contents { padding: clamp(50px, 8vw, 100px) 0 0; }
+  .contents .head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 18px; border-bottom: 1px solid var(--line-2); }
+  .entry { position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr) 260px 30px; gap: 8px 32px; align-items: baseline;
+    padding: 36px 0 38px; border-bottom: 1px solid var(--line); }
+  .entry::before { content: ""; position: absolute; left: 0; top: -1px; height: 1px; width: 0; background: var(--ink); transition: width .7s var(--ease); }
+  .entry:hover::before { width: 100%; }
+  .entry .no { font: 700 12px/1 var(--sans); color: var(--muted); font-variant-numeric: tabular-nums; letter-spacing: .1em; }
+  .entry h2 { font: 700 clamp(30px, 3.8vw, 46px)/1.04 var(--serif); letter-spacing: -.025em; }
+  .entry h2 .ins { color: var(--red); }
+  .entry p { grid-column: 2; font-size: 16px; color: var(--ink-2); max-width: 560px; margin-top: 10px; text-wrap: pretty; }
+  .entry .today { grid-column: 3; grid-row: 1 / span 2; align-self: start; padding-top: 10px; font-size: 15px; line-height: 1.45; color: var(--ink); }
+  .entry .today .caps { display: block; margin-bottom: 10px; }
+  .entry .go { grid-column: 4; grid-row: 1; justify-self: end; font-size: 22px; color: var(--muted); transition: transform .4s var(--ease), color .3s; }
+  .entry:hover .go { transform: translateX(6px); color: var(--ink); }
+  .entry.small { padding: 24px 0 26px; }
+  .entry.small h2 { font-size: clamp(24px, 2.6vw, 30px); }
+  .entry.small p { margin-top: 6px; font-size: 15px; }
+
+  /* ---------- about ---------- */
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 80px; padding: clamp(70px, 10vw, 120px) 0 clamp(70px, 9vw, 110px); }
+  .about h3 { font: 700 24px/1.15 var(--serif); letter-spacing: -.02em; margin-bottom: 14px; }
+  .about p { font-size: 16.5px; line-height: 1.7; color: var(--ink-2); text-wrap: pretty; }
+
+  footer { border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 14px; padding-top: 30px; padding-bottom: 40px; }
+  footer .wm { font-size: 18px; }
+  footer nav { display: flex; gap: 26px; flex-wrap: wrap; }
+  footer nav a { transition: color .3s; }
+  footer nav a:hover { color: var(--ink); }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 1.1s var(--ease), transform 1.1s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* phones: the trunk on top, the text below, nothing overlaps */
+  @media (max-width: 860px) {
+    .hero { display: block; min-height: 0; padding: 92px 0 56px; }
+    /* phones: the trunk first, the glass slides up over its lower part */
+    .trunk { position: relative; right: auto; top: auto; transform: none; width: min(112vw, 640px); margin: 0 0 0 50%; left: 0; translate: -50% 0; }
+    .glass { display: block; margin: -26% -6px 0; position: relative; }
+    .hero .wm { font-size: clamp(52px, 15vw, 84px); }
+    .entry { grid-template-columns: 40px minmax(0, 1fr) 24px; padding: 28px 0 30px; }
+    .entry .today { grid-column: 2; grid-row: auto; padding-top: 16px; }
+    .entry .go { grid-column: 3; }
+    .about { grid-template-columns: 1fr; }
+    .switches { gap: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
   }
 </style>
 </head>
 <body>
 
-<nav class="top" aria-label="Hirnholz">
-  <div class="bar">
-    <a href="index.html" class="logo" data-i18n="brand">Hirnholz</a>
-    <ul>
-      <li><a href="stauner.html" data-i18n="navToday">Heute</a></li>
-      <li class="opt"><a href="sammlung.html" data-i18n="navCollection">Sammlung</a></li>
-      <li><a href="zeitsprung.html" data-i18n="navTime">Zeitsprung</a></li>
-    </ul>
-    <div class="lang" role="group" aria-label="Sprache / Language">
-      <button type="button" data-lang="de">DE</button><button type="button" data-lang="en">EN</button>
-    </div>
-  </div>
-</nav>
-
-<header class="hero">
+<header class="top">
   <div class="wrap">
-    <div class="mast reveal">
-      <h1><span data-i18n="brand">Hirnholz</span><span class="dot">.</span></h1>
-      <div class="meta"><b id="today"></b><span data-i18n="homeClaim">Futter für den Kopf</span></div>
+    <a href="index.html" class="wm" data-i18n="brand">Hirnholz</a>
+    <div class="switches">
+      <div class="seg" id="looks" role="group" aria-label="Aussehen / Look">
+        <button type="button" data-look="paper" data-i18n="lookPaper">Papier</button><button type="button" data-look="walnut" data-i18n="lookWalnut">Walnuss</button>
+      </div>
+      <span class="sep" aria-hidden="true"></span>
+      <div class="seg lang" role="group" aria-label="Sprache / Language">
+        <button type="button" data-lang="de">DE</button><button type="button" data-lang="en">EN</button>
+      </div>
     </div>
-    <h2 class="headline story reveal">
-      <span data-i18n="homeHead">Jeden Tag etwas, das du noch nicht wusstest.</span>
-      <span class="soft" data-i18n="homeSub"></span>
-    </h2>
   </div>
 </header>
 
-<section class="stage">
+<section class="hero">
+  <nav class="trunk" id="trunk" aria-label="Die letzten Geschichten"><ul class="sr" id="ringLinks"></ul></nav>
   <div class="wrap">
-    <div class="group-head reveal"><h2 data-i18n="homeProjects">Projekte</h2><span></span><span class="n" id="count"></span></div>
-    <div class="projects" id="projects"></div>
-
-    <div class="about">
-      <div class="reveal">
-        <h2 data-i18n="homeHowHead">So entsteht Hirnholz</h2>
-        <p data-i18n="homeHow"></p>
-        <div class="source">
-          <a class="row" href="redmarks.html">
-            <span class="k">Redmarks</span><span data-i18n="homeRedmarks"></span><span class="go">→</span>
-          </a>
-        </div>
-      </div>
-      <div class="reveal">
-        <h2 data-i18n="homeNameHead">Warum Hirnholz?</h2>
-        <p data-i18n="homeName"></p>
-      </div>
+    <div class="glass">
+    <h1 class="wm" data-i18n="brand">Hirnholz</h1>
+    <p class="sub" id="sub"></p>
+    <div class="meta caps"><b id="today"></b><span id="ringsLabel" hidden></span></div>
     </div>
   </div>
 </section>
 
+<main class="wrap">
+  <section class="contents">
+    <div class="head reveal"><span class="caps" data-i18n="homeProjects">Inhalt</span><span class="caps" id="count"></span></div>
+    <div id="projects"></div>
+    <a class="entry small reveal" href="redmarks.html">
+      <span class="no" data-i18n="homeAppendix">Anh.</span>
+      <h2>Re<span class="ins">[d]</span>marks</h2>
+      <p data-i18n="homeRedmarks"></p>
+      <span class="go" aria-hidden="true">→</span>
+    </a>
+  </section>
+
+  <section class="about">
+    <div class="reveal">
+      <h3 data-i18n="homeNameHead">Warum Hirnholz?</h3>
+      <p data-i18n="homeName"></p>
+    </div>
+    <div class="reveal">
+      <h3 data-i18n="homeHowHead">So entsteht Hirnholz</h3>
+      <p data-i18n="homeHow"></p>
+    </div>
+  </section>
+</main>
+
 <footer>
   <div class="wrap">
-    <a href="index.html" class="logo" data-i18n="brand">Hirnholz</a>
-    <a href="redmarks.html">Redmarks</a>
+    <span class="wm" data-i18n="brand">Hirnholz</span>
+    <nav class="caps">
+      <a href="stauner.html" data-i18n="navToday">Heute</a>
+      <a href="sammlung.html" data-i18n="navCollection">Sammlung</a>
+      <a href="zeitsprung.html" data-i18n="navTime">Zeitsprung</a>
+      <a href="redmarks.html">Re[d]marks</a>
+    </nav>
   </div>
 </footer>
 
@@ -102,40 +199,42 @@
 <script>
   Object.assign(I18N.de, {
     homeClaim: 'Futter für den Kopf',
-    homeHead: 'Jeden Tag etwas, das du noch nicht wusstest.',
-    homeSub: 'Eine Geschichte, die eine verbreitete Annahme an der Forschung misst. Und ein Ereignis, das heute vor Jahren geschah.',
-    homeProjects: 'Projekte', homeLive: n => n === 1 ? '1 Projekt' : `${n} Projekte`,
-    homeToday: 'Heute', homeHowHead: 'So entsteht Hirnholz',
-    homeHow: 'Die Geschichten wurden mit KI entworfen und danach einzeln überarbeitet. Erfundene Studien und Zahlen flogen raus, jede Geschichte verweist jetzt auf veröffentlichte Forschung. Fehler bleiben möglich, deshalb steht die Quelle immer dabei.',
-    homeRedmarks: 'Wie aus 487 KI-Geschichten 230 geprüfte wurden',
+    homeSub: '<b>Futter für den Kopf,</b> jeden Tag: eine verbreitete Annahme, an der Forschung geprüft. Und ein Moment aus der Geschichte, an den es sich zu erinnern lohnt.',
+    homeProjects: 'Inhalt', homeLive: n => n === 1 ? '1 Projekt' : `${n} Projekte`, homeAppendix: 'Anh.',
+    homeToday: 'Heute', homeTodayStory: 'Die Geschichte von heute',
+    lookPaper: 'Papier', lookWalnut: 'Walnuss',
+    rings: 'Ein Ring pro Tag · innen heute',
+    homeRedmarks: 'Wie aus 487 KI-Geschichten 230 geprüfte wurden. Die Originale, so wie sie im Lektorat aussahen.',
     homeNameHead: 'Warum Hirnholz?',
-    homeName: 'Hirnholz ist der Querschnitt durch einen Stamm, dort, wo die Jahresringe sichtbar werden. Man sieht, wie etwas gewachsen ist. Darum geht es hier: ein kurzer Blick, der die Tiefe darunter zeigt.'
+    homeName: 'Hirnholz ist der Querschnitt durch einen Stamm, dort, wo die Jahresringe sichtbar werden. Man sieht, wie etwas gewachsen ist. Darum geht es hier: ein kurzer Blick, der die Tiefe darunter zeigt. Die Ringe oben wachsen genauso: innen die Geschichte von heute, um sie herum die der Tage davor. Jeder Ring führt zu seiner Geschichte.',
+    homeHowHead: 'So entsteht Hirnholz',
+    homeHow: 'Die Geschichten wurden mit KI entworfen und danach einzeln überarbeitet. Erfundene Studien und Zahlen flogen raus, jede Geschichte verweist jetzt auf veröffentlichte Forschung. Fehler bleiben möglich, deshalb steht die Quelle immer dabei.'
   });
   Object.assign(I18N.en, {
-    homeClaim: 'Food for thought',
-    homeHead: "Something you didn't know, every day.",
-    homeSub: 'A story that checks a common belief against research. And something that happened on this day, years ago.',
-    homeProjects: 'Projects', homeLive: n => n === 1 ? '1 project' : `${n} projects`,
-    homeToday: 'Today', homeHowHead: 'How BrainGrain is made',
-    homeHow: 'The stories were drafted with AI and then revised one by one. Invented studies and numbers were thrown out, and every story now points to published research. Mistakes are still possible, so the source is always there.',
-    homeRedmarks: 'How 487 AI stories became 230 checked ones',
-    homeNameHead: 'Why BrainGrain?',
-    homeName: 'End grain is the cut straight across a trunk, where the growth rings show. You can see how something grew. That is the idea here: a short look that shows the depth underneath. In German, end grain is called Hirnholz, which is where all this started.'
+    homeClaim: 'A grain of thought for every day',
+    homeSub: '<b>A grain of thought for every day:</b> one common belief, checked against research. And one moment from history that is worth remembering.',
+    homeProjects: 'Contents', homeLive: n => n === 1 ? '1 project' : `${n} projects`, homeAppendix: 'App.',
+    homeToday: 'Today', homeTodayStory: 'Today’s story',
+    lookPaper: 'Paper', lookWalnut: 'Walnut',
+    rings: 'One ring per day · today at the centre',
+    homeRedmarks: 'How 487 AI stories became 230 checked ones. The originals, the way they looked on the editor’s desk.',
+    homeNameHead: 'Why Brainwood?',
+    homeName: 'The German name is Hirnholz: the word for end grain, the cut straight across a trunk where the growth rings show. Taken literally, it means brain wood. You can see how something grew, and that is the idea here: a short look that shows the depth underneath. The rings above grow the same way: today’s story at the centre, the days before around it. Each ring leads to its story.',
+    homeHowHead: 'How Brainwood is made',
+    homeHow: 'The stories were drafted with AI and then revised one by one. Invented studies and numbers were thrown out, and every story now points to published research. Mistakes are still possible, so the source is always there.'
   });
 
-  // Live projects. A new project is one more entry here; today() fills the bottom line of its card.
+  // Live projects. A new project is one more entry here; today() fills the "today" column.
   const PROJECTS = [
     {
       href: 'stauner.html',
-      tag: { de: 'Jeden Tag eine Geschichte', en: 'A story every day' },
       title: { de: 'Der tägliche Stauner', en: 'The Daily Wonder' },
       text: { de: 'Was wir über die Welt zu wissen glauben, und was die Forschung dazu sagt. Biologie, Geschichte, Psychologie, Astronomie und mehr, jede Geschichte mit Quelle.',
               en: 'What we think we know about the world, and what research says about it. Biology, history, psychology, astronomy and more, every story with a source.' },
-      today: () => story ? plain(splitTitle(view(story).titel)[0]) : ''
+      today: () => order.length ? titleOf(order[0]) || t('homeTodayStory') : ''
     },
     {
       href: 'zeitsprung.html',
-      tag: { de: 'Heute in der Geschichte', en: 'On this day' },
       title: { de: 'Der tägliche Zeitsprung', en: 'The Daily Time Leap' },
       text: { de: 'Was heute vor Jahren geschah, direkt aus der Wikipedia. Entdeckungen und Aufbrüche zuerst, Kriege und Katastrophen bewusst zuletzt.',
               en: 'What happened on this day, years ago, straight from Wikipedia. Discoveries and firsts come first, wars and disasters deliberately last.' },
@@ -144,32 +243,186 @@
   ];
 
   const $ = id => document.getElementById(id);
-  let story = null;
+  let order = [];   // today first, then the days before
+
+  // the short title in the current language; never German on the English page
+  function titleOf(s) {
+    if (LANG === 'en' && !s.en) return '';
+    return plain(splitTitle(view(s).titel)[0]);
+  }
+
+  /* ---------- looks: Paper and Walnut ---------- */
+  function setLook(look) {
+    document.documentElement.dataset.look = look;
+    try { localStorage.setItem('hirnholz-home-look', look); } catch (e) {}
+    document.querySelectorAll('#looks button').forEach(b => b.setAttribute('aria-pressed', b.dataset.look === look));
+    document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+    paintAll();
+  }
+  document.querySelectorAll('#looks button').forEach(b => b.onclick = () => setLook(b.dataset.look));
+
+  /* ---------- the trunk ----------
+     One ring per day, like growth rings: today's story in the centre, yesterday's around it, and so
+     on outwards. Each ring is its title in bold capitals, repeated until the circle closes; the gap
+     between two rings is about the gap between two letters. Every ring is painted once onto its own
+     layer; moving it is only a rotation, which the graphics card does without redrawing any text. */
+  const RINGS = 9, INNER = 4.4, STEP = .96;   // in font sizes; nine rings, one for each month of work so far
+  const SEP = '  ·  ', FONT = '700 {s}px "Helvetica Neue", Helvetica, Arial, sans-serif';
+  const BASE = 2 * Math.PI / (9 * 60 * 1000);      // default: one turn in about nine minutes
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let rings = [], hover = -1, S = 0, fs = 14, dpr = 1, visible = true, raf = 0, prev = 0;
+
+  function dayLabel(k) {
+    if (LANG === 'en') return k === 0 ? 'Today' : k === 1 ? 'Yesterday' : `${k} days ago`;
+    return k === 0 ? 'Heute' : k === 1 ? 'Gestern' : `Vor ${k} Tagen`;
+  }
+
+  function buildRings() {
+    const trunk = $('trunk');
+    trunk.querySelectorAll('canvas').forEach(c => c.remove());
+    const old = rings;
+    rings = [];
+    for (let k = 0; k < order.length && rings.length < RINGS; k++) {
+      const title = titleOf(order[k]);
+      if (!title) continue;                 // no translation yet: no ring rather than a German one
+      const i = rings.length, cv = document.createElement('canvas');
+      cv.style.transitionDelay = (.1 + i * .12).toFixed(2) + 's';
+      trunk.appendChild(cv);
+      rings.push({ title: title.toUpperCase(), label: dayLabel(k) + ': ' + title, cv,
+                   href: k === 0 ? 'stauner.html' : 'stauner.html?nr=' + order[k].nr,
+                   dir: i % 2 ? -1 : 1, angle: old[i] ? old[i].angle : (i * 1.7) % (2 * Math.PI), boost: 0 });
+    }
+    $('ringLinks').innerHTML = rings.map(g => `<li><a href="${g.href}">${esc(g.label)}</a></li>`).join('');
+    trunk.setAttribute('aria-label', LANG === 'en' ? 'The latest stories' : 'Die letzten Geschichten');
+    $('ringsLabel').textContent = t('rings');
+    $('ringsLabel').hidden = !rings.length;
+  }
+
+  function layout() {
+    S = $('trunk').getBoundingClientRect().width;
+    if (!S || !rings.length) return;
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    // the whole trunk is (INNER + (RINGS-1)·STEP + ½) font sizes in radius and fills the box
+    fs = S / 2 / (INNER + (RINGS - 1) * STEP + .6);
+    rings.forEach((g, i) => {
+      g.r = fs * (INNER + i * STEP);
+      const size = Math.ceil(2 * (g.r + fs));
+      g.size = size;
+      g.cv.width = g.cv.height = Math.round(size * dpr);
+      g.cv.style.width = g.cv.style.height = size + 'px';
+      g.cv.style.margin = `${-size / 2}px 0 0 ${-size / 2}px`;
+      paint(g, i === hover);
+    });
+    place();
+  }
+
+  // paints one ring onto its layer; only needed again when size, colour or language change
+  function paint(g, on) {
+    const ctx = g.cv.getContext('2d'), c = g.size / 2;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, g.cv.width, g.cv.height);
+    ctx.font = FONT.replace('{s}', fs.toFixed(2));
+    ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue(on ? '--ring-hover' : '--ring').trim();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    const cap = ctx.measureText('H').actualBoundingBoxAscent || fs * .72;
+    const widths = {}, w = ch => widths[ch] ?? (widths[ch] = ctx.measureText(ch).width);
+    const circ = 2 * Math.PI * g.r, unit = g.title + SEP, track = fs * .03;
+    const unitW = [...unit].reduce((s, ch) => s + w(ch) + track, 0);
+    const chars = [...unit.repeat(Math.max(1, Math.floor(circ / unitW)))];
+    const total = chars.reduce((s, ch) => s + w(ch) + track, 0);
+    const extra = track + Math.max(0, (circ - total) / chars.length);   // spread so the ring closes exactly
+    let s = 0;
+    for (const ch of chars) {
+      const adv = w(ch) + extra, a = (s + adv / 2) / g.r - Math.PI / 2, cos = Math.cos(a), sin = Math.sin(a);
+      s += adv;
+      // letter upright on the circle, its top facing outwards, centred on the ring's radius
+      ctx.setTransform(-sin * dpr, cos * dpr, -cos * dpr, -sin * dpr, (c + g.r * cos) * dpr, (c + g.r * sin) * dpr);
+      ctx.fillText(ch, 0, cap / 2);
+    }
+  }
+  const paintAll = () => rings.forEach((g, i) => g.size && paint(g, i === hover));
+
+  function place() {
+    rings.forEach(g => { g.cv.style.transform = `rotate(${g.angle.toFixed(5)}rad)`; });
+  }
+
+  // slow and steady; a ring you point at gets a gentle push that fades out over a few seconds
+  function loop(time) {
+    raf = 0;
+    if (!visible || document.hidden || !rings.length) { prev = 0; return; }
+    const dt = prev ? Math.min(64, time - prev) : 16;
+    prev = time;
+    let moving = !still;
+    rings.forEach((g, i) => {
+      if (i === hover) g.boost = Math.min(1, g.boost + dt / 600);
+      else g.boost *= Math.exp(-dt / 1800);
+      if (g.boost < .002) g.boost = 0;
+      if (g.boost) moving = true;
+      const speed = (still ? 0 : BASE) + BASE * 7 * g.boost;
+      g.angle = (g.angle + g.dir * speed * dt) % (2 * Math.PI);
+    });
+    place();
+    if (moving) raf = requestAnimationFrame(loop);
+  }
+  const start = () => { if (!raf) { prev = 0; raf = requestAnimationFrame(loop); } };
+
+  // which ring is under the pointer
+  function ringAt(e) {
+    const box = $('trunk').getBoundingClientRect();
+    const d = Math.hypot(e.clientX - box.left - box.width / 2, e.clientY - box.top - box.height / 2);
+    const i = Math.round((d / fs - INNER) / STEP);
+    return i >= 0 && i < rings.length && Math.abs(d / fs - INNER - i * STEP) <= STEP / 2 ? i : -1;
+  }
+  function setHover(i) {
+    if (i === hover) return;
+    const was = hover;
+    hover = i;
+    if (rings[was]) paint(rings[was], false);
+    if (rings[i]) paint(rings[i], true);
+    $('trunk').classList.toggle('point', i >= 0);
+    $('trunk').title = i >= 0 ? rings[i].label : '';
+    start();
+  }
+  $('trunk').addEventListener('pointermove', e => { if (e.pointerType === 'mouse') setHover(ringAt(e)); });
+  $('trunk').addEventListener('pointerleave', () => setHover(-1));
+  $('trunk').addEventListener('click', e => { const i = ringAt(e); if (i >= 0) location.href = rings[i].href; });
+
+  function growTrunk() {
+    buildRings();
+    layout();
+    requestAnimationFrame(() => requestAnimationFrame(() => $('trunk').classList.add('on')));
+    start();
+  }
+  let resizeTimer = 0;
+  new ResizeObserver(() => { clearTimeout(resizeTimer); resizeTimer = setTimeout(layout, 120); }).observe($('trunk'));
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) start(); }).observe($('trunk'));
+  document.addEventListener('visibilitychange', start);
 
   function render() {
+    $('sub').innerHTML = t('homeSub');
     $('today').textContent = new Date().toLocaleDateString(t('locale'), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     $('count').textContent = t('homeLive', PROJECTS.length);
     $('projects').innerHTML = PROJECTS.map((p, i) => `
-      <a class="card project" href="${esc(p.href)}">
-        <div class="top-line"><span class="tag">${esc(p.tag[LANG])}</span><span>${String(i + 1).padStart(2, '0')}</span></div>
-        <h3>${esc(p.title[LANG])}</h3>
+      <a class="entry" href="${esc(p.href)}">
+        <span class="no">${String(i + 1).padStart(2, '0')}</span>
+        <h2>${esc(p.title[LANG])}</h2>
         <p>${esc(p.text[LANG])}</p>
-        <div class="today"><b>${esc(t('homeToday'))}</b><span>${esc(p.today()) || '&nbsp;'}</span></div>
+        <span class="today"><span class="caps">${esc(t('homeToday'))}</span>${esc(p.today()) || '&nbsp;'}</span>
         <span class="go" aria-hidden="true">→</span>
       </a>`).join('');
     document.title = t('brand') + ' · ' + t('homeClaim');
   }
 
-  lookSwitcher();
-  initLang(render);
+  initLang(() => { render(); if (order.length) growTrunk(); });
+  setLook(document.documentElement.dataset.look);
   render();
   revealAll();
 
-  // today's story title for the first card; the page works without it
   loadStories().then(({ stories, total }) => {
-    const order = cycleOrder(stories, total);
-    story = order[todayPosition(order.length)];
+    const all = cycleOrder(stories, total), pos = todayPosition(all.length);
+    order = all.map((s, k) => all[((pos - k) % all.length + all.length) % all.length]);
     render();
+    growTrunk();
   }).catch(() => {});
 </script>
 </body>
