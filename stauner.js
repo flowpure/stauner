@@ -11,27 +11,26 @@ const STAUNER = {
   // Language for first-time visitors. Switch to 'en' once every story is translated.
   defaultLang: 'de',
 
+  // Archive: only stories that were read by hand are shown, i.e. those in korrekturen.json
+  // plus the ones in `kept` (correct as written). All others stay in sammlung.json, unseen.
+  // Set to false to show every story that isn't hidden.
+  onlyChecked: true,
+  kept: [1, 80, 84, 90, 94, 187, 274, 276, 280, 288, 371, 377, 381, 385, 472, 478],
+
   // Stories that are hidden from the cycle and the collection.
   // Key = Nr. (position in sammlung.json, starting at 1). Remove a line to bring a story back.
-  // quelle = no real source: institute homepage, an invented paper, or a source that says something else
-  // aussage = the claim is wrong, misleading or contradicts its own source
+  // aussage = the claim is wrong and has no honest core, or not yet read and rewritten
   // doppelt = the same topic already exists in the collection
+  // Wrong sources alone never hide a story: they are corrected in korrekturen.json.
   hidden: {
-    3: 'quelle', 4: 'quelle', 5: 'quelle', 6: 'quelle', 7: 'quelle', 8: 'quelle', 9: 'quelle',
-    12: 'quelle', 13: 'quelle', 17: 'quelle', 19: 'quelle', 20: 'quelle', 22: 'quelle', 23: 'quelle',
-    24: 'quelle', 25: 'quelle', 27: 'quelle', 28: 'quelle', 29: 'quelle', 31: 'quelle', 32: 'quelle',
-    34: 'quelle', 35: 'quelle', 37: 'quelle', 39: 'quelle', 40: 'quelle', 41: 'quelle', 42: 'quelle',
-    43: 'quelle', 44: 'quelle', 46: 'quelle', 48: 'quelle', 50: 'quelle', 53: 'quelle', 54: 'quelle',
-    55: 'quelle', 56: 'quelle', 191: 'quelle', 387: 'quelle', 482: 'quelle',
-
-    72: 'aussage', 76: 'aussage', 79: 'aussage', 92: 'aussage', 96: 'aussage', 98: 'aussage',
-    112: 'aussage', 116: 'aussage', 134: 'aussage', 149: 'aussage', 158: 'aussage', 193: 'aussage',
-    195: 'aussage', 219: 'aussage', 223: 'aussage', 229: 'aussage', 234: 'aussage', 239: 'aussage',
-    271: 'aussage', 290: 'aussage', 292: 'aussage', 300: 'aussage', 335: 'aussage', 372: 'aussage',
-    379: 'aussage', 389: 'aussage', 413: 'aussage', 426: 'aussage', 433: 'aussage', 437: 'aussage',
-    438: 'aussage', 450: 'aussage', 454: 'aussage', 467: 'aussage', 470: 'aussage', 471: 'aussage',
-    485: 'aussage', 486: 'aussage', 487: 'aussage',
-
+    13: 'doppelt', 24: 'aussage', 32: 'doppelt', 35: 'doppelt', 41: 'doppelt',
+    335: 'doppelt', 450: 'doppelt', 454: 'aussage',
+    60: 'aussage', 159: 'doppelt', 252: 'doppelt', 351: 'aussage',
+    // read in full, no honest version possible
+    74: 'aussage',
+    // same topic as a better rewritten story (183 → 145 Khipus, 244 → 17 Hungerwinter)
+    183: 'doppelt', 244: 'doppelt',
+    // Shown: every Nr. in korrekturen.json plus `kept` (230 in total). The rest is archived via onlyChecked.
     143: 'doppelt', 153: 'doppelt', 242: 'doppelt', 293: 'doppelt', 306: 'doppelt', 310: 'doppelt',
     316: 'doppelt', 322: 'doppelt', 348: 'doppelt', 349: 'doppelt', 365: 'doppelt', 418: 'doppelt',
     419: 'doppelt', 429: 'doppelt', 430: 'doppelt', 443: 'doppelt', 444: 'doppelt', 452: 'doppelt',
@@ -137,20 +136,21 @@ function initLang(onChange) {
 
 /* ---------- data ---------- */
 // quellen.json comes from the one-time source check (see einmalig.yml).
-// Stories whose DOI doesn't exist or points to a different paper are hidden too.
-const SOURCE_HIDES = ['fehlt', 'abweichend'];
-
+// It never hides a story; it only replaces broken links with the right paper or a search.
 async function loadStories() {
   const optional = f => fetch(f).then(r => r.ok ? r.json() : {}).catch(() => ({}));
-  const [res, en, checked] = await Promise.all([fetch('sammlung.json'), optional('sammlung_en.json'), optional('quellen.json')]);
+  const [res, en, checked, fixes] = await Promise.all([fetch('sammlung.json'), optional('sammlung_en.json'), optional('quellen.json'), optional('korrekturen.json')]);
   if (!res.ok) throw new Error('sammlung.json ' + res.status);
   const all = await res.json();
   const stories = [];
-  all.forEach((s, i) => {
+  all.forEach((raw, i) => {
     const nr = i + 1;
+    // korrekturen.json holds hand-corrected versions; they replace the original text field by field
+    const s = raw && { ...raw, ...fixes[nr] };
     if (!s || !s.titel || STAUNER.hidden[nr]) return;
-    if (checked[nr] && SOURCE_HIDES.includes(checked[nr].status)) return;
-    stories.push({ ...s, nr, area: AREA_OF[s.kategorie] || 'Mensch & Gesellschaft', en: en[nr] || null });
+    if (STAUNER.onlyChecked && !fixes[nr] && !STAUNER.kept.includes(nr)) return;
+    const fixed = checked[nr] && checked[nr].url;
+    stories.push({ ...s, nr, quelle_url: fixed || s.quelle_url, area: AREA_OF[s.kategorie] || 'Mensch & Gesellschaft', en: en[nr] || null });
   });
   return { stories, total: all.length };
 }
@@ -192,6 +192,19 @@ const inline = s => esc(s)
   .replace(/\*\*([^*]+?)\*\*/g, '<strong>$1</strong>')
   .replace(/\*([^*\s][^*]*?)\*/g, '<em>$1</em>');
 const plain = s => String(s ?? '').replace(/\*+/g, '');
+
+// Search link for a source without a working link: the exact paper title in quotes plus the
+// first author. Google only reads the first 32 words, so the full citation is the fallback.
+function scholarUrl(q, fallback) {
+  q = plain(q);
+  const m = q.match(/\((\d{4})[a-z]?\)\s*[:.,–-]?\s*(.+)/);
+  const title = m ? m[2].split(/(?<=[.?!])\s+/)[0].replace(/\.$/, '') : '';
+  const author = (q.match(/^\s*([A-ZÄÖÜ][\w'’-]+)/) || [])[1] || '';
+  const query = title.split(/\s+/).length >= 4
+    ? `"${title}" ${author}`.trim()
+    : (q || fallback || '').split(/\s+/).slice(0, 32).join(' ');
+  return 'https://scholar.google.com/scholar?q=' + encodeURIComponent(query);
+}
 
 // "Die Lüge der X: Warum …" → main line + rest
 function splitTitle(t) {

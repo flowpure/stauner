@@ -1,213 +1,76 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-look="holz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hirnholz</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hirnholz · Umsetzung</title>
+<link rel="stylesheet" href="stauner.css">
 <style>
-  :root {
-    --paper:#f5efe3;--paper-2:#ede4d2;--paper-3:#e2d5be;
-    --ink:#1e1710;--ink-2:#2e2418;--ink-3:#4a3e2c;
-    --muted:#7a6e58;--rule:#cbbfa4;
-    --accent:#8b6340;--accent-2:#6e4e2e;--accent-3:#b08a62;--accent-pale:#e8d8c4;
-    --serif:'Playfair Display',Georgia,serif;
-    --sans:'DM Sans',system-ui,sans-serif;
-  }
-  @media(prefers-color-scheme:dark){
-    :root{
-      --paper:#1e1a12;--paper-2:#26200e;--paper-3:#302818;
-      --ink:#f0e8d4;--ink-2:#d8d0b8;--ink-3:#b0a888;
-      --muted:#887e68;--rule:#3a3020;--accent-pale:#2e2010;
-    }
-  }
-  [data-theme="dark"]{
-    --paper:#1e1a12;--paper-2:#26200e;--paper-3:#302818;
-    --ink:#f0e8d4;--ink-2:#d8d0b8;--ink-3:#b0a888;
-    --muted:#887e68;--rule:#3a3020;--accent-pale:#2e2010;
-  }
-  [data-theme="light"]{
-    --paper:#f5efe3;--paper-2:#ede4d2;--paper-3:#e2d5be;
-    --ink:#1e1710;--ink-2:#2e2418;--ink-3:#4a3e2c;
-    --muted:#7a6e58;--rule:#cbbfa4;--accent-pale:#e8d8c4;
-  }
-  :root {
-    --space-xs:clamp(.5rem,1.5vw,.75rem);
-    --space-s:clamp(.75rem,2vw,1.25rem);
-    --space-m:clamp(1rem,3vw,2rem);
-    --space-l:clamp(1.5rem,4vw,3.5rem);
-    --space-xl:clamp(2rem,6vw,7rem);
-    --pad-x:clamp(1rem,5vw,2rem);
-    --max-w:960px;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{font-size:clamp(15px,1.4vw,18px)}
-  body{background:var(--paper);color:var(--ink);font-family:var(--sans);min-height:100vh;display:flex;flex-direction:column}
-
-  .masthead{background:#1e1710;position:relative;overflow:hidden}
-  .masthead-texture{position:absolute;right:-2%;top:52%;transform:translateY(-50%);width:clamp(140px,36vw,400px);opacity:.15;pointer-events:none;user-select:none;mix-blend-mode:screen;filter:blur(.15px)}
-  @media(max-width:540px){.masthead-texture{opacity:.04;width:clamp(110px,32vw,220px)}}
-  .masthead-inner{max-width:var(--max-w);margin:0 auto;padding:var(--space-m) var(--pad-x) var(--space-s);position:relative;z-index:1}
-  .m-top{display:flex;justify-content:space-between;align-items:center;gap:var(--space-s);margin-bottom:var(--space-s);padding-bottom:var(--space-xs);border-bottom:1px solid rgba(255,255,255,0.1);flex-wrap:wrap}
-  .m-tag{font-family:var(--sans);font-size:clamp(.55rem,.8vw,.7rem);font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#b08a62;text-decoration:none}
-  .m-date{font-family:var(--sans);font-size:clamp(.55rem,.8vw,.7rem);letter-spacing:.1em;color:rgba(255,255,255,0.5)}
-  .m-title-row{display:flex;align-items:baseline;gap:var(--space-s);flex-wrap:wrap}
-  .m-title{font-family:var(--serif);font-size:clamp(2rem,7vw,5.8rem);font-weight:900;line-height:.9;letter-spacing:-.02em;color:#f0e8d4}
-  .m-title-accent{color:#b08a62;font-style:italic}
-  .m-tagline{font-family:var(--sans);font-style:italic;font-size:clamp(.8rem,1.2vw,1rem);color:rgba(255,255,255,0.5);line-height:1.4;max-width:320px;align-self:flex-end;padding-bottom:.2rem}
-  .switch-btn{font-size:.8rem;background:rgba(255,255,255,0.88);border:none;color:#1e1710;width:2rem;height:2rem;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0;line-height:1}
-  .switch-btn:hover{background:#fff;transform:scale(1.05)}
-
-  .band{background:#6e4e2e;padding:clamp(.35rem,.8vw,.6rem) 0}
-  .band-inner{max-width:var(--max-w);margin:0 auto;padding:0 var(--pad-x)}
-  .band-motto{font-family:var(--sans);font-size:clamp(.55rem,.8vw,.65rem);font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,0.8)}
-
-  .main{max-width:var(--max-w);margin:0 auto;padding:var(--space-l) var(--pad-x) var(--space-xl);flex:1;width:100%}
-
-  .intro{max-width:600px;margin-bottom:var(--space-l)}
-  .intro-label{font-family:var(--sans);font-size:clamp(.55rem,.8vw,.65rem);font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:.75rem}
-  .intro-text{font-family:var(--serif);font-size:clamp(1.1rem,2.5vw,1.5rem);font-weight:400;line-height:1.55;color:var(--ink-2)}
-  .intro-sub{margin-top:.75rem;font-size:clamp(.8rem,1.3vw,.9rem);line-height:1.7;color:var(--muted)}
-
-  .section-rule{display:flex;align-items:center;gap:1rem;margin-bottom:var(--space-m)}
-  .section-rule::after{content:'';flex:1;height:1px;background:var(--rule)}
-  .section-label{font-family:var(--sans);font-size:clamp(.5rem,.75vw,.6rem);font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
-
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:var(--space-m)}
-  .card{display:flex;flex-direction:column;background:var(--paper-2);border:1px solid var(--rule);text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s,border-color .2s;animation:rise .5s cubic-bezier(.22,.68,0,1.15) both}
-  .card:nth-child(2){animation-delay:.1s}
-  .card:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(0,0,0,.08)}
-  .card--stein:hover{border-color:#6e6254}
-  .card--gruen:hover{border-color:#4a7c59}
-  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-
-  .card-top{background:#1e1710;padding:var(--space-m) var(--space-m) var(--space-s);flex-shrink:0}
-  .card--stein .card-top{border-bottom:3px solid #6e6254}
-  .card--gruen .card-top{border-bottom:3px solid #4a7c59}
-  .card-kicker{font-family:var(--sans);font-size:clamp(.5rem,.75vw,.58rem);font-weight:600;letter-spacing:.22em;text-transform:uppercase;margin-bottom:.5rem}
-  .card--stein .card-kicker{color:#9a9080}
-  .card--gruen .card-kicker{color:#7aaa88}
-  .card-title{font-family:var(--serif);font-size:clamp(1.4rem,3.5vw,2.2rem);font-weight:900;line-height:1;letter-spacing:-.02em;color:#f0e8d4}
-  .card--stein .card-title em{color:#9a9080;font-style:italic}
-  .card--gruen .card-title em{color:#7aaa88;font-style:italic}
-
-  .card-body{padding:var(--space-m);flex:1;display:flex;flex-direction:column;gap:var(--space-s)}
-  .card-desc{font-size:clamp(.82rem,1.3vw,.9rem);line-height:1.7;color:var(--ink-3)}
-  .card-meta{margin-top:auto;display:flex;align-items:center;gap:.5rem;padding-top:var(--space-s);border-top:1px solid var(--rule)}
-  .card-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
-  .card--stein .card-dot{background:#6e6254}
-  .card--gruen .card-dot{background:#4a7c59}
-  .card-meta-text{font-family:var(--sans);font-size:clamp(.55rem,.8vw,.65rem);color:var(--muted);letter-spacing:.05em}
-  .card-arrow{margin-left:auto;font-size:1rem;transition:transform .2s}
-  .card--stein .card-arrow{color:#6e6254}
-  .card--gruen .card-arrow{color:#4a7c59}
-  .card:hover .card-arrow{transform:translateX(4px)}
-
-  .site-footer{background:var(--paper-3);border-top:1px solid var(--rule)}
-  .footer-inner{max-width:var(--max-w);margin:0 auto;padding:var(--space-s) var(--pad-x);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-s)}
-  .footer-brand{font-family:var(--serif);font-size:clamp(.85rem,1.5vw,1rem);font-weight:700;color:var(--ink-3);letter-spacing:-.01em}
-  .footer-brand span{color:var(--accent);font-style:italic}
-  .footer-copy{font-family:var(--sans);font-size:clamp(.52rem,.75vw,.6rem);letter-spacing:.1em;color:var(--muted)}
-
-  @media(max-width:540px){
-    .m-tagline{display:none}
-    .footer-inner{flex-direction:column;text-align:center}
-  }
+  .files .row { grid-template-columns: 190px minmax(0,1fr) 110px; }
+  .files .row + .row { border-top: 0; }
+  .files .dl { text-align: right; font-weight: 600; color: var(--ink); }
+  .step { margin-top: 56px; }
+  .step h3 { display: flex; gap: 14px; align-items: baseline; font-size: 17px; font-weight: 600; margin-bottom: 16px; }
+  .step h3 .n { font-size: 13px; letter-spacing: .12em; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .step ol { padding-left: 20px; color: var(--ink-2); font-size: 16px; }
+  .step li + li { margin-top: 8px; }
+  .step p { color: var(--grey-2); font-size: 15px; margin-top: 12px; }
+  code { font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--glass-ink); padding: 2px 6px; border-radius: 5px; }
+  @media (max-width: 760px) { .files .row { grid-template-columns: minmax(0,1fr); } .files .dl { text-align: left; } }
 </style>
 </head>
 <body>
-
-<header class="masthead">
-  <img class="masthead-texture" src="texture-holz.webp" alt="">
-  <div class="masthead-inner">
-    <div class="m-top">
-      <span class="m-tag">✦ Hirnholz</span>
-      <div style="display:flex;align-items:center;gap:.6rem">
-        <span class="m-date" id="js-date"></span>
-        <button class="switch-btn" onclick="toggleTheme()" title="Dark/Light Mode">☾</button>
-      </div>
+<header class="hero">
+  <div class="wrap narrow">
+    <div class="mast small"><h1>Umsetzung<span class="dot">.</span></h1>
+      <div class="meta"><b>Der tägliche Stauner</b><span>Vorschau und Dateien</span></div></div>
+    <div class="actions" style="margin-top:0">
+      <a class="btn btn-ink" href="stauner.html">Tagesseite ansehen</a>
+      <a class="btn btn-glass" href="sammlung.html">Sammlung ansehen</a>
     </div>
-    <div class="m-title-row">
-      <h1 class="m-title">Hirn<span class="m-title-accent">holz</span></h1>
-      <p class="m-tagline">Futter für den Kopf. Täglich frisch.</p>
+
+    <div class="step">
+      <h3><span class="n">01</span>Alten Automatismus abschalten</h3>
+      <ol>
+        <li>Im Repo löschen: <code>.github/workflows/daily-story.yml</code>, die Kopie <code>daily-story.yml</code> im Hauptordner und <code>story.json</code>.</li>
+        <li>Settings → Secrets and variables → Actions → <code>ANTHROPIC_API_KEY</code> löschen und den Key in der Anthropic Console widerrufen.</li>
+        <li>Falls ein externer Dienst den Workflow angestoßen hat: dort den Job löschen und dessen GitHub-Token widerrufen.</li>
+      </ol>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">02</span>Neue Dateien in den Hauptordner hochladen</h3>
+      <div class="files">
+        <a class="row" href="stauner.html" download><span class="k">stauner.html</span><span>ersetzt die alte</span><span class="dl">Laden ↓</span></a>
+        <a class="row" href="sammlung.html" download><span class="k">sammlung.html</span><span>ersetzt die alte</span><span class="dl">Laden ↓</span></a>
+        <a class="row" href="stauner.css" download><span class="k">stauner.css</span><span>neu</span><span class="dl">Laden ↓</span></a>
+        <a class="row" href="stauner.js" download><span class="k">stauner.js</span><span>neu</span><span class="dl">Laden ↓</span></a>
+        <a class="row" href="sammlung_en.json" download><span class="k">sammlung_en.json</span><span>neu · 4 englische Geschichten</span><span class="dl">Laden ↓</span></a>
+        <a class="row" href="korrekturen.json" download><span class="k">korrekturen.json</span><span>neu · korrigierte Fassungen fehlerhafter Geschichten</span><span class="dl">Laden ↓</span></a>
+      </div>
+      <p><code>sammlung.json</code> bleibt unverändert. <code>index.html</code> von hier nicht hochladen, das ist nur diese Seite. Danach ist die Seite live und funktioniert schon vollständig.</p>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">03</span>Optional: Quellen prüfen und übersetzen</h3>
+      <p style="margin:0 0 14px">Die inhaltliche Durchsicht ist abgeschlossen: Übersetzt werden die 230 geprüften Geschichten, die archivierten nicht.</p>
+      <ol>
+        <li>Für die Übersetzung: kostenloses Konto für die DeepL API anlegen und den Key kopieren. Ohne Key läuft nur die Quellenprüfung.</li>
+        <li>Settings → Secrets and variables → Actions → New repository secret: Name <code>DEEPL_KEY</code>, Wert der Key.</li>
+        <li><a href="einmalig.yml" download>einmalig.yml</a> in den Ordner <code>.github/workflows/</code> legen: Im Repo auf den Ordner <code>.github</code> klicken, dann auf <code>workflows</code>. Dort oben rechts „Add file“ → „Upload files“, die Datei hineinziehen, unten „Commit changes“.</li>
+        <li>Oben im Repo auf „Actions“ → links „Einmalig: Quellen + Übersetzung“ → rechts „Run workflow“. Nach ein paar Minuten zeigt der Lauf, wie viele Quellen korrekt waren, welche Links repariert und welche auf eine Suche umgestellt wurden. Ausgeblendet wird dabei nichts.</li>
+        <li>Aufräumen, wenn der Lauf grün ist: <code>einmalig.yml</code> wieder löschen (Datei öffnen → „…“ oben rechts → „Delete file“) und das Secret <code>DEEPL_KEY</code> löschen. So kann niemand den Lauf erneut starten.</li>
+      </ol>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">04</span>Später, nur bei Bedarf</h3>
+      <ol>
+        <li><b>Englisch als Startsprache:</b> Wenn die Übersetzung durch ist, <code>stauner.js</code> öffnen → Stift-Symbol → die Zeile <code>defaultLang: 'de',</code> zu <code>defaultLang: 'en',</code> ändern → „Commit changes“. Dann sehen neue Besucher zuerst Englisch.</li>
+        <li><b>Eine ausgeblendete Geschichte zurückholen:</b> In <code>stauner.js</code> unter <code>hidden</code> ihren Eintrag löschen, z. B. <code>98: 'aussage',</code>.</li>
+      </ol>
     </div>
   </div>
 </header>
-
-<div class="band">
-  <div class="band-inner">
-    <span class="band-motto">Ein Ort für Neugier, Staunen und echte Erkenntnis.</span>
-  </div>
-</div>
-
-<main class="main">
-  <div class="intro">
-    <div class="intro-label">Was ist Hirnholz?</div>
-    <p class="intro-text">Hirnholz ist der Querschnitt durch den Stamm, dort wo die Ringe sichtbar werden, wo Tiefe auf Oberfläche trifft.</p>
-    <p class="intro-sub">Zwei tägliche Formate: eine wissenschaftlich belegte Erkenntnis, die deine Annahmen herausfordert. Und ein Blick zurück auf das, was heute vor Jahren wirklich passiert ist.</p>
-  </div>
-
-  <div class="section-rule">
-    <span class="section-label">Die Formate</span>
-  </div>
-
-  <div class="cards">
-    <a href="stauner.html" class="card card--gruen">
-      <div class="card-top">
-        <div class="card-kicker">Täglich um 5:00 Uhr</div>
-        <div class="card-title">Der tägliche <em>Stauner</em></div>
-      </div>
-      <div class="card-body">
-        <p class="card-desc">Was wir über die Welt zu wissen glauben, und was wirklich stimmt. Jeden Tag eine neue, wissenschaftlich belegte Erkenntnis aus Biologie, Geschichte, Wirtschaft oder Astronomie.</p>
-        <div class="card-meta">
-          <span class="card-dot"></span>
-          <span class="card-meta-text">Täglich generiert · Archiv verfügbar</span>
-          <span class="card-arrow">→</span>
-        </div>
-      </div>
-    </a>
-
-    <a href="zeitsprung.html" class="card card--stein">
-      <div class="card-top">
-        <div class="card-kicker">Heute in der Geschichte</div>
-        <div class="card-title">Der tägliche <em>Zeitsprung</em></div>
-      </div>
-      <div class="card-body">
-        <p class="card-desc">Was geschah heute vor Jahren, und warum lohnt es sich, daran zu erinnern? Bereichernde, überraschende Momente aus der Weltgeschichte, täglich neu.</p>
-        <div class="card-meta">
-          <span class="card-dot"></span>
-          <span class="card-meta-text">Tagesaktuell · Historisch belegt</span>
-          <span class="card-arrow">→</span>
-        </div>
-      </div>
-    </a>
-  </div>
-</main>
-
-<footer class="site-footer">
-  <div class="footer-inner">
-    <span class="footer-brand">Hirn<span>holz</span></span>
-    <span class="footer-copy" id="js-year"></span>
-  </div>
-</footer>
-
-<script>
-  let theme = localStorage.getItem('stauner-theme') || 'auto';
-  function applyTheme(t) {
-    document.documentElement[t === 'auto' ? 'removeAttribute' : 'setAttribute']('data-theme', t);
-    const btn = document.querySelector('.switch-btn');
-    if (btn) btn.textContent = t === 'dark' ? '☀' : '☾';
-  }
-  function toggleTheme() {
-    theme = (theme === 'auto' || theme === 'light') ? 'dark' : 'light';
-    localStorage.setItem('stauner-theme', theme);
-    applyTheme(theme);
-  }
-  applyTheme(theme);
-  const now = new Date();
-  document.getElementById('js-date').textContent = now.toLocaleDateString('de-DE', {weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  document.getElementById('js-year').textContent = now.getFullYear();
-</script>
 </body>
 </html>
