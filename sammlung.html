@@ -44,6 +44,15 @@
         <span class="count" id="count" aria-live="polite"></span>
       </label>
       <div class="chips" id="chips" role="group"></div>
+      <div class="order">
+        <div class="seg" id="sort" role="group" data-i18n-label="sortBy">
+          <button type="button" data-s="area" aria-pressed="true" data-i18n="sortArea">Nach Thema</button><button type="button" data-s="nr" aria-pressed="false" data-i18n="sortNr">Nach Nummer</button>
+        </div>
+        <details class="gaps" id="gaps">
+          <summary><span class="q" aria-hidden="true">?</span><span data-i18n="gapQ">Warum fehlen manche Nummern?</span></summary>
+          <div class="a"><span id="gapA"></span><br><a href="redmarks/" id="gapLink"></a></div>
+        </details>
+      </div>
     </div>
   </div>
 </header>
@@ -67,7 +76,10 @@
   const list = document.getElementById('list'), q = document.getElementById('q');
   const chips = document.getElementById('chips'), count = document.getElementById('count');
   const areas = Object.keys(STAUNER.areas);
-  let stories = null, todayNr = 0, area = '';
+  let stories = null, todayNr = 0, area = '', total = 0;
+  // sort: by topic (groups) or by number, i.e. the order the stories were written in. Remembered, and kept in the address (?sort=nr).
+  let sort = new URLSearchParams(location.search).get('sort') === 'nr' ? 'nr' : (() => { try { return localStorage.getItem('hirnholz-sort') || 'area'; } catch (e) { return 'area'; } })();
+  const sortBox = document.getElementById('sort');
 
   // search ignores case and umlaut spelling (ae/ä) and finds both languages
   const norm = s => s.toLowerCase()
@@ -101,7 +113,18 @@
     const words = norm(q.value.trim()).split(/\s+/).filter(Boolean);
     const hits = stories.filter(s => (!area || s.area === area) && words.every(w => s._q.includes(w)));
     count.textContent = t('stories', hits.length);
+    sortBox.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === sort));
+    document.getElementById('gapA').textContent = t('gapA', stories.length, total);
+    document.getElementById('gapLink').innerHTML = esc(t('gapLink')).replace('Re[d]marks', 'Re<i>[d]</i>marks');
     if (!hits.length) { list.innerHTML = `<p class="empty">${esc(t('none'))}</p>`; return; }
+    if (sort === 'nr') {
+      const flat = hits.slice().sort((x, y) => x.nr - y.nr);
+      list.innerHTML = `<section class="group">
+        <div class="group-head"><h2>${esc(t('sortNr'))}</h2><span>${esc(t('numbered'))}</span><span class="n">${flat.length}</span></div>
+        ${flat.map(row).join('')}
+      </section>`;
+      return;
+    }
     list.innerHTML = areas.filter(a => !area || a === area).map(a => {
       const group = hits.filter(s => s.area === a)
         .sort((x, y) => view(x).titel.localeCompare(view(y).titel, t('locale')));
@@ -119,6 +142,16 @@
     area = b.dataset.a;
     render();
   };
+  sortBox.onclick = e => {
+    const b = e.target.closest('button');
+    if (!b || b.dataset.s === sort) return;
+    sort = b.dataset.s;
+    try { localStorage.setItem('hirnholz-sort', sort); } catch (err) {}
+    const u = new URL(location.href);
+    if (sort === 'nr') u.searchParams.set('sort', 'nr'); else u.searchParams.delete('sort');
+    history.replaceState(null, '', u);
+    render();
+  };
   let timer;
   q.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(render, 120); });
 
@@ -129,6 +162,7 @@
     try {
       const data = await loadStories();
       stories = data.stories;
+      total = data.total;
       const order = cycleOrder(stories, data.total);
       todayNr = order[todayPosition(order.length)].nr;
       stories.forEach(s => {

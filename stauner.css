@@ -211,6 +211,23 @@ a.row:hover .go { transform: translate(2px,-2px); }
 .chip[aria-pressed="true"] { color: var(--bg); background: var(--ink); }
 .chip small { font-size: 12px; opacity: .6; font-variant-numeric: tabular-nums; }
 
+/* sort switch and the note on missing numbers */
+.order { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
+.seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--e2); }
+.seg button { font: 500 14px/1 var(--sans); padding: 9px 13px; border: 0; border-radius: 8px; background: none; color: var(--grey-2); cursor: pointer; transition: background .25s, color .25s; }
+.seg button:hover { color: var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--bg); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.gaps { font-size: 15px; color: var(--grey-2); }
+.gaps summary { display: inline-flex; align-items: center; gap: 9px; cursor: pointer; list-style: none; padding: 6px 0; transition: color .2s; }
+.gaps summary::-webkit-details-marker { display: none; }
+.gaps summary:hover, .gaps[open] summary { color: var(--ink); }
+.gaps summary .q { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid currentColor; font: 700 11px/1 var(--sans); }
+.gaps .a { max-width: 620px; margin-top: 10px; padding: 18px 20px; border-radius: 12px; background: var(--e1); font: 400 16px/1.6 var(--serif); color: var(--ink-2); animation: menuIn .35s var(--ease); }
+.gaps .a a { display: inline-block; margin-top: 10px; font: 600 14px/1.3 var(--sans); color: var(--ink); text-decoration: none; }
+.gaps .a a i { font-style: normal; color: #cf2a1e; }
+@keyframes menuIn { from { opacity: 0; transform: translateY(-4px); } }
+.entry .no b { color: var(--ink); font-weight: 600; }
+
 .group { margin-top: 64px; }
 .group-head { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 18px; align-items: baseline; padding-bottom: 14px; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--grey); }
 .group-head h2 { font-size: 15px; font-weight: 600; color: var(--ink); letter-spacing: 0; }
