@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Der tägliche Stauner · Hirnholz</title>
 <meta name="description" content="Was wir über die Welt zu wissen glauben. Und was wirklich stimmt. Jeden Tag eine Geschichte.">
+<meta property="og:site_name" content="Brainwood · Hirnholz">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Der tägliche Stauner · Hirnholz">
+<meta property="og:description" content="Was wir über die Welt zu wissen glauben. Und was die Forschung dazu sagt. Jeden Tag eine geprüfte Geschichte.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="stauner.css">
 </head>
 <body>
@@ -15,7 +20,8 @@
     <ul>
       <li><a href="stauner.html" aria-current="page" data-i18n="navToday">Heute</a></li>
       <li><a href="sammlung.html" data-i18n="navCollection">Sammlung</a></li>
-      <li class="opt"><a href="zeitsprung.html" data-i18n="navTime">Zeitsprung</a></li>
+      <li><a href="zeitsprung.html" data-i18n="navTime">Zeitsprung</a></li>
+      <li class="rm"><a href="redmarks/">Re<i>[d]</i>marks</a></li>
     </ul>
     <div class="lang" role="group" aria-label="Sprache / Language">
       <button type="button" data-lang="de">DE</button><button type="button" data-lang="en">EN</button>
@@ -37,6 +43,7 @@
         <span class="num" id="nr"></span>
         <span class="eyebrow kicker"><i></i><span id="area"></span></span>
         <span class="eyebrow right" id="date"></span>
+        <button type="button" class="share-chip" id="shareTop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span data-i18n="share">Teilen</span></button>
       </div>
       <h2 class="headline story reveal" id="title"></h2>
     </div>
@@ -52,8 +59,12 @@
       <div class="aside reveal" id="aside" hidden><b data-i18n="didYouKnow">Schon gewusst?</b><p id="bonus"></p></div>
       <div class="source reveal" id="source"></div>
       <p class="fine reveal" data-i18n="disclaimer"></p>
+      <a class="row making reveal" id="making" href="redmarks/">
+        <span class="k">Re<i>[d]</i>marks</span><span id="makingText"></span><span class="go">→</span>
+      </a>
       <div class="actions reveal">
-        <a href="sammlung.html" class="btn btn-ink" data-i18n="toCollection">Zur Sammlung</a>
+        <button type="button" id="share" class="btn btn-ink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span data-i18n="shareStory">Geschichte teilen</span></button>
+        <a href="sammlung.html" class="btn btn-glass" data-i18n="toCollection">Zur Sammlung</a>
         <a href="#" id="random" class="btn btn-glass" data-i18n="random">Zufällige Geschichte</a>
       </div>
     </div>
@@ -65,7 +76,11 @@
 <footer>
   <div class="wrap">
     <a href="index.html" class="logo" data-i18n="brand">Hirnholz</a>
-    <a href="sammlung.html" data-i18n="toCollection">Zur Sammlung</a>
+    <span class="links">
+      <a href="sammlung.html" data-i18n="toCollection">Zur Sammlung</a>
+      <a href="redmarks/">Re<i>[d]</i>marks</a>
+      <a href="index.html#kontakt" data-i18n="menuContact">Kontakt</a>
+    </span>
   </div>
 </footer>
 
@@ -75,7 +90,7 @@
   let state = null;
 
   function render() {
-    const { s, archive } = state;
+    const { s, archive, order } = state;
     const v = view(s);
     const sub = s.kategorie && s.kategorie !== s.area ? ' · ' + nameOf(s.kategorie) : '';
 
@@ -84,8 +99,11 @@
     $('today').textContent = new Date().toLocaleDateString(t('locale'), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     $('date').textContent = archive ? t('fromCollection') : '';
 
+    // a shared link opened on a later day says which day's story it was
+    const shown = archive ? shownOn(order, s) : null;
+    const archiveText = shown ? t('shownOn', shown.toLocaleDateString(t('locale'), { day: 'numeric', month: 'long', year: 'numeric' })) : t('readingArchive');
     $('notice').innerHTML =
-      (archive ? `<div class="notice">${esc(t('readingArchive'))}<a href="stauner.html">${esc(t('toToday'))}</a></div>` : '') +
+      (archive ? `<div class="notice">${esc(archiveText)}<a href="stauner.html">${esc(t('toToday'))}</a></div>` : '') +
       (v.fallback ? `<div class="notice">${esc(t('notTranslated'))}</div>` : '');
 
     const [main, rest] = splitTitle(plain(v.titel));
@@ -107,7 +125,17 @@
        </a>`;
 
     document.title = main + ' · ' + t('daily');
+
+    // the way behind the scenes: straight to the original for the stories shown on Re[d]marks
+    const isCase = REDMARKS_CASES.includes(s.nr);
+    $('making').href = 'redmarks/' + (isCase ? '#nr-' + s.nr : '');
+    $('makingText').textContent = t(isCase ? 'makingCase' : 'making');
   }
+
+  // sharing always uses the story's own link, so "today" never turns into a different story later
+  const share = () => state && shareLink(permalink(state.s), splitTitle(plain(view(state.s).titel))[0] + ' · ' + t('daily'));
+  $('share').onclick = share;
+  $('shareTop').onclick = share;
 
   lookSwitcher();
   initLang(() => state && render());
@@ -120,7 +148,7 @@
       const asked = Number(new URLSearchParams(location.search).get('nr'));
       const picked = asked ? order.find(s => s.nr === asked) : null;
       const s = picked || order[pos];
-      state = { s, archive: order.indexOf(s) !== pos };
+      state = { s, archive: order.indexOf(s) !== pos, order };
 
       $('random').onclick = e => {
         e.preventDefault();

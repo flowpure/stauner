@@ -6,6 +6,13 @@
 <title>Hirnholz · Futter für den Kopf</title>
 <meta name="description" content="Futter für den Kopf: jeden Tag eine geprüfte Geschichte und ein Blick zurück. Brainwood, a grain of thought for every day.">
 <meta name="theme-color" content="#16100b">
+<meta property="og:site_name" content="Brainwood · Hirnholz">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hirnholz · Brainwood">
+<meta property="og:description" content="Futter für den Kopf: jeden Tag eine geprüfte Geschichte und ein Blick zurück. A grain of thought for every day.">
+<meta property="og:url" content="https://brainwood.org/">
+<link rel="canonical" href="https://brainwood.org/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script>
   // set the look before the first paint, so nothing flashes
   try { const l = localStorage.getItem('hirnholz-home-look'); if (l === 'paper' || l === 'walnut') document.documentElement.dataset.look = l; } catch (e) {}
@@ -82,6 +89,24 @@
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; list-style: none; }
   .sr a:focus { position: fixed; left: 16px; top: 16px; width: auto; height: auto; clip: auto; padding: 10px 14px; background: var(--ink); color: var(--bg); z-index: 9; }
 
+  /* the heart of the trunk: shows which story the ring you point at (or tap) tells. Today's by default. */
+  .core { position: absolute; left: 50%; top: 50%; z-index: 2; width: var(--core, 0px); height: var(--core, 0px); transform: translate(-50%, -50%);
+    border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .55em; padding: 0 13%;
+    text-align: center; font-size: var(--cfs, 14px); opacity: 0; transition: opacity 1.2s var(--ease) 1s; }
+  .trunk.on .core { opacity: 1; }
+  .core-day { font: 700 max(9px, .42em)/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--oak); }
+  .core-title { font: 700 1em/1.14 var(--serif); letter-spacing: -.015em; color: var(--ink); overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; text-wrap: balance; }
+  .core-go { font: 700 max(9px, .4em)/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); transition: color .3s; }
+  .core:hover .core-go, .core:focus-visible .core-go { color: var(--ink); }
+  .core.swap > * { animation: coreSwap .5s var(--ease); }
+  @keyframes coreSwap { from { opacity: 0; transform: translateY(5px); } }
+
+  /* the hint under the date: says what the rings are, with a small ring that breathes */
+  .hint { display: inline-flex; align-items: center; gap: 10px; color: var(--oak); }
+  .hint::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid currentColor; animation: breathe 2.6s var(--ease) infinite; }
+  @keyframes breathe { 0%, 100% { transform: scale(.8); opacity: .55; } 50% { transform: scale(1.15); opacity: 1; } }
+
   /* ---------- contents, like the first page of a well-made book ---------- */
   .contents { padding: clamp(50px, 8vw, 100px) 0 0; }
   .contents .head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 18px; border-bottom: 1px solid var(--line-2); }
@@ -105,6 +130,49 @@
   .about { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 80px; padding: clamp(70px, 10vw, 120px) 0 clamp(70px, 9vw, 110px); }
   .about h3 { font: 700 24px/1.15 var(--serif); letter-spacing: -.02em; margin-bottom: 14px; }
   .about p { font-size: 16.5px; line-height: 1.7; color: var(--ink-2); text-wrap: pretty; }
+  .about p a, .behind p a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-2); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: text-decoration-color .3s; }
+  .about p a:hover, .behind p a:hover { text-decoration-color: var(--ink); }
+
+  /* ---------- Re[d]marks: its own little brand, laid on the page like a sheet from the editor's desk ---------- */
+  .rm { margin-top: clamp(70px, 10vw, 120px); --rm-paper: #f2ece0; --rm-red: #cf2a1e; --rm-yellow: #ffd60a;
+    --rm-type: "Courier Prime", "Courier New", Courier, monospace; --rm-hand: "Bradley Hand", "Segoe Print", "Chalkboard SE", cursive; }
+  .rm-card { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 44px clamp(30px, 5vw, 72px); align-items: center;
+    padding: clamp(34px, 5.4vw, 68px); border-radius: 22px; background: #12110f; color: var(--rm-paper); overflow: hidden; }
+  .rm-kicker { color: var(--rm-yellow); }
+  .rm-brand { font: 700 clamp(54px, 8vw, 112px)/.9 var(--serif); letter-spacing: -.035em; margin: 20px 0 0 -.03em; white-space: nowrap; }
+  .rm-brand .ins { color: var(--rm-red); margin: 0 .02em; letter-spacing: 0; }
+  .rm-brand .br { font-weight: 400; }
+  .rm-brand .d { display: inline-block; font: 400 .74em/1 var(--rm-hand); margin: 0 .05em; transform: rotate(-5deg) translateY(-.05em); }
+  .rm-lede { margin-top: 26px; max-width: 480px; font: 400 clamp(17px, 1.6vw, 19.5px)/1.6 var(--serif); color: #d9d1c3; text-wrap: pretty; }
+  .rm-lede b { color: #fff; }
+  .rm-go { display: inline-block; margin-top: 30px; padding-bottom: 5px; border-bottom: 1px solid currentColor; font: 700 12px/1 var(--sans); letter-spacing: .16em;
+    text-transform: uppercase; color: var(--rm-yellow); transition: transform .4s var(--ease); }
+  .rm-card:hover .rm-go { transform: translateX(6px); }
+  .rm-sheet { position: relative; padding: 28px 28px 24px; background: var(--rm-paper); color: #1d1a16; font-family: var(--rm-type);
+    transform: rotate(1.6deg); box-shadow: 0 30px 60px -22px rgba(0,0,0,.75); transition: transform .9s var(--ease); }
+  .rm-card:hover .rm-sheet { transform: rotate(0deg) translateY(-4px); }
+  .rm-label { font: 700 11px/1 var(--rm-type); letter-spacing: .16em; text-transform: uppercase; color: #8a8174; }
+  .rm-line { margin-top: 14px; font: 400 15px/1.75 var(--rm-type); }
+  .rm-line .x { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M0 6.2 C 20 4.8 38 6.6 55 5.2 S 85 4.4 100 5.4' stroke='%23cf2a1e' stroke-width='1.7' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 0 55% / 0% 100%;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-size 1.1s cubic-bezier(.6,.1,.3,1) .6s; }
+  .rm-note { margin-top: 8px; font: 400 23px/1.2 var(--rm-hand); color: var(--rm-red); transform: rotate(-3deg); transform-origin: left; opacity: 0; transition: opacity .5s 1.7s; }
+  .rm-tally { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 6px 14px; margin-top: 22px; padding-top: 16px; border-top: 1px dashed #b8ad98; }
+  .rm-tally b { display: block; font: 700 clamp(22px, 2.4vw, 28px)/1 var(--rm-type); margin-bottom: 6px; }
+  .rm-tally span { font: 400 12px/1.35 var(--rm-type); color: #4a443b; }
+  .rm-tally .ok b { display: inline-block; padding: 0 .12em; background: linear-gradient(100deg, rgba(255,214,10,.55), rgba(255,214,10,.7)); }
+  .rm.in .rm-line .x { background-size: 100% 100%; }
+  .rm.in .rm-note { opacity: 1; }
+
+  /* ---------- who's behind it, and how to get in touch ---------- */
+  .behind { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 80px; padding: clamp(60px, 9vw, 100px) 0 clamp(70px, 9vw, 110px); border-top: 1px solid var(--line); scroll-margin-top: 80px; }
+  .behind h3 { font: 700 clamp(30px, 3.6vw, 44px)/1.05 var(--serif); letter-spacing: -.025em; }
+  .behind p { font-size: 16.5px; line-height: 1.7; color: var(--ink-2); text-wrap: pretty; }
+  .lines { margin-top: 28px; border-top: 1px solid var(--line); scroll-margin-top: 90px; }
+  .line { display: grid; grid-template-columns: 130px minmax(0, 1fr) 20px; gap: 16px; align-items: baseline; padding: 17px 0; border-bottom: 1px solid var(--line); }
+  .line .v { color: var(--ink); font-weight: 700; overflow-wrap: anywhere; }
+  .line .go { color: var(--muted); text-align: right; transition: transform .3s var(--ease), color .3s; }
+  .line:hover .go { transform: translate(2px, -2px); color: var(--ink); }
+  .behind .fine { margin-top: 22px; font-size: 13.5px; line-height: 1.6; color: var(--muted); }
 
   footer { border-top: 1px solid var(--line); }
   footer .wrap { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 14px; padding-top: 30px; padding-bottom: 40px; }
@@ -127,6 +195,11 @@
     .entry .today { grid-column: 2; grid-row: auto; padding-top: 16px; }
     .entry .go { grid-column: 3; }
     .about { grid-template-columns: 1fr; }
+    .rm-card { grid-template-columns: 1fr; }
+    .rm-brand { font-size: clamp(44px, 13vw, 84px); }
+    .rm-sheet { transform: rotate(-1deg); }
+    .behind { grid-template-columns: 1fr; }
+    .line { grid-template-columns: 104px minmax(0, 1fr) 16px; gap: 12px; }
     .switches { gap: 10px; }
     header.top .bar { gap: 14px; padding-left: 16px; }
   }
@@ -137,6 +210,8 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .reveal { opacity: 1; transform: none; transition: none; }
+    .hint::before { animation: none; }
+    .rm-line .x, .rm-note { transition: none; }
   }
 </style>
 </head>
@@ -158,12 +233,14 @@
 </header>
 
 <section class="hero">
-  <nav class="trunk" id="trunk" aria-label="Die letzten Geschichten"><ul class="sr" id="ringLinks"></ul></nav>
+  <nav class="trunk" id="trunk" aria-label="Die letzten Geschichten"><ul class="sr" id="ringLinks"></ul>
+    <a class="core" id="core" href="stauner.html"><span class="core-day" id="coreDay"></span><span class="core-title" id="coreTitle"></span><span class="core-go" id="coreGo"></span></a>
+  </nav>
   <div class="wrap">
     <div class="glass">
     <h1 class="wm" data-i18n="brand">Hirnholz</h1>
     <p class="sub" id="sub"></p>
-    <div class="meta caps"><b id="today"></b><span id="ringsLabel" hidden></span></div>
+    <div class="meta caps"><b id="today"></b><span class="hint" id="ringsLabel" hidden></span></div>
     </div>
   </div>
 </section>
@@ -172,11 +249,26 @@
   <section class="contents">
     <div class="head reveal"><span class="caps" data-i18n="homeProjects">Inhalt</span><span class="caps" id="count"></span></div>
     <div id="projects"></div>
-    <a class="entry small reveal" href="redmarks.html">
-      <span class="no" data-i18n="homeAppendix">Anh.</span>
-      <h2>Re<span class="ins">[d]</span>marks</h2>
-      <p data-i18n="homeRedmarks"></p>
-      <span class="go" aria-hidden="true">→</span>
+  </section>
+
+  <section class="rm reveal" aria-labelledby="rmHead">
+    <a class="rm-card" href="redmarks/">
+      <div>
+        <span class="caps rm-kicker" data-i18n="rmKicker">Die Geschichte hinter den Geschichten</span>
+        <h2 class="rm-brand" id="rmHead" aria-label="Re[d]marks">Re<span class="ins" aria-hidden="true"><span class="br">[</span><span class="d">d</span><span class="br">]</span></span>marks</h2>
+        <p class="rm-lede" id="rmLede"></p>
+        <span class="rm-go" data-i18n="rmGo">Ins Lektorat →</span>
+      </div>
+      <div class="rm-sheet" aria-hidden="true">
+        <div class="rm-label" data-i18n="rmLabel">Quelle · Nr. 446</div>
+        <p class="rm-line"><span class="x">Gaudette et al. (2015): Frequency Response Analysis of Edison Phonograph Recordings: Mechanical Filtering as Acoustic Feature. J. Audio Eng. Soc. 63(10).</span></p>
+        <div class="rm-note" data-i18n="rmNote">Gibt es nicht.</div>
+        <div class="rm-tally">
+          <div><b>487</b><span data-i18n="rmT1">KI-Entwürfe</span></div>
+          <div><b>≈ ⅔</b><span data-i18n="rmT2">mit Erfundenem</span></div>
+          <div class="ok"><b>230</b><span data-i18n="rmT3">geprüft und online</span></div>
+        </div>
+      </div>
     </a>
   </section>
 
@@ -187,7 +279,24 @@
     </div>
     <div class="reveal">
       <h3 data-i18n="homeHowHead">So entsteht Hirnholz</h3>
-      <p data-i18n="homeHow"></p>
+      <p id="how"></p>
+    </div>
+  </section>
+
+  <section class="behind" id="dahinter">
+    <div class="reveal">
+      <h3 data-i18n="behindHead">Wer dahinter steht</h3>
+    </div>
+    <div class="reveal">
+      <p id="behind"></p>
+      <div class="lines" id="kontakt">
+        <a class="line mail" data-u="hallo" data-d="brainwood.org" href="#kontakt"><span class="caps" data-i18n="contactK">Schreib mir</span><span class="v">hallo [at] brainwood.org</span><span class="go" aria-hidden="true">↗</span></a>
+        <a class="line" href="https://cnud.me"><span class="caps" data-i18n="moreK">Mehr Projekte</span><span class="v">cnud.me</span><span class="go" aria-hidden="true">↗</span></a>
+        <a class="line" href="https://youtube.com/@cnud" target="_blank" rel="noopener"><span class="caps">YouTube</span><span class="v">@cnud</span><span class="go" aria-hidden="true">↗</span></a>
+      </div>
+      <p class="fine" data-i18n="privacy"></p>
+      <!-- Falls du Name und Anschrift angeben möchtest (siehe Hinweis), hier einfügen, z. B.:
+      <p class="fine">Verantwortlich: Vorname Nachname, Straße Nr., PLZ Ort</p> -->
     </div>
   </section>
 </main>
@@ -199,7 +308,8 @@
       <a href="stauner.html" data-i18n="navToday">Heute</a>
       <a href="sammlung.html" data-i18n="navCollection">Sammlung</a>
       <a href="zeitsprung.html" data-i18n="navTime">Zeitsprung</a>
-      <a href="redmarks.html">Re[d]marks</a>
+      <a href="redmarks/">Re[d]marks</a>
+      <a href="#kontakt" data-i18n="menuContact">Kontakt</a>
     </nav>
   </div>
 </footer>
@@ -212,12 +322,21 @@
     homeProjects: 'Inhalt', homeLive: n => n === 1 ? '1 Projekt' : `${n} Projekte`, homeAppendix: 'Anh.',
     homeToday: 'Heute', homeTodayStory: 'Die Geschichte von heute',
     lookPaper: 'Papier', lookWalnut: 'Walnuss',
-    rings: 'Ein Ring pro Tag · innen heute',
+    rings: () => matchMedia('(hover: hover)').matches ? 'Jeder Ring ist eine Geschichte · zeig auf einen' : 'Jeder Ring ist eine Geschichte · tipp auf einen',
+    ringRead: 'Lesen →', ringReadTouch: 'Nochmal tippen →',
     homeRedmarks: 'Wie aus 487 KI-Geschichten 230 geprüfte wurden. Die Originale, so wie sie im Lektorat aussahen.',
     homeNameHead: 'Warum Hirnholz?',
     homeName: 'Hirnholz ist der Querschnitt durch einen Stamm, dort, wo die Jahresringe sichtbar werden. Man sieht, wie etwas gewachsen ist. Darum geht es hier: ein kurzer Blick, der die Tiefe darunter zeigt. Die Ringe oben wachsen genauso: innen die Geschichte von heute, um sie herum die der Tage davor. Jeder Ring führt zu seiner Geschichte.',
     homeHowHead: 'So entsteht Hirnholz',
-    homeHow: 'Die Geschichten wurden mit KI entworfen und danach einzeln überarbeitet. Erfundene Studien und Zahlen flogen raus, jede Geschichte verweist jetzt auf veröffentlichte Forschung. Fehler bleiben möglich, deshalb steht die Quelle immer dabei.'
+    homeHow: 'Die Geschichten wurden mit KI entworfen und danach einzeln überarbeitet. Erfundene Studien und Zahlen flogen raus, jede Geschichte verweist jetzt auf veröffentlichte Forschung. Fehler bleiben möglich, deshalb steht die Quelle immer dabei. Wie das Lektorat aussah, zeigt <a href="redmarks/">Re[d]marks</a>.',
+    rmKicker: 'Die Geschichte hinter den Geschichten',
+    rmLede: 'Acht Monate lang schrieb eine KI jeden Morgen eine Geschichte für Hirnholz. Jede klang klug, jede hatte eine Quelle. Dann kam der Rotstift: <b>Rund zwei Drittel enthielten erfundene Studien, Zahlen oder Fakten.</b> Hier liegen die Originale, so wie sie im Lektorat aussahen.',
+    rmGo: 'Ins Lektorat →', rmLabel: 'Quelle · Nr. 446', rmNote: 'Gibt es nicht.',
+    rmT1: 'KI-Entwürfe', rmT2: 'mit Erfundenem', rmT3: 'geprüft und online',
+    behindHead: 'Wer dahinter steht',
+    behind: 'Hirnholz ist kein Unternehmen, sondern ein Projekt, das ich privat pflege, eines von mehreren auf <a href="https://cnud.me">cnud.me</a>. Wenn dir ein Fehler auffällt, dir eine Geschichte gefällt oder du eine Idee hast: Schreib mir. Den roten Stift darf hier jeder in die Hand nehmen.',
+    contactK: 'Schreib mir', moreK: 'Mehr Projekte',
+    privacy: 'Keine Cookies, kein Tracking, keine Werbung. Die Seite liegt bei GitHub Pages. Der Zeitsprung lädt seine Texte direkt von der Wikipedia, Re[d]marks lädt Schriften von Google Fonts. Deine Auswahl von Sprache und Look bleibt nur in deinem Browser.'
   });
   Object.assign(I18N.en, {
     homeClaim: 'A grain of thought for every day',
@@ -225,12 +344,21 @@
     homeProjects: 'Contents', homeLive: n => n === 1 ? '1 project' : `${n} projects`, homeAppendix: 'App.',
     homeToday: 'Today', homeTodayStory: 'Today’s story',
     lookPaper: 'Paper', lookWalnut: 'Walnut',
-    rings: 'One ring per day · today at the centre',
+    rings: () => matchMedia('(hover: hover)').matches ? 'Every ring is a story · point at one' : 'Every ring is a story · tap one',
+    ringRead: 'Read →', ringReadTouch: 'Tap again →',
     homeRedmarks: 'How 487 AI stories became 230 checked ones. The originals, the way they looked on the editor’s desk.',
     homeNameHead: 'Why Brainwood?',
     homeName: 'The German name is Hirnholz: the word for end grain, the cut straight across a trunk where the growth rings show. Taken literally, it means brain wood. You can see how something grew, and that is the idea here: a short look that shows the depth underneath. The rings above grow the same way: today’s story at the centre, the days before around it. Each ring leads to its story.',
     homeHowHead: 'How Brainwood is made',
-    homeHow: 'The stories were drafted with AI and then revised one by one. Invented studies and numbers were thrown out, and every story now points to published research. Mistakes are still possible, so the source is always there.'
+    homeHow: 'The stories were drafted with AI and then revised one by one. Invented studies and numbers were thrown out, and every story now points to published research. Mistakes are still possible, so the source is always there. <a href="redmarks/">Re[d]marks</a> shows what the edit looked like.',
+    rmKicker: 'The story behind the stories',
+    rmLede: 'For eight months, an AI wrote a story for Brainwood every morning. Every one sounded clever, every one had a source. Then came the red pen: <b>about two thirds contained invented studies, numbers or facts.</b> Here are the originals, the way they looked on the editor’s desk.',
+    rmGo: 'Open the edit →', rmLabel: 'Source · No. 446', rmNote: 'Doesn’t exist.',
+    rmT1: 'AI drafts', rmT2: 'with made-up bits', rmT3: 'checked and live',
+    behindHead: 'Who’s behind it',
+    behind: 'Brainwood isn’t a company. It’s a project I look after in my own time, one of several on <a href="https://cnud.me">cnud.me</a>. If you spot a mistake, love a story or have an idea: write to me. Anyone may pick up the red pen here.',
+    contactK: 'Write to me', moreK: 'More projects',
+    privacy: 'No cookies, no tracking, no ads. The site is hosted on GitHub Pages. The Time Leap loads its texts straight from Wikipedia, Re[d]marks loads fonts from Google Fonts. Your choice of language and look stays in your browser.'
   });
 
   // Live projects. A new project is one more entry here; today() fills the "today" column.
@@ -297,7 +425,7 @@
       const i = rings.length, cv = document.createElement('canvas');
       cv.style.transitionDelay = (.1 + i * .12).toFixed(2) + 's';
       trunk.appendChild(cv);
-      rings.push({ title: title.toUpperCase(), label: dayLabel(k) + ': ' + title, cv,
+      rings.push({ title: title.toUpperCase(), plain: title, day: dayLabel(k), label: dayLabel(k) + ': ' + title, cv,
                    href: k === 0 ? 'stauner.html' : 'stauner.html?nr=' + order[k].nr,
                    dir: i % 2 ? -1 : 1, angle: old[i] ? old[i].angle : (i * 1.7) % (2 * Math.PI), boost: 0 });
     }
@@ -305,6 +433,26 @@
     trunk.setAttribute('aria-label', LANG === 'en' ? 'The latest stories' : 'Die letzten Geschichten');
     $('ringsLabel').textContent = t('rings');
     $('ringsLabel').hidden = !rings.length;
+    shownCore = null;
+    showCore(hover);
+  }
+
+  // the heart of the trunk names the story of the ring you point at; with no ring, today's
+  let shownCore = null, picked = false;
+  function showCore(i) {
+    const g = rings[i >= 0 ? i : 0];
+    if (!g) return;
+    const core = $('core');
+    core.href = g.href;
+    core.setAttribute('aria-label', g.label);
+    if (shownCore === g) return;
+    shownCore = g;
+    $('coreDay').textContent = g.day;
+    $('coreTitle').textContent = g.plain;
+    $('coreGo').textContent = t(picked ? 'ringReadTouch' : 'ringRead');
+    core.classList.remove('swap');
+    void core.offsetWidth;   // restart the small fade
+    core.classList.add('swap');
   }
 
   function layout() {
@@ -313,6 +461,9 @@
     dpr = Math.min(2, window.devicePixelRatio || 1);
     // the whole trunk is (INNER + (RINGS-1)·STEP + ½) font sizes in radius and fills the box
     fs = S / 2 / (INNER + (RINGS - 1) * STEP + .6);
+    // the heart: a circle just inside the innermost ring, with type that grows with the trunk
+    $('trunk').style.setProperty('--core', (2 * fs * (INNER - .8)).toFixed(1) + 'px');
+    $('trunk').style.setProperty('--cfs', Math.max(12, fs * .56).toFixed(1) + 'px');
     rings.forEach((g, i) => {
       g.r = fs * (INNER + i * STEP);
       const size = Math.ceil(2 * (g.r + fs));
@@ -389,18 +540,54 @@
     if (rings[was]) paint(rings[was], false);
     if (rings[i]) paint(rings[i], true);
     $('trunk').classList.toggle('point', i >= 0);
-    $('trunk').title = i >= 0 ? rings[i].label : '';
+    showCore(i);
     start();
   }
-  $('trunk').addEventListener('pointermove', e => { if (e.pointerType === 'mouse') setHover(ringAt(e)); });
-  $('trunk').addEventListener('pointerleave', () => setHover(-1));
-  $('trunk').addEventListener('click', e => { const i = ringAt(e); if (i >= 0) location.href = rings[i].href; });
+
+  // Mouse: point at a ring to see its story in the middle, click to read it.
+  // Touch: the first tap shows which story the ring tells, a second tap (or a tap in the middle) opens it.
+  let pointer = 'mouse', tourTimer = 0, toured = false, done = false;
+  const seen = () => {
+    if (done) return;
+    done = true;
+    clearTimeout(tourTimer);
+    try { localStorage.setItem('hirnholz-rings', '1'); } catch (e) {}
+  };
+  $('trunk').addEventListener('pointerdown', e => { pointer = e.pointerType; seen(); });
+  $('trunk').addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { seen(); setHover(ringAt(e)); } });
+  $('trunk').addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') setHover(-1); });
+  $('trunk').addEventListener('click', e => {
+    if (e.target.closest('.core')) return;          // the middle is a plain link
+    const i = ringAt(e);
+    if (i < 0) return;
+    if (pointer === 'mouse' || i === hover) { location.href = rings[i].href; return; }
+    picked = true;
+    shownCore = null;
+    setHover(i);
+  });
+
+  // First visit only: the rings show once, by themselves, that each one holds a story.
+  function tour() {
+    let before = false;
+    try { before = localStorage.getItem('hirnholz-rings') === '1'; } catch (e) {}
+    if (toured || done || before || still || rings.length < 3) return;
+    toured = true;
+    const steps = [1, 2, -1];
+    let n = 0;
+    tourTimer = setTimeout(function next() {
+      if (done) return;
+      setHover(steps[n++]);
+      if (n < steps.length) tourTimer = setTimeout(next, 1700);
+      else seen();
+    }, 2600);
+  }
 
   function growTrunk() {
     buildRings();
     layout();
     requestAnimationFrame(() => requestAnimationFrame(() => $('trunk').classList.add('on')));
     start();
+    tour();
   }
   let resizeTimer = 0;
   new ResizeObserver(() => { clearTimeout(resizeTimer); resizeTimer = setTimeout(layout, 120); }).observe($('trunk'));
@@ -409,6 +596,9 @@
 
   function render() {
     $('sub').innerHTML = t('homeSub');
+    $('how').innerHTML = t('homeHow');
+    $('behind').innerHTML = t('behind');
+    $('rmLede').innerHTML = t('rmLede');
     $('today').textContent = new Date().toLocaleDateString(t('locale'), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     $('count').textContent = t('homeLive', PROJECTS.length);
     $('projects').innerHTML = PROJECTS.map((p, i) => `
@@ -421,6 +611,13 @@
       </a>`).join('');
     document.title = t('brand') + ' · ' + t('homeClaim');
   }
+
+  // the address is only put together in the browser, so simple spam bots don't find it in the page
+  document.querySelectorAll('.mail').forEach(a => {
+    const m = a.dataset.u + '@' + a.dataset.d;
+    a.href = 'mailto:' + m + '?subject=' + encodeURIComponent('Brainwood');
+    a.querySelector('.v').textContent = m;
+  });
 
   initLang(() => { render(); if (order.length) growTrunk(); });
   setLook(document.documentElement.dataset.look);
