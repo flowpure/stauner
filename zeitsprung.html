@@ -78,6 +78,7 @@
     <span class="links">
       <a href="stauner.html" data-i18n="toDaily">Zum täglichen Stauner</a>
       <a href="index.html#kontakt" data-i18n="menuContact">Kontakt</a>
+      <a href="datenschutz.html" data-i18n="privacyK">Datenschutz</a>
     </span>
   </div>
 </footer>
@@ -224,7 +225,7 @@
       $('bgText').textContent = ev.page.extract;
       $('source').innerHTML =
         `<a class="row" href="${esc(pageUrl(ev.page))}" target="_blank" rel="noopener">
-           <span class="k">${esc(t('wikiSource'))}</span><span>${esc(t('readOn'))}</span><span class="go">↗</span>
+           <span class="k">${esc(t('wikiSource'))}</span><span>${esc(t('readOn'))}</span><span class="go"><svg class="ic" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></span>
          </a>`;
     } else {
       $('source').innerHTML = '';

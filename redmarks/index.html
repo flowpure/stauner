@@ -24,8 +24,22 @@
     document.documentElement.dataset.lang = lang;
   })();
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Kalam:wght@400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<!-- The three Re[d]marks fonts live in redmarks/fonts/ on this site: no connection to Google. -->
+<style>
+  /* Charter, the Brainwood type. Macs and iPhones use their own copy (local);
+     everyone else gets the free Bitstream Charter from ../fonts/, so the logo looks the same everywhere. */
+  @font-face { font-family: "Charter"; font-weight: 400; font-style: normal; font-display: swap; src: local("Charter Roman"), local("Charter-Roman"), url("../fonts/charter-regular.woff2") format("woff2"); }
+  @font-face { font-family: "Charter"; font-weight: 400; font-style: italic; font-display: swap; src: local("Charter Italic"), local("Charter-Italic"), url("../fonts/charter-italic.woff2") format("woff2"); }
+  @font-face { font-family: "Charter"; font-weight: 700; font-style: normal; font-display: swap; src: local("Charter Bold"), local("Charter-Bold"), url("../fonts/charter-bold.woff2") format("woff2"); }
+  @font-face { font-family: "Charter"; font-weight: 700; font-style: italic; font-display: swap; src: local("Charter Bold Italic"), local("Charter-BoldItalic"), url("../fonts/charter-bold-italic.woff2") format("woff2"); }
+  @font-face { font-family: "Courier Prime"; font-weight: 400; font-style: normal; font-display: swap; src: local("Courier Prime"), url("fonts/CourierPrime-Regular.ttf") format("truetype"); }
+  @font-face { font-family: "Courier Prime"; font-weight: 400; font-style: italic; font-display: swap; src: local("Courier Prime Italic"), url("fonts/CourierPrime-Italic.ttf") format("truetype"); }
+  @font-face { font-family: "Courier Prime"; font-weight: 700; font-style: normal; font-display: swap; src: local("Courier Prime Bold"), url("fonts/CourierPrime-Bold.ttf") format("truetype"); }
+  @font-face { font-family: "Kalam"; font-weight: 400; font-display: swap; src: local("Kalam"), url("fonts/Kalam-Regular.ttf") format("truetype"); }
+  @font-face { font-family: "Barlow Condensed"; font-weight: 500; font-display: swap; src: local("Barlow Condensed Medium"), url("fonts/BarlowCondensed-Medium.ttf") format("truetype"); }
+  @font-face { font-family: "Barlow Condensed"; font-weight: 600; font-display: swap; src: local("Barlow Condensed SemiBold"), url("fonts/BarlowCondensed-SemiBold.ttf") format("truetype"); }
+  @font-face { font-family: "Barlow Condensed"; font-weight: 700; font-display: swap; src: local("Barlow Condensed Bold"), url("fonts/BarlowCondensed-Bold.ttf") format("truetype"); }
+</style>
 <style>
   :root {
     --paper: #f2ece0; --ink: #1d1a16; --ink-2: #4a443b; --muted: #8a8174;
@@ -72,18 +86,20 @@
   .brand { font: 700 clamp(64px, 14vw, 190px)/.9 var(--serif); letter-spacing: -.035em; white-space: nowrap; }
   .brand .ins { color: var(--red); letter-spacing: 0; margin: 0 .02em; }
   .brand .br { font-weight: 400; opacity: 0; transition: opacity .5s .2s; }
-  .brand .d { display: inline-block; font: 400 .74em/1 var(--hand); margin: 0 .05em; transform: rotate(-5deg) translateY(-.05em);
-    opacity: 0; transition: opacity .5s .75s; }
-  .drawn .brand .br, .drawn .brand .d { opacity: 1; }
+  /* the d is set in the same clear serif as the rest of the word: only the colour and the brackets mark the correction */
+  .brand .d { display: inline-block; font-weight: 700; margin: 0 .01em; transform: translateY(6px);
+    opacity: 0; transition: opacity .5s .75s, transform .6s .75s cubic-bezier(.2,.8,.2,1); }
+.drawn .brand .br, .drawn .brand .d { opacity: 1; }
+  .drawn .brand .d { transform: none; }
   .brand-sm { font: 700 15px/1 var(--serif); letter-spacing: 0; text-transform: none; color: #f2ece0; }
   .brand-sm i { color: var(--red); font-style: normal; font-weight: 400; }
-  .brand-sm i b { font: 400 15px/1 var(--hand); }
+  .brand-sm i b { font: 700 15px/1 var(--serif); }
 
   /* yellow commentary: condensed caps, like a sub-editor's label rather than a cartoon */
   .yl { font-family: var(--label); font-weight: 600; text-transform: uppercase; color: var(--yellow); letter-spacing: .015em; line-height: 1.02; }
   .hero .tag1 { position: absolute; right: clamp(18px, 5vw, 56px); bottom: clamp(70px, 10vw, 130px); transform: rotate(-3deg); font-size: clamp(18px, 2vw, 26px); text-align: right; max-width: 300px; }
   .hero .tag1 svg { display: block; margin: 8px 0 0 auto; }
-  @media (max-width: 1080px) { .hero .tag1 { position: static; transform: rotate(-3deg); margin: 34px 0 0; text-align: left; } .hero .tag1 svg { margin-left: 0; transform: scaleX(-1); } }
+  @media (max-width: 1280px) { .hero .tag1 { position: static; transform: rotate(-3deg); margin: 34px 0 0; text-align: left; } .hero .tag1 svg { margin-left: 0; transform: scaleX(-1); } }
 
   /* ledger */
   .ledger { max-width: 1180px; margin: 0 auto; padding: 0 clamp(18px, 5vw, 56px) clamp(60px, 8vw, 100px); }
@@ -536,6 +552,7 @@
   <a href="../index.html" class="wm"><span class="de">Hirnholz</span><span class="en">Brainwood</span></a>
   <span class="brand-sm" aria-label="Re[d]marks">Re<i>[<b>d</b>]</i>marks</span>
   <a href="../sammlung.html"><span class="de">Alle 230 Geschichten →</span><span class="en">All 230 stories →</span></a>
+  <a href="../datenschutz.html"><span class="de">Datenschutz</span><span class="en">Privacy</span></a>
   <button type="button" class="share" id="share"><span class="de">Re[d]marks teilen</span><span class="en">Share Re[d]marks</span></button>
 </footer>
 

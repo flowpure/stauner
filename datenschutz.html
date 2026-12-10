@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="de" data-look="holz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datenschutz · Hirnholz</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="stauner.css">
+<style>
+  /* one file, two languages */
+  html[lang="en"] .de, html[lang="de"] .en { display: none; }
+  .legalpage { padding: 140px 0 90px; }
+  .legalpage h1 { font: 700 clamp(38px, 5vw, 60px)/1 var(--serif); letter-spacing: -.025em; }
+  .legalpage .lead { margin-top: 22px; font: 400 20px/1.55 var(--serif); color: var(--ink-2); }
+  .legalpage dl { margin-top: 48px; border-top: 1px solid var(--line); }
+  .legalpage .item { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 8px 32px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .legalpage dt { font: 600 12px/1.6 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); padding-top: 3px; }
+  .legalpage dd { font: 400 16.5px/1.65 var(--sans); color: var(--ink-2); }
+  .legalpage dd a { color: var(--ink); text-underline-offset: 3px; }
+  .legalpage .stand { margin-top: 28px; font: 400 13px/1.5 var(--sans); color: var(--grey-2); }
+  @media (max-width: 640px) { .legalpage .item { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="Hirnholz">
+  <div class="bar">
+    <a href="index.html" class="logo" data-i18n="brand">Hirnholz</a>
+    <ul>
+      <li><a href="stauner.html" data-i18n="navToday">Heute</a></li>
+      <li><a href="sammlung.html" data-i18n="navCollection">Sammlung</a></li>
+      <li><a href="zeitsprung.html" data-i18n="navTime">Zeitsprung</a></li>
+      <li class="rm"><a href="redmarks/">Re<i>[d]</i>marks</a></li>
+    </ul>
+    <div class="lang" role="group" aria-label="Sprache / Language">
+      <button type="button" data-lang="de">DE</button><button type="button" data-lang="en">EN</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap narrow legalpage">
+  <h1><span class="de">Datenschutz</span><span class="en">Privacy</span></h1>
+  <p class="lead">
+    <span class="de">Kurz gesagt: keine Cookies, kein Tracking, keine Werbung. Hier steht, was trotzdem technisch passiert.</span>
+    <span class="en">In short: no cookies, no tracking, no ads. Here is what still happens on a technical level.</span>
+  </p>
+
+  <dl>
+    <div class="item">
+      <dt><span class="de">Verantwortlich</span><span class="en">Controller</span></dt>
+      <dd>
+        <!-- HIER DEINEN NAMEN EINTRAGEN / put your name here -->
+        [Dein Name]<br>
+        <span class="de">E-Mail:</span><span class="en">Email:</span> <a class="mail" data-u="hallo" data-d="brainwood.org" href="index.html#kontakt">hallo [at] brainwood.org</a>
+      </dd>
+    </div>
+    <div class="item">
+      <dt>Hosting</dt>
+      <dd>
+        <span class="de">Die Seite liegt bei GitHub Pages (GitHub Inc., USA). Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie deine IP-Adresse, um die Seite auszuliefern und vor Angriffen zu schützen. Rechtsgrundlage ist das berechtigte Interesse an einem sicheren Betrieb (Art. 6 Abs. 1 lit. f DSGVO). Details: <a href="https://docs.github.com/site-policy/privacy-policies/github-privacy-statement" target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a>.</span>
+        <span class="en">The site is hosted on GitHub Pages (GitHub Inc., USA). When you visit, GitHub processes technically necessary data such as your IP address to deliver the site and protect it from attacks. The legal basis is the legitimate interest in running it securely (Art. 6(1)(f) GDPR). Details: <a href="https://docs.github.com/site-policy/privacy-policies/github-privacy-statement" target="_blank" rel="noopener">GitHub’s privacy statement</a>.</span>
+      </dd>
+    </div>
+    <div class="item">
+      <dt><span class="de">Zeitsprung</span><span class="en">Time Leap</span></dt>
+      <dd>
+        <span class="de">Der tägliche Zeitsprung lädt seine Texte direkt aus der Wikipedia (Wikimedia Foundation, USA). Dein Browser verbindet sich dafür mit den Servern der Wikipedia, die dabei deine IP-Adresse erhalten. Das passiert nur auf dieser einen Seite.</span>
+        <span class="en">The Daily Time Leap loads its texts straight from Wikipedia (Wikimedia Foundation, USA). Your browser connects to Wikipedia’s servers, which receive your IP address. This only happens on that one page.</span>
+      </dd>
+    </div>
+    <div class="item">
+      <dt><span class="de">Schriften</span><span class="en">Fonts</span></dt>
+      <dd>
+        <span class="de">Alle Schriften kommen von dieser Seite selbst. Es gibt keine Verbindung zu Google Fonts oder anderen Schriftdiensten.</span>
+        <span class="en">All fonts are served by this site itself. There is no connection to Google Fonts or any other font service.</span>
+      </dd>
+    </div>
+    <div class="item">
+      <dt><span class="de">Im Browser</span><span class="en">In your browser</span></dt>
+      <dd>
+        <span class="de">Deine Wahl von Sprache und Look merkt sich dein Browser (Local Storage), damit du sie nicht jedes Mal neu einstellen musst. Diese Angaben verlassen dein Gerät nicht.</span>
+        <span class="en">Your browser remembers your choice of language and look (local storage), so you don’t have to set them again. This never leaves your device.</span>
+      </dd>
+    </div>
+    <div class="item">
+      <dt><span class="de">E-Mail</span><span class="en">Email</span></dt>
+      <dd>
+        <span class="de">Wenn du mir schreibst, nutze ich deine Adresse und Nachricht nur, um dir zu antworten, und lösche sie, wenn sie nicht mehr gebraucht werden.</span>
+        <span class="en">If you write to me, I only use your address and message to reply, and delete them once they are no longer needed.</span>
+      </dd>
+    </div>
+    <div class="item">
+      <dt><span class="de">Deine Rechte</span><span class="en">Your rights</span></dt>
+      <dd>
+        <span class="de">Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Widerspruch. Schreib mir dazu einfach. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren.</span>
+        <span class="en">You have the right to access, correction, deletion, restriction of processing and to object. Just write to me. You can also complain to a data protection authority.</span>
+      </dd>
+    </div>
+  </dl>
+  <p class="stand"><span class="de">Stand: Dezember 2026</span><span class="en">Last updated: December 2026</span></p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="index.html" class="logo" data-i18n="brand">Hirnholz</a>
+    <span class="links">
+      <a href="stauner.html" data-i18n="todayStory">Heutige Geschichte</a>
+      <a href="index.html#kontakt" data-i18n="menuContact">Kontakt</a>
+    </span>
+  </div>
+</footer>
+
+<script src="stauner.js"></script>
+<script>
+  document.querySelectorAll('.mail').forEach(a => {
+    const m = a.dataset.u + '@' + a.dataset.d;
+    a.href = 'mailto:' + m;
+    a.textContent = m;
+  });
+  initLang();
+</script>
+</body>
+</html>

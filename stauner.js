@@ -84,7 +84,7 @@ const I18N = {
     // menu
     menu: 'Menü', menuHomeSub: 'Die Startseite mit den Jahresringen', menuDailySub: 'Jeden Tag eine geprüfte Geschichte',
     menuCollSub: 'Alle geprüften Geschichten, durchsuchbar', menuTime: 'Der tägliche Zeitsprung', menuTimeSub: 'Was heute vor Jahren geschah',
-    menuRedSub: 'Wie aus 487 KI-Geschichten 230 geprüfte wurden', menuAbout: 'Dahinter', menuContact: 'Kontakt',
+    menuRedSub: 'Wie aus 487 KI-Geschichten 230 geprüfte wurden', menuAbout: 'Dahinter', menuContact: 'Kontakt', privacyK: 'Datenschutz',
     // sharing: a shared link always points to the story itself, never to "today"
     share: 'Teilen', shareStory: 'Geschichte teilen', copied: 'Link kopiert. Er zeigt immer genau diese Geschichte.',
     copyFail: 'Kopieren ging nicht. Hier ist der Link:', shownOn: d => `Die Geschichte des Tages vom ${d}.`,
@@ -107,7 +107,7 @@ const I18N = {
     texFein: 'Grain', texAus: 'Plain',
     menu: 'Menu', menuHomeSub: 'The front page with the growth rings', menuDailySub: 'One checked story every day',
     menuCollSub: 'Every checked story, searchable', menuTime: 'The Daily Time Leap', menuTimeSub: 'What happened on this day, years ago',
-    menuRedSub: 'How 487 AI stories became 230 checked ones', menuAbout: 'Behind it', menuContact: 'Contact',
+    menuRedSub: 'How 487 AI stories became 230 checked ones', menuAbout: 'Behind it', menuContact: 'Contact', privacyK: 'Privacy',
     share: 'Share', shareStory: 'Share this story', copied: 'Link copied. It always shows exactly this story.',
     copyFail: "Couldn't copy. Here is the link:", shownOn: d => `The story of the day from ${d}.`,
     making: 'How these stories were checked: 487 AI drafts, marked up in red.',
@@ -364,14 +364,16 @@ function siteMenu() {
   .sitemenu li a[aria-current] b::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 9px; border-radius: 50%; vertical-align: middle; background: var(--accent, var(--oak)); }
   .sitemenu li.rm { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
   .sitemenu li.rm i { font-style: normal; color: #cf2a1e; }
-  .sitemenu .foot { display: flex; align-items: center; gap: 18px; margin-top: 6px; padding: 12px 14px 6px; border-top: 1px solid var(--line);
+  .sitemenu .foot { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; margin-top: 6px; padding: 12px 14px 6px; border-top: 1px solid var(--line);
     font: 600 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
   .sitemenu .foot a { text-decoration: none; color: var(--grey, var(--muted)); transition: color .2s; }
   .sitemenu .foot a:hover { color: var(--ink); }
   .sitemenu .lang { margin-left: auto; display: inline-flex; gap: 2px; padding: 0; background: none; }
   .sitemenu .lang button { font: 600 12px/1 var(--sans); letter-spacing: .08em; border: 0; border-radius: 7px; padding: 8px 9px; cursor: pointer; background: none; color: var(--grey, var(--muted)); }
   .sitemenu .lang button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
-  @media (prefers-reduced-motion: reduce) { .sitemenu { animation: none; } }`;
+  @media (prefers-reduced-motion: reduce) { .sitemenu { animation: none; } }
+  /* wide screens show every page in the bar itself, so the menu is only for phones and small windows */
+  @media (min-width: 860px) { .menu-btn, .sitemenu { display: none !important; } }`;
   document.head.appendChild(css);
 
   const btn = document.createElement('button');
@@ -391,7 +393,7 @@ function siteMenu() {
     '<ul>' + pages.map(([href, k, sub]) =>
       `<li><a href="${href}"${href === here ? ' aria-current="page"' : ''}><b data-i18n="${k}"></b><span data-i18n="${sub}"></span></a></li>`).join('') +
     '<li class="rm"><a href="redmarks/"><b>Re<i>[d]</i>marks</b><span data-i18n="menuRedSub"></span></a></li></ul>' +
-    '<div class="foot"><a href="index.html#dahinter" data-i18n="menuAbout"></a><a href="index.html#kontakt" data-i18n="menuContact"></a>' +
+    '<div class="foot"><a href="index.html#dahinter" data-i18n="menuAbout"></a><a href="index.html#kontakt" data-i18n="menuContact"></a><a href="datenschutz.html" data-i18n="privacyK"></a>' +
     '<div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-lang="de">DE</button><button type="button" data-lang="en">EN</button></div></div>';
   bar.parentNode.appendChild(panel);
 

@@ -1,6 +1,12 @@
 /* Hirnholz / Brainwood · shared styles for stauner.html and sammlung.html
    Same building blocks as cnud.me (type, radii, fine-line labels, glass nav, the dot),
    but its own surface: a fine paper grain and one soft glow, in three looks. */
+  /* Charter, the Brainwood type. Macs and iPhones use their own copy (local);
+     everyone else gets the free Bitstream Charter from fonts/, so the logo looks the same everywhere. */
+  @font-face { font-family: "Charter"; font-weight: 400; font-style: normal; font-display: swap; src: local("Charter Roman"), local("Charter-Roman"), url("fonts/charter-regular.woff2") format("woff2"); }
+  @font-face { font-family: "Charter"; font-weight: 400; font-style: italic; font-display: swap; src: local("Charter Italic"), local("Charter-Italic"), url("fonts/charter-italic.woff2") format("woff2"); }
+  @font-face { font-family: "Charter"; font-weight: 700; font-style: normal; font-display: swap; src: local("Charter Bold"), local("Charter-Bold"), url("fonts/charter-bold.woff2") format("woff2"); }
+  @font-face { font-family: "Charter"; font-weight: 700; font-style: italic; font-display: swap; src: local("Charter Bold Italic"), local("Charter-BoldItalic"), url("fonts/charter-bold-italic.woff2") format("woff2"); }
 
 :root {
   --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -173,6 +179,9 @@ a.row:hover .go { transform: translate(2px,-2px); }
 .notice a { margin-left: auto; font-weight: 600; color: var(--ink); text-decoration: none; padding: 9px 12px; border-radius: 8px; background: var(--e2); }
 .notice:not(:has(a)) { padding: 14px 18px; }
 
+/* drawn arrow icon instead of the ↗ character, which phones turn into an emoji */
+.ic { display: inline-block; width: 14px; height: 14px; vertical-align: -1px; }
+
 /* ---------- sharing ---------- */
 .share-chip { display: inline-flex; align-items: center; gap: 8px; font: 600 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase;
   color: var(--ink); background: var(--glass-ink); border: 0; border-radius: 8px; padding: 9px 12px; cursor: pointer; transition: background .25s; }
@@ -275,9 +284,8 @@ footer .links i { font-style: normal; color: #cf2a1e; }
 @media (max-width: 720px) {
   nav.top .bar ul li.rm { display: none; }
 }
-@media (max-width: 600px) {
-  nav.top .bar ul li:has(> a[aria-current]) { display: none; }
-}
+/* the bar never lists the page you are on: you are already there */
+nav.top .bar ul li:has(> a[aria-current]) { display: none; }
 @media (max-width: 480px) {
   nav.top .bar > .lang { display: none; }
   nav.top .bar { gap: 14px; padding: 6px 6px 6px 16px; }
