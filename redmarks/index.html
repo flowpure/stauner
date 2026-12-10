@@ -6,6 +6,11 @@
 <title>Re[d]marks · Brainwood</title>
 <meta name="description" content="How 487 AI-written stories became 230 checked ones. Five originals, the way they looked on the editor's desk.">
 <meta property="og:site_name" content="Re[d]marks · Brainwood">
+<meta property="og:image" content="https://brainwood.org/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Brainwood">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Re[d]marks · Wie aus 487 KI-Geschichten 230 geprüfte wurden">
 <meta property="og:description" content="Acht Monate schrieb eine KI jeden Morgen eine Geschichte. Rund zwei Drittel enthielten Erfundenes. Die Originale, so wie sie im Lektorat aussahen.">
@@ -35,7 +40,7 @@
   @font-face { font-family: "Courier Prime"; font-weight: 400; font-style: normal; font-display: swap; src: local("Courier Prime"), url("fonts/CourierPrime-Regular.ttf") format("truetype"); }
   @font-face { font-family: "Courier Prime"; font-weight: 400; font-style: italic; font-display: swap; src: local("Courier Prime Italic"), url("fonts/CourierPrime-Italic.ttf") format("truetype"); }
   @font-face { font-family: "Courier Prime"; font-weight: 700; font-style: normal; font-display: swap; src: local("Courier Prime Bold"), url("fonts/CourierPrime-Bold.ttf") format("truetype"); }
-  @font-face { font-family: "Kalam"; font-weight: 400; font-display: swap; src: local("Kalam"), url("fonts/Kalam-Regular.ttf") format("truetype"); }
+  @font-face { font-family: "Caveat"; font-weight: 400; font-display: swap; src: local("Caveat"), url("fonts/Caveat-Regular.ttf") format("truetype"); }
   @font-face { font-family: "Barlow Condensed"; font-weight: 500; font-display: swap; src: local("Barlow Condensed Medium"), url("fonts/BarlowCondensed-Medium.ttf") format("truetype"); }
   @font-face { font-family: "Barlow Condensed"; font-weight: 600; font-display: swap; src: local("Barlow Condensed SemiBold"), url("fonts/BarlowCondensed-SemiBold.ttf") format("truetype"); }
   @font-face { font-family: "Barlow Condensed"; font-weight: 700; font-display: swap; src: local("Barlow Condensed Bold"), url("fonts/BarlowCondensed-Bold.ttf") format("truetype"); }
@@ -45,7 +50,7 @@
     --paper: #f2ece0; --ink: #1d1a16; --ink-2: #4a443b; --muted: #8a8174;
     --red: #cf2a1e; --yellow: #ffd60a; --night: #12110f; --night-2: #1c1a17;
     --type: "Courier Prime", "Courier New", Courier, monospace;
-    --hand: "Kalam", "Bradley Hand", "Segoe Print", cursive;
+    --hand: "Caveat", "Bradley Hand", "Segoe Print", cursive;
     --label: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
     --serif: Charter, "Bitstream Charter", Cambria, Georgia, serif;
     --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
@@ -112,8 +117,8 @@
   .ledger table { width: 100%; border-collapse: collapse; font: 400 clamp(15px, 1.6vw, 18px)/1.4 var(--type); }
   .ledger td { padding: 11px 0; border-bottom: 1px dashed #b8ad98; vertical-align: baseline; }
   .ledger td.n { text-align: right; font-weight: 700; font-size: clamp(20px, 2.4vw, 28px); width: 120px; white-space: nowrap; }
-  .ledger td.n .q { font: 400 19px/1 var(--hand); color: var(--red); margin-right: 8px; vertical-align: 2px; }
-  .ledger td.h { font-family: var(--hand); font-size: 19px; color: var(--red); padding-left: 18px; width: 30%; }
+  .ledger td.n .q { font: 400 22px/1 var(--hand); color: var(--red); margin-right: 8px; vertical-align: 2px; }
+  .ledger td.h { font-family: var(--hand); font-size: 22px; color: var(--red); padding-left: 18px; width: 30%; }
   .ledger caption { caption-side: top; text-align: left; font: 700 13px/1 var(--type); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding-bottom: 14px; }
   @media (max-width: 640px) { .ledger tr { display: grid; grid-template-columns: 1fr auto; } .ledger td.h { grid-column: 1 / -1; grid-row: 2; padding: 0 0 8px; border: 0; width: auto; } .ledger td.h:empty { display: none; } }
 
@@ -136,7 +141,7 @@
   .row .t { font: 400 clamp(15px, 1.5vw, 17.5px)/1.8 var(--type); color: var(--ink); }
   .row .t.title { font-size: clamp(18px, 2vw, 23px); font-weight: 700; line-height: 1.5; }
   .row .t.src { font-size: 14.5px; color: var(--ink-2); }
-  .note { font: 400 clamp(17px, 1.65vw, 20px)/1.4 var(--hand); color: var(--red); transform: rotate(-2.5deg); align-self: center; position: relative; padding-left: 34px; }
+  .note { font: 400 clamp(20px, 1.95vw, 23px)/1.3 var(--hand); color: var(--red); transform: rotate(-2.5deg); align-self: center; position: relative; padding-left: 34px; }
   .row:nth-of-type(even) .note { transform: rotate(1.8deg); }
   .note::before { content: ""; position: absolute; left: 0; top: .35em; width: 26px; height: 14px;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 14'%3E%3Cpath d='M25 7.5 C17 6 9 8.5 2 7 M7 2 L1.5 7.2 L7.5 12' fill='none' stroke='%23cf2a1e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain; }
@@ -163,7 +168,7 @@
   .on .o::after { transform: rotate(-2deg) scale(1); opacity: .92; }
   .ins { position: relative; text-decoration: line-through 2px; text-decoration-color: transparent; transition: text-decoration-color .3s .3s; }
   .ins::before { content: attr(data-fix); position: absolute; left: 50%; bottom: 1.25em; transform: translateX(-50%) rotate(-3deg); white-space: nowrap;
-    font: 400 1em/1 var(--hand); color: var(--red); opacity: 0; transition: opacity .4s .5s; }
+    font: 400 1.15em/1 var(--hand); color: var(--red); opacity: 0; transition: opacity .4s .5s; }
   .on .ins { text-decoration-color: var(--red); }
   .on .ins::before { opacity: 1; }
   .note.keep { color: #8a6d00; }
@@ -200,7 +205,7 @@
   .now h3 { font: 700 13px/1 var(--type); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
   .now p { font: 400 clamp(16px, 1.6vw, 18px)/1.75 var(--type); max-width: 820px; }
   .now p + p { margin-top: 14px; }
-  .now .sign { font: 400 26px/1 var(--hand); color: var(--red); margin-top: 22px; transform: rotate(-2deg); display: inline-block; }
+  .now .sign { font: 400 30px/1 var(--hand); color: var(--red); margin-top: 22px; transform: rotate(-2deg); display: inline-block; }
 
   footer { border-top: 1px solid #2c2924; padding: 26px clamp(18px, 5vw, 56px); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
     font: 600 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: #8a8174; }
