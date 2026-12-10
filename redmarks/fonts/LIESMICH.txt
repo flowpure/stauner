@@ -1,9 +1,0 @@
-Hier die Schriftdateien von Re[d]marks ablegen (aus Google Fonts heruntergeladen, Lizenz: SIL Open Font License):
-
-CourierPrime-Regular.ttf
-CourierPrime-Italic.ttf
-CourierPrime-Bold.ttf
-Kalam-Regular.ttf
-BarlowCondensed-Medium.ttf
-BarlowCondensed-SemiBold.ttf
-BarlowCondensed-Bold.ttf
