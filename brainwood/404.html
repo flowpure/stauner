@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de" data-look="holz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nicht gefunden · Hirnholz</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- GitHub Pages shows this page for every address that doesn't exist, in any folder. That's why every path here starts with "/". -->
+<link rel="stylesheet" href="/stauner.css">
+<style>
+  .lost { min-height: 100vh; display: flex; align-items: center; }
+  .lost .ring { width: 92px; height: 92px; border-radius: 50%; border: 2px dashed var(--accent); margin-bottom: 40px; }
+  .lost p { max-width: 520px; margin-top: 22px; font: 400 20px/1.55 var(--serif); color: var(--ink-2); }
+  .lost .actions { margin-top: 36px; }
+  html[lang="de"] .en, html[lang="en"] .de { display: none; }
+</style>
+<script>
+  try { const l = localStorage.getItem('hirnholz-lang'); if (l === 'en') document.documentElement.lang = 'en'; } catch (e) {}
+  try { const k = localStorage.getItem('hirnholz-look'); if (k) document.documentElement.dataset.look = k; } catch (e) {}
+</script>
+</head>
+<body>
+<main class="lost">
+  <div class="wrap narrow">
+    <div class="ring" aria-hidden="true"></div>
+    <h1 class="headline story"><span class="de">Dieser Ring fehlt.</span><span class="en">This ring is missing.</span></h1>
+    <p><span class="de">Die Seite gibt es nicht, oder nicht mehr. Die Geschichten sind aber alle noch da.</span><span class="en">This page doesn’t exist, or not any more. The stories are all still here, though.</span></p>
+    <div class="actions">
+      <a href="/stauner.html" class="btn btn-ink"><span class="de">Zur heutigen Geschichte</span><span class="en">Today’s story</span></a>
+      <a href="/" class="btn btn-glass"><span class="de">Zur Startseite</span><span class="en">Front page</span></a>
+    </div>
+  </div>
+</main>
+</body>
+</html>

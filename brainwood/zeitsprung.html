@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="de" data-look="holz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Der tägliche Zeitsprung · Hirnholz</title>
+<meta name="description" content="Was heute vor Jahren geschah. Jeden Tag ein Ereignis aus der Wikipedia.">
+<meta property="og:site_name" content="Brainwood · Hirnholz">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Der tägliche Zeitsprung · Hirnholz">
+<meta property="og:description" content="Was heute vor Jahren geschah. Entdeckungen und Aufbrüche zuerst.">
+<meta property="og:url" content="https://brainwood.org/zeitsprung.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="stauner.css">
+<style>
+  .year { font-family: var(--serif); font-weight: 700; font-size: clamp(64px, 11vw, 150px); line-height: .9; letter-spacing: -.03em; color: var(--accent); margin-bottom: 18px; font-variant-numeric: lining-nums; }
+  .wonder .tag b { font-weight: 600; color: var(--ink); letter-spacing: .08em; text-transform: none; margin-left: 4px; }
+  .also { margin-top: 64px; }
+  .also .entry { grid-template-columns: 90px minmax(0,1fr) auto; }
+  .also .entry .no { font-family: var(--serif); font-size: 19px; color: var(--ink); }
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="Hirnholz">
+  <div class="bar">
+    <a href="index.html" class="logo" data-i18n="brand">Hirnholz</a>
+    <ul>
+      <li><a href="stauner.html" data-i18n="navToday">Heute</a></li>
+      <li><a href="sammlung.html" data-i18n="navCollection">Sammlung</a></li>
+      <li><a href="zeitsprung.html" aria-current="page" data-i18n="navTime">Zeitsprung</a></li>
+      <li class="rm"><a href="redmarks/">Re<i>[d]</i>marks</a></li>
+    </ul>
+    <div class="lang" role="group" aria-label="Sprache / Language">
+      <button type="button" data-lang="de">DE</button><button type="button" data-lang="en">EN</button>
+    </div>
+  </div>
+</nav>
+
+<div id="loading" class="state" data-i18n="loading">Wird geladen …</div>
+
+<main id="event" hidden>
+  <header class="hero">
+    <div class="wrap">
+      <div class="mast reveal">
+        <h1><span data-i18n="timeDaily">Der tägliche Zeitsprung</span><span class="dot">.</span></h1>
+        <div class="meta"><b id="today"></b><span data-i18n="timeSub">Was heute vor Jahren geschah.</span></div>
+      </div>
+      <div class="year reveal" id="year"></div>
+      <div class="label reveal">
+        <span class="eyebrow kicker"><i></i><span id="ago"></span></span>
+      </div>
+      <h2 class="headline story reveal" id="text"></h2>
+    </div>
+  </header>
+
+  <section class="stage" id="content">
+    <div class="wrap narrow">
+      <div class="card wonder reveal" id="bg" hidden>
+        <div class="tag"><span data-i18n="background">Hintergrund</span><b id="bgTitle"></b></div>
+        <p id="bgText"></p>
+      </div>
+      <div class="source reveal" id="source"></div>
+      <p class="fine reveal" data-i18n="timeFine"></p>
+      <div class="also reveal" id="also"></div>
+      <div class="actions reveal">
+        <a href="stauner.html" class="btn btn-ink" data-i18n="toDaily">Zum täglichen Stauner</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="error" class="state" hidden data-i18n="timeError"></div>
+
+<footer>
+  <div class="wrap">
+    <a href="index.html" class="logo" data-i18n="brand">Hirnholz</a>
+    <span class="links">
+      <a href="stauner.html" data-i18n="toDaily">Zum täglichen Stauner</a>
+      <a href="index.html#kontakt" data-i18n="menuContact">Kontakt</a>
+    </span>
+  </div>
+</footer>
+
+<script src="stauner.js"></script>
+<script>
+  Object.assign(I18N.de, {
+    timeDaily: 'Der tägliche Zeitsprung', timeSub: 'Was heute vor Jahren geschah.',
+    ago: n => n === 1 ? 'Vor einem Jahr' : `Vor ${n.toLocaleString('de-DE')} Jahren`, bc: 'v. Chr.',
+    background: 'Hintergrund', alsoToday: 'Auch an diesem Tag', toDaily: 'Zum täglichen Stauner',
+    wikiSource: 'Wikipedia', readOn: 'Den ganzen Artikel lesen',
+    timeFine: 'Ereignis und Hintergrund kommen jeden Tag direkt aus der Wikipedia. Ausgewählt wird automatisch, Entdeckungen und Aufbrüche zuerst, Kriege und Katastrophen bewusst zuletzt.',
+    timeError: 'Die Wikipedia ist gerade nicht erreichbar. Versuch es gleich noch einmal.'
+  });
+  Object.assign(I18N.en, {
+    timeDaily: 'The Daily Time Leap', timeSub: 'What happened on this day, years ago.',
+    ago: n => n === 1 ? 'One year ago' : `${n.toLocaleString('en-US')} years ago`, bc: 'BC',
+    background: 'Background', alsoToday: 'Also on this day', toDaily: 'The Daily Wonder',
+    wikiSource: 'Wikipedia', readOn: 'Read the full article',
+    timeFine: 'The event and its background come straight from Wikipedia every day. The pick is automatic: discoveries and firsts come first, wars and disasters deliberately last.',
+    timeError: "Wikipedia can't be reached right now. Please try again in a moment."
+  });
+
+  // Words that push an event up or down. Wars and disasters only pass if something was saved or ended.
+  const WORDS = {
+    de: {
+      bad: ['massaker', 'hinrichtung', 'hingerichtet', 'bombard', 'völkermord', 'erschossen', 'erschießung',
+            'attentat', 'ermord', 'getötet', 'tote', 'todesopfer', 'kommen ums leben', 'starben', 'anschlag', 'terror'],
+      saved: ['verhindert', 'gerettet', 'rettete', 'abgewendet', 'überlebte', 'friedens', 'befreiung', 'befreit',
+              'ende des', 'waffenstillstand'],
+      good: ['entdeck', 'erfind', 'erfunden', 'erstmals', 'erste', 'nobelpreis', 'gründ', 'eröffn', 'eingeweiht',
+             'uraufführung', 'rekord', 'durchbruch', 'besteig', 'landung', 'landet', 'start', 'unterzeichn',
+             'veröffentlich', 'erschein', 'fertiggestellt', 'eingeführt', 'patent', 'flug']
+    },
+    en: {
+      bad: ['massacre', 'execut', 'bomb', 'genocide', 'shot', 'assassinat', 'murder', 'killed', 'killing',
+            'deaths', 'dead', 'die in', 'terror', 'attack'],
+      saved: ['prevent', 'rescued', 'saved', 'averted', 'survive', 'peace', 'liberat', 'end of', 'ceasefire', 'armistice'],
+      good: ['discover', 'invent', 'first', 'nobel', 'found', 'opened', 'opens', 'premiere', 'record', 'breakthrough',
+             'ascent', 'landing', 'lands', 'launch', 'signed', 'published', 'completed', 'introduced', 'patent',
+             'flight', 'unveiled']
+    }
+  };
+
+  function score(ev, w) {
+    const text = ev.text.toLowerCase();
+    const has = list => list.some(x => text.includes(x));
+    if (has(w.bad) && !has(w.saved)) return -100 + Math.min(ev.age, 2000) / 100;
+    let s = w.good.filter(x => text.includes(x)).length * 2 + (has(w.saved) ? 5 : 0);
+    if (ev.page) s += 2;                  // an article with background reads much better
+    if (ev.age > 50) s += 2;
+    if (ev.age > 100) s += 1;
+    if (ev.age > 200) s += 1;
+    return s;
+  }
+
+  // The linked article that best explains the event. Feeds often list the place first
+  // (Bali, Kiew), so an article with the event's year in its title wins, places lose.
+  const PLACE = /stadt|insel|staat in|land in|gemeinde|region|provinz|fluss|kontinent|city|capital|island|country|town|province|river|continent/i;
+  const isYear = p => /^\d+( v\. Chr\.| BC)?$/.test(p.titles?.normalized || p.title || '');
+  const okPage = p => p.type === 'standard' && p.extract && p.extract.length > 80 && !isYear(p);
+  const rankPage = (p, year) => (String(p.titles?.normalized || p.title).includes(String(Math.abs(year))) ? 10 : 0)
+    - (PLACE.test(p.description || '') ? 5 : 0) + Math.min(p.extract.length, 600) / 100;
+  const best = (pages, rank) => pages.slice().sort((a, b) => rank(b) - rank(a))[0] || null;
+  const mainPage = (pages, year) => best(pages.filter(okPage), p => rankPage(p, year));
+
+  async function fetchDay(lang, d) {
+    const mm = String(d.getMonth() + 1).padStart(2, '0'), dd = String(d.getDate()).padStart(2, '0');
+    const res = await fetch(`https://${lang}.wikipedia.org/api/rest_v1/feed/onthisday/events/${mm}/${dd}`,
+      { headers: { Accept: 'application/json' } });
+    if (!res.ok) throw new Error('Wikipedia ' + res.status);
+    const data = await res.json();
+    return (data.events || []).filter(e => e.text && typeof e.year === 'number').map(e => ({
+      text: e.text, year: e.year, pages: e.pages || [],
+      ids: new Set((e.pages || []).filter(p => p.wikibase_item && !isYear(p)).map(p => p.wikibase_item))
+    }));
+  }
+
+  // Background for a matched pair: the same article in both languages whenever possible.
+  function pagesFor(de, en, year) {
+    const enById = new Map(en.pages.filter(okPage).map(p => [p.wikibase_item, p]));
+    const shared = de.pages.filter(p => okPage(p) && enById.has(p.wikibase_item));
+    const d = best(shared, p => rankPage(p, year) + rankPage(enById.get(p.wikibase_item), year));
+    if (d) return { de: d, en: enById.get(d.wikibase_item) };
+    return { de: mainPage(de.pages, year), en: mainPage(en.pages, year) };
+  }
+
+  // German and English show the same events in the same order. A German and an English entry
+  // count as one event when they share the year and link at least one same article (Wikidata item).
+  let day = null;
+  async function loadDay() {
+    if (day) return day;
+    const d = new Date(), thisYear = d.getFullYear();
+    const [de, en] = await Promise.allSettled([fetchDay('de', d), fetchDay('en', d)]);
+    const feeds = { de: de.value || [], en: en.value || [] };
+    let events = [];
+    const used = new Set();
+    feeds.de.forEach(a => {
+      let match = null, most = 0;
+      feeds.en.forEach(b => {
+        if (used.has(b) || b.year !== a.year) return;
+        const n = [...a.ids].filter(id => b.ids.has(id)).length;
+        if (n > most) { most = n; match = b; }
+      });
+      if (!match) return;
+      used.add(match);
+      const pages = pagesFor(a, match, a.year);
+      events.push({ year: a.year, de: { text: a.text, page: pages.de }, en: { text: match.text, page: pages.en } });
+    });
+    const matched = events.length >= 3;
+    // Rare fallback (one wiki unreachable, hardly any matches): each language shows its own feed.
+    if (!matched) events = feeds[LANG].map(e => ({ year: e.year, [LANG]: { text: e.text, page: mainPage(e.pages, e.year) } }));
+    if (!events.length) throw new Error('no events');
+    events.forEach(e => {
+      e.age = e.year < 0 ? thisYear - e.year - 1 : thisYear - e.year;   // there is no year 0
+      e.score = ['de', 'en'].filter(l => e[l]).reduce((s, l) => s + score({ ...e[l], age: e.age }, WORDS[l]), 0);
+    });
+    // same order for every visitor and both languages: best score first, then the older event
+    events.sort((a, b) => b.score - a.score || a.year - b.year);
+    if (matched) day = events;
+    return events;
+  }
+
+  const $ = id => document.getElementById(id);
+  const yearText = y => y < 0 ? `${-y} ${t('bc')}` : String(y);
+  const pageUrl = p => p?.content_urls?.desktop?.page || '';
+  const inLang = e => ({ ...e, ...(e[LANG] || e.de || e.en) });
+  let pick = 0;
+
+  async function render() {
+    const events = await loadDay();
+    const asked = Number(new URLSearchParams(location.search).get('e'));
+    pick = asked > 0 && asked < events.length ? asked : 0;
+    const ev = inLang(events[pick]);
+
+    $('today').textContent = new Date().toLocaleDateString(t('locale'), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    $('year').textContent = yearText(ev.year);
+    $('ago').textContent = t('ago', ev.age);
+    $('text').textContent = ev.text;
+
+    $('bg').hidden = !ev.page;
+    if (ev.page) {
+      $('bgTitle').textContent = '· ' + (ev.page.titles?.normalized || ev.page.title);
+      $('bgText').textContent = ev.page.extract;
+      $('source').innerHTML =
+        `<a class="row" href="${esc(pageUrl(ev.page))}" target="_blank" rel="noopener">
+           <span class="k">${esc(t('wikiSource'))}</span><span>${esc(t('readOn'))}</span><span class="go">↗</span>
+         </a>`;
+    } else {
+      $('source').innerHTML = '';
+    }
+
+    const others = events.filter((e, i) => i !== pick && e.score > 0).slice(0, 5).map(e => ({ ...inLang(e), i: events.indexOf(e) }));
+    $('also').innerHTML = others.length
+      ? `<div class="group-head"><h2>${esc(t('alsoToday'))}</h2><span></span><span></span></div>` +
+        others.map(e => `<a class="entry" href="zeitsprung.html?e=${e.i}">
+            <span class="no">${esc(yearText(e.year))}</span>
+            <span class="t">${esc(e.text)}</span>
+            <span class="go">→</span></a>`).join('')
+      : '';
+
+    // Wikipedia texts are in the page language
+    $('text').lang = LANG;
+    $('content').lang = LANG;
+    document.title = yearText(ev.year) + ' · ' + t('timeDaily');
+  }
+
+  async function show() {
+    try {
+      await render();
+      $('loading').hidden = true;
+      $('error').hidden = true;
+      $('event').hidden = false;
+      revealAll();
+    } catch (err) {
+      console.error(err);
+      $('loading').hidden = true;
+      $('event').hidden = true;
+      $('error').hidden = false;
+    }
+  }
+
+  lookSwitcher();
+  initLang(show);
+  show();
+</script>
+</body>
+</html>

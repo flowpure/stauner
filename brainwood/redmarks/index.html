@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Re[d]marks · Brainwood</title>
+<meta name="description" content="How 487 AI-written stories became 230 checked ones. Five originals, the way they looked on the editor's desk.">
+<meta property="og:site_name" content="Re[d]marks · Brainwood">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Re[d]marks · Wie aus 487 KI-Geschichten 230 geprüfte wurden">
+<meta property="og:description" content="Acht Monate schrieb eine KI jeden Morgen eine Geschichte. Rund zwei Drittel enthielten Erfundenes. Die Originale, so wie sie im Lektorat aussahen.">
+<meta property="og:url" content="https://brainwood.org/redmarks/">
+<link rel="canonical" href="https://brainwood.org/redmarks/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#12110f">
+<script>
+  // same language setting as the rest of the site: ?lang= wins, then the saved choice
+  (function () {
+    var ok = function (l) { return l === 'de' || l === 'en'; };
+    var url = new URLSearchParams(location.search).get('lang'), saved = null;
+    try { saved = localStorage.getItem('hirnholz-lang'); } catch (e) {}
+    var lang = ok(url) ? url : ok(saved) ? saved : 'de';
+    document.documentElement.lang = lang;
+    document.documentElement.dataset.lang = lang;
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Kalam:wght@400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f2ece0; --ink: #1d1a16; --ink-2: #4a443b; --muted: #8a8174;
+    --red: #cf2a1e; --yellow: #ffd60a; --night: #12110f; --night-2: #1c1a17;
+    --type: "Courier Prime", "Courier New", Courier, monospace;
+    --hand: "Kalam", "Bradley Hand", "Segoe Print", cursive;
+    --label: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
+    --serif: Charter, "Bitstream Charter", Cambria, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: var(--night); color: var(--ink); font-family: var(--sans); overflow-x: hidden; }
+  a { color: inherit; }
+
+  /* one file, two languages */
+  html[data-lang="en"] .de, html[data-lang="de"] .en { display: none !important; }
+
+  .grain { position: relative; background-color: var(--paper);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .22  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+  /* ---------- top ---------- */
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px clamp(18px, 5vw, 56px);
+    font: 600 12px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: #a39b8d; }
+  .top a { text-decoration: none; }
+  .top .wm { font: 700 18px/1 Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif; letter-spacing: -.02em; text-transform: none; }
+  .top a:hover { color: var(--yellow); }
+  .top .right { display: flex; align-items: center; gap: 22px; }
+  .lang button { font: inherit; letter-spacing: inherit; background: none; border: 0; color: #6f675b; cursor: pointer; padding: 4px 3px; }
+  .lang button[aria-pressed="true"] { color: #f2ece0; border-bottom: 2px solid var(--red); }
+
+  .hero { padding: clamp(60px, 11vw, 140px) clamp(18px, 5vw, 56px) clamp(56px, 9vw, 120px); color: #f2ece0; position: relative; max-width: 1180px; margin: 0 auto; }
+  .hero .kicker { font: 400 15px/1.4 var(--type); color: #a39b8d; margin-bottom: 26px; }
+  .hero .lede { max-width: 640px; margin-top: 40px; font: 400 clamp(19px, 2.2vw, 24px)/1.5 var(--serif); color: #d9d1c3; }
+  .hero .lede b { color: #fff; font-weight: 700; }
+  .hero .lede p + p { margin-top: .9em; }
+  .hero .lede a { color: inherit; text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 2px; text-underline-offset: 4px; transition: color .2s; }
+  .hero .lede a:hover { color: var(--yellow); }
+  .red { color: var(--red); }
+  .hero .lede p:first-child { color: #f2ece0; }
+
+  /* ---------- the wordmark: Re[d]marks ---------- */
+  /* Square brackets are the editor's sign for "inserted": the red d is the correction, written in by hand. */
+  .brand { font: 700 clamp(64px, 14vw, 190px)/.9 var(--serif); letter-spacing: -.035em; white-space: nowrap; }
+  .brand .ins { color: var(--red); letter-spacing: 0; margin: 0 .02em; }
+  .brand .br { font-weight: 400; opacity: 0; transition: opacity .5s .2s; }
+  .brand .d { display: inline-block; font: 400 .74em/1 var(--hand); margin: 0 .05em; transform: rotate(-5deg) translateY(-.05em);
+    opacity: 0; transition: opacity .5s .75s; }
+  .drawn .brand .br, .drawn .brand .d { opacity: 1; }
+  .brand-sm { font: 700 15px/1 var(--serif); letter-spacing: 0; text-transform: none; color: #f2ece0; }
+  .brand-sm i { color: var(--red); font-style: normal; font-weight: 400; }
+  .brand-sm i b { font: 400 15px/1 var(--hand); }
+
+  /* yellow commentary: condensed caps, like a sub-editor's label rather than a cartoon */
+  .yl { font-family: var(--label); font-weight: 600; text-transform: uppercase; color: var(--yellow); letter-spacing: .015em; line-height: 1.02; }
+  .hero .tag1 { position: absolute; right: clamp(18px, 5vw, 56px); bottom: clamp(70px, 10vw, 130px); transform: rotate(-3deg); font-size: clamp(18px, 2vw, 26px); text-align: right; max-width: 300px; }
+  .hero .tag1 svg { display: block; margin: 8px 0 0 auto; }
+  @media (max-width: 1080px) { .hero .tag1 { position: static; transform: rotate(-3deg); margin: 34px 0 0; text-align: left; } .hero .tag1 svg { margin-left: 0; transform: scaleX(-1); } }
+
+  /* ledger */
+  .ledger { max-width: 1180px; margin: 0 auto; padding: 0 clamp(18px, 5vw, 56px) clamp(60px, 8vw, 100px); }
+  .ledger .sheet { padding: clamp(24px, 4vw, 44px); transform: rotate(-.4deg); }
+  .ledger table { width: 100%; border-collapse: collapse; font: 400 clamp(15px, 1.6vw, 18px)/1.4 var(--type); }
+  .ledger td { padding: 11px 0; border-bottom: 1px dashed #b8ad98; vertical-align: baseline; }
+  .ledger td.n { text-align: right; font-weight: 700; font-size: clamp(20px, 2.4vw, 28px); width: 120px; white-space: nowrap; }
+  .ledger td.n .q { font: 400 19px/1 var(--hand); color: var(--red); margin-right: 8px; vertical-align: 2px; }
+  .ledger td.h { font-family: var(--hand); font-size: 19px; color: var(--red); padding-left: 18px; width: 30%; }
+  .ledger caption { caption-side: top; text-align: left; font: 700 13px/1 var(--type); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding-bottom: 14px; }
+  @media (max-width: 640px) { .ledger tr { display: grid; grid-template-columns: 1fr auto; } .ledger td.h { grid-column: 1 / -1; grid-row: 2; padding: 0 0 8px; border: 0; width: auto; } .ledger td.h:empty { display: none; } }
+
+  /* ---------- a case ---------- */
+  .case { max-width: 1180px; margin: 0 auto; padding: clamp(50px, 8vw, 110px) clamp(18px, 5vw, 56px) 0; }
+  .case-head { color: #f2ece0; display: grid; grid-template-columns: auto 1fr; gap: 8px 26px; align-items: end; margin-bottom: 34px; }
+  .case-head .no { font: 700 clamp(70px, 10vw, 140px)/.8 var(--serif); color: #2c2924; letter-spacing: -.04em; grid-row: span 2; }
+  .case-head .yl { font-size: clamp(30px, 4.4vw, 54px); transform: rotate(-1.5deg); transform-origin: left bottom; }
+  .case-head .meta { font: 400 14px/1.4 var(--type); color: #a39b8d; }
+
+  .sheet { padding: clamp(26px, 4.5vw, 56px) clamp(20px, 4vw, 50px); box-shadow: 0 30px 70px rgba(0,0,0,.5); }
+  .case:nth-of-type(odd) .page { transform: rotate(.35deg); }
+  .case:nth-of-type(even) .page { transform: rotate(-.35deg); }
+  .page .label { font: 700 12px/1 var(--type); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+  .page .label + .row, .row + .label { margin-top: 0; }
+  .page .row + .label { margin-top: 24px; }
+  .page .orig { font: italic 400 13px/1.4 var(--type); color: var(--muted); margin-bottom: 18px; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 0 34px; padding: 16px 0; border-bottom: 1px solid rgba(120,105,80,.18); }
+  .row:last-child { border-bottom: 0; }
+  .row .t { font: 400 clamp(15px, 1.5vw, 17.5px)/1.8 var(--type); color: var(--ink); }
+  .row .t.title { font-size: clamp(18px, 2vw, 23px); font-weight: 700; line-height: 1.5; }
+  .row .t.src { font-size: 14.5px; color: var(--ink-2); }
+  .note { font: 400 clamp(17px, 1.65vw, 20px)/1.4 var(--hand); color: var(--red); transform: rotate(-2.5deg); align-self: center; position: relative; padding-left: 34px; }
+  .row:nth-of-type(even) .note { transform: rotate(1.8deg); }
+  .note::before { content: ""; position: absolute; left: 0; top: .35em; width: 26px; height: 14px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 14'%3E%3Cpath d='M25 7.5 C17 6 9 8.5 2 7 M7 2 L1.5 7.2 L7.5 12' fill='none' stroke='%23cf2a1e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain; }
+  @media (max-width: 760px) {
+    .row { grid-template-columns: 1fr; }
+    .note { margin-top: 10px; padding-left: 30px; }
+    .note::before { transform: rotate(90deg) scaleX(-1); left: 2px; top: .1em; }
+  }
+
+  /* marks: drawn once the page scrolls into view. Red = wrong, yellow = the true kernel */
+  .x { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M0 6.2 C 20 4.8 38 6.6 55 5.2 S 85 4.4 100 5.4' stroke='%23cf2a1e' stroke-width='1.7' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 0 55% / 0% 100%;
+    transition: background-size .9s cubic-bezier(.6,.1,.3,1); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .on .x { background-size: 100% 100%; }
+  .u { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 6' preserveAspectRatio='none'%3E%3Cpath d='M0 3 Q 5 0 10 3 T 20 3 T 30 3 T 40 3' stroke='%23cf2a1e' stroke-width='1.4' fill='none'/%3E%3C/svg%3E") repeat-x 0 100% / 0% 7px;
+    padding-bottom: 3px; transition: background-size 1.1s ease; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .on .u { background-size: 22px 7px; }
+  .hl { background: linear-gradient(100deg, rgba(255,214,10,0) 0, rgba(255,214,10,.62) .6em, rgba(255,214,10,.5) 70%, rgba(255,214,10,.66)) no-repeat 0 60% / 0% 72%;
+    transition: background-size 1.2s cubic-bezier(.5,.1,.3,1) .3s; padding: 0 .12em; margin: 0 -.12em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .on .hl { background-size: 100% 72%; }
+  .o { position: relative; white-space: nowrap; }   /* a circle only fits round words on one line */
+  .o::after { content: ""; position: absolute; inset: -.28em -.5em -.22em -.45em; border: 2.2px solid var(--red);
+    border-radius: 52% 46% 55% 44% / 62% 48% 58% 42%; transform: rotate(-2deg) scale(.6); opacity: 0;
+    transition: transform .5s cubic-bezier(.3,1.6,.5,1), opacity .2s; pointer-events: none; filter: url(#rough); }
+  .on .o::after { transform: rotate(-2deg) scale(1); opacity: .92; }
+  .ins { position: relative; text-decoration: line-through 2px; text-decoration-color: transparent; transition: text-decoration-color .3s .3s; }
+  .ins::before { content: attr(data-fix); position: absolute; left: 50%; bottom: 1.25em; transform: translateX(-50%) rotate(-3deg); white-space: nowrap;
+    font: 400 1em/1 var(--hand); color: var(--red); opacity: 0; transition: opacity .4s .5s; }
+  .on .ins { text-decoration-color: var(--red); }
+  .on .ins::before { opacity: 1; }
+  .note.keep { color: #8a6d00; }
+  .note.keep::before { filter: hue-rotate(45deg) saturate(1.4) brightness(1.1); }
+
+  /* yellow call-outs over the dark background */
+  .callout { position: relative; margin: 30px 0 0 auto; max-width: 560px; transform: rotate(-2deg); font-size: clamp(23px, 3vw, 36px); text-align: right; }
+  .callout small { display: block; font: 400 clamp(15px, 1.5vw, 17px)/1.5 var(--type); color: #d9d1c3; margin-top: 12px; transform: rotate(2deg); text-align: right; }
+  .callout svg { position: absolute; left: -70px; top: -40px; width: 80px; height: 70px; }
+  .callout.left { margin: 30px auto 0 0; text-align: left; transform: rotate(1.5deg); }
+  .callout.left small { text-align: left; transform: rotate(-1.5deg); }
+  .callout.left svg { left: auto; right: -76px; transform: scaleX(-1); }
+  @media (max-width: 760px) { .callout svg { display: none; } .callout, .callout small, .callout.left small { text-align: left; } }
+
+  /* verdict */
+  .verdict { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 26px 40px; align-items: center; margin-top: 40px; padding: 30px clamp(20px, 4vw, 50px); background: var(--night-2); color: #e7e0d3; }
+  .stamp { justify-self: center; font: 700 clamp(19px, 2.2vw, 26px)/1 var(--type); letter-spacing: .12em; text-transform: uppercase; color: var(--red);
+    border: 4px double var(--red); padding: 12px 16px 10px; transform: rotate(-7deg); opacity: .9; white-space: nowrap; filter: url(#rough); }
+  .stamp.green { color: #7dbb63; border-color: #7dbb63; }
+  .verdict p { font: 400 clamp(17px, 1.7vw, 19.5px)/1.6 var(--serif); }
+  .verdict p b { color: #fff; }
+  .verdict a { display: inline-block; margin-top: 12px; font: 600 13px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--yellow); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 4px; }
+  @media (max-width: 640px) { .verdict { grid-template-columns: 1fr; } .stamp { justify-self: start; } }
+
+  /* ending */
+  .lessons { max-width: 1180px; margin: 0 auto; padding: clamp(80px, 11vw, 150px) clamp(18px, 5vw, 56px) clamp(60px, 9vw, 110px); color: #f2ece0; }
+  .lessons h2 { font: 700 clamp(40px, 6.5vw, 86px)/.95 var(--serif); letter-spacing: -.03em; max-width: 900px; }
+  .lessons ol { list-style: none; margin-top: 50px; display: grid; gap: 34px; max-width: 860px; counter-reset: l; }
+  .lessons li { counter-increment: l; display: grid; grid-template-columns: 60px 1fr; gap: 18px; font: 400 clamp(19px, 2vw, 23px)/1.5 var(--serif); color: #d9d1c3; }
+  .lessons li::before { content: counter(l, decimal-leading-zero); font: 600 30px/1 var(--label); color: var(--yellow); }
+  .lessons li b { color: #fff; }
+  .now { max-width: 1180px; margin: 0 auto clamp(70px, 9vw, 120px); padding: 0 clamp(18px, 5vw, 56px); }
+  .now .sheet { transform: rotate(.3deg); }
+  .now h3 { font: 700 13px/1 var(--type); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+  .now p { font: 400 clamp(16px, 1.6vw, 18px)/1.75 var(--type); max-width: 820px; }
+  .now p + p { margin-top: 14px; }
+  .now .sign { font: 400 26px/1 var(--hand); color: var(--red); margin-top: 22px; transform: rotate(-2deg); display: inline-block; }
+
+  footer { border-top: 1px solid #2c2924; padding: 26px clamp(18px, 5vw, 56px); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+    font: 600 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: #8a8174; }
+  footer a { text-decoration: none; } footer a:hover { color: var(--yellow); }
+  footer .share { font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--yellow); background: none; border: 0; border-bottom: 1px solid currentColor; padding: 0 0 4px; cursor: pointer; }
+  .toast { position: fixed; left: 50%; bottom: 24px; z-index: 20; padding: 13px 18px; background: var(--paper); color: var(--ink); font: 400 15px/1.4 var(--type);
+    box-shadow: 0 18px 40px -14px rgba(0,0,0,.7); opacity: 0; transform: translate(-50%, 14px) rotate(-1deg); pointer-events: none; transition: opacity .3s, transform .3s; }
+  .toast.on { opacity: 1; transform: translate(-50%, 0) rotate(-1deg); }
+  /* arriving from a story (redmarks/#nr-446): the case sits a little below the top edge */
+  .case { scroll-margin-top: 24px; }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<!-- roughens the edges of stamps and circles like ink on paper -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
+</svg>
+
+<nav class="top">
+  <a href="../index.html" class="wm"><span class="de">Hirnholz</span><span class="en">Brainwood</span></a>
+  <div class="right">
+    <a href="../stauner.html"><span class="de">Zum täglichen Stauner →</span><span class="en">The Daily Wonder →</span></a>
+    <div class="lang" role="group" aria-label="Sprache / Language">
+      <button type="button" data-set="de">DE</button><button type="button" data-set="en">EN</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="hero">
+  <p class="kicker"><span class="de">Akte Hirnholz · 30.03. – 30.11.2026 · Lektorat Dezember 2026</span><span class="en">File: Brainwood · 30 Mar – 30 Nov 2026 · edited December 2026</span></p>
+  <h1 class="brand" aria-label="Re[d]marks">Re<span class="ins" aria-hidden="true"><span class="br">[</span><span class="d">d</span><span class="br">]</span></span>marks</h1>
+  <div class="lede">
+    <p><span class="de">Es begann als Geschenk. Und mit einer einfachen Idee: Eine KI bekommt den Auftrag, jeden Morgen einen verbreiteten Irrtum zu entzaubern und mindestens eine Geschichte darüber zu schreiben. Ganz im Geist von <a href="https://www.gapminder.org/factfulness-book/" target="_blank" rel="noopener">Hans Rosling</a> (<i>Factfulness</i>) und <a href="https://rutgerbregman.com/books/humankind" target="_blank" rel="noopener">Rutger Bregman</a> (<i>Im Grunde gut</i>), die immer wieder gezeigt haben, dass die Welt oft besser und erstaunlicher ist, als wir glauben.</span>
+    <span class="en">It began as a gift. And with a simple idea: an AI is given one job, to take apart a common misconception every morning and write at least one story about it. Very much in the spirit of <a href="https://www.gapminder.org/factfulness-book/" target="_blank" rel="noopener">Hans Rosling</a> (<i>Factfulness</i>) and <a href="https://rutgerbregman.com/books/humankind" target="_blank" rel="noopener">Rutger Bregman</a> (<i>Humankind</i>), who kept showing that the world is often better, and stranger, than we think.</span></p>
+    <p><span class="de">Acht Monate lang lief das zuverlässig wie ein Wecker. 487 Geschichten kamen zusammen, daher die Nummern unten. Jede klang klug, jede hatte eine Quelle und eine überraschende Zahl. Dann haben wir genauer hingesehen. <b>Rund zwei Drittel enthielten erfundene Studien, Zahlen oder Fakten.</b> Ausgerechnet das Projekt gegen Irrtümer hatte selbst welche in die Welt gesetzt.</span>
+    <span class="en">For eight months it ran like an alarm clock. 487 stories piled up, which is where the numbers below come from. Every one sounded clever, every one had a source and a surprising number. Then we looked more closely. <b>About two thirds contained invented studies, numbers or facts.</b> The project against misconceptions had quietly been making its own.</span></p>
+    <p><span class="de">Also kam der Rotstift. Jede Geschichte wurde mit veröffentlichter Forschung abgeglichen und, wo nötig, um das herum neu geschrieben, was wirklich stimmt. 230 haben es geschafft und erscheinen heute, eine pro Tag. Der Rest liegt im Archiv, nicht gelöscht. Hier sind fünf Originale, so wie sie im Lektorat aussahen.</span>
+    <span class="en">So out came the red pen. Every story was checked against published research and, where needed, rewritten around what is actually true. 230 made it and appear today, one a day. The rest are in the archive, not deleted. Here are five originals, the way they looked on the editor's desk.</span></p>
+  </div>
+  <div class="yl tag1">
+    <span class="de">Alles hier ist echt:<br>Originaltext, Original&shy;fehler.</span>
+    <span class="en">Everything here is real:<br>original text, original mistakes.</span>
+    <svg width="90" height="60" viewBox="0 0 90 60" fill="none" stroke="#ffd60a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M80 4 C 70 30 45 46 12 50"/><path d="M24 40 L 11 50.5 L 25 57"/></svg>
+  </div>
+</header>
+
+<section class="ledger">
+  <div class="sheet grain">
+    <table>
+      <caption><span class="de">Bilanz</span><span class="en">The tally</span></caption>
+      <tr><td><span class="de">Geschichten von der KI erzeugt, eine pro Tag</span><span class="en">stories generated by the AI, one a day</span></td><td class="h"></td><td class="n">487</td></tr>
+      <tr><td><span class="de">davon mit erfundener Studie, Zahl oder Fakt</span><span class="en">with an invented study, number or fact</span></td><td class="h"><span class="de">geschätzt beim Lesen</span><span class="en">estimated while reading</span></td><td class="n"><span class="o">≈ 67 %</span></td></tr>
+      <tr><td><span class="de">Satz für Satz neu geschrieben, um einen echten Kern</span><span class="en">rewritten line by line around a real kernel</span></td><td class="h"></td><td class="n">215</td></tr>
+      <tr><td><span class="de">so gelassen, weil sie stimmten</span><span class="en">left as they were, because they were right</span></td><td class="h"></td><td class="n"><span class="q"><span class="de">nur??</span><span class="en">only??</span></span> 15</td></tr>
+      <tr><td><span class="de">ausgeblendet: doppelt oder ohne ehrlichen Kern</span><span class="en">hidden: duplicates or no honest kernel</span></td><td class="h"></td><td class="n">41</td></tr>
+      <tr><td><span class="de">archiviert, nicht gelöscht</span><span class="en">archived, not deleted</span></td><td class="h"><span class="de">vielleicht später</span><span class="en">maybe later</span></td><td class="n">216</td></tr>
+      <tr><td><b><span class="de">heute auf Hirnholz, jede mit Quelle</span><span class="en">live on Brainwood today, each with a source</span></b></td><td class="h"></td><td class="n"><span class="hl">230</span></td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 01 -->
+<section class="case" id="nr-446">
+  <div class="case-head">
+    <div class="no">01</div>
+    <div class="yl"><span class="de">Die erfundene Studie</span><span class="en">The invented study</span></div>
+    <div class="meta"><span class="de">Nr. 446 · erschienen am 8. November 2026 · Technologiegeschichte</span><span class="en">No. 446 · published 8 November 2026 · history of technology</span></div>
+  </div>
+  <div class="page sheet grain">
+    <p class="orig en">Translated from the German original. Marks as in the edit.</p>
+    <div class="label"><span class="de">Titel</span><span class="en">Title</span></div>
+    <div class="row">
+      <div class="t title">
+        <span class="de">Die Lüge der Phonograph-Wiedergabetreue: Warum Edisons erste Tonaufnahmen nicht primitiv klangen, sondern ihre Nadelreibung aktiv Hochfrequenzen filterte – und das macht analoge Speicherung zur <span class="u">intelligentesten Klangformung</span></span>
+        <span class="en">The Myth of Phonograph Fidelity: Why Edison’s first recordings didn’t sound primitive – their needle friction actively filtered high frequencies, and that makes analogue storage the <span class="u">most intelligent way to shape sound</span></span>
+      </div>
+      <div class="note"><span class="de">These, Gegenthese und Moral in einem Titel.</span><span class="en">Thesis, antithesis and moral in one title.</span></div>
+    </div>
+    <div class="row">
+      <div class="t">
+        <span class="de">Die Stahlnadel des Phonographen war nicht einfach ein primitives Abspielwerkzeug. Sie funktionierte wie ein mechanischer <span class="o">Hochpass-Filter</span>. Wenn die Nadel über die <span class="x">Wachsrille</span> des Zylinders glitt, konnte sie […] nur Frequenzen unterhalb von etwa 4000 Hz reproduzieren.</span>
+        <span class="en">The phonograph’s steel needle was not simply a primitive playback tool. It worked like a mechanical <span class="o">high-pass filter</span>. As the needle glided along the cylinder’s <span class="x">wax groove</span>, it could […] only reproduce frequencies below about 4000 Hz.</span>
+      </div>
+      <div class="note"><span class="de">Was nur Tiefen durchlässt, ist ein Tiefpass. Und 1877: Zinnfolie, kein Wachs.</span><span class="en">Letting only the lows through is a low-pass. And in 1877: tinfoil, not wax.</span></div>
+    </div>
+    <div class="row">
+      <div class="t">
+        <span class="de">Das erklärt auch, warum die frühesten Sprachaufnahmen – etwa von <span class="o">Mark Twain</span> und Grover Cleveland – so verständlich sind […]</span>
+        <span class="en">This also explains why the earliest speech recordings – of <span class="o">Mark Twain</span> and Grover Cleveland, for example – are so easy to understand […]</span>
+      </div>
+      <div class="note"><span class="de">Von Twains Stimme ist keine Aufnahme erhalten.</span><span class="en">No recording of Twain’s voice survives.</span></div>
+    </div>
+    <div class="row">
+      <div class="t">
+        <span class="de">Der Phonograph lehrte uns: Manchmal ist Verlust ein Feature. Manchmal macht <span class="ins" data-fix="Unvollkommenheit">Unveollkommenheit</span> die Wahrheit hörbarer.</span>
+        <span class="en">The phonograph taught us: sometimes loss is a feature. Sometimes <span class="ins" data-fix="Unvollkommenheit">Unveollkommenheit</span> (imperfection) makes the truth easier to hear.</span>
+      </div>
+      <div class="note"><span class="de">Tippfehler. Auch das kann sie.</span><span class="en">A typo, left in German. It can do those too.</span></div>
+    </div>
+    <div class="label"><span class="de">Quelle</span><span class="en">Source</span></div>
+    <div class="row">
+      <div class="t src"><span class="x">Gaudette et al. (2015): Frequency Response Analysis of Edison Phonograph Recordings: Mechanical Filtering as Acoustic Feature. Journal of the Audio Engineering Society 63(10).</span></div>
+      <div class="note"><span class="de">Gibt es nicht.</span><span class="en">Doesn’t exist.</span></div>
+    </div>
+  </div>
+  <div class="yl callout">
+    <span class="de">Autor, Titel, Zeitschrift, Heftnummer:<br>alles plausibel. Nichts davon existiert.</span>
+    <span class="en">Author, title, journal, issue:<br>all plausible. None of it exists.</span>
+    <small><span class="de">Das häufigste Muster in der Sammlung. Die erfundene Quelle sieht seriöser aus als manche echte.</span><span class="en">The most common pattern in the collection. The invented source looks more serious than many real ones.</span></small>
+    <svg viewBox="0 0 80 70" fill="none" stroke="#ffd60a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M74 62 C 50 58 22 40 12 8"/><path d="M4 20 L 11.5 7 L 22 17"/></svg>
+  </div>
+  <div class="verdict">
+    <div class="stamp"><span class="de">Erfunden</span><span class="en">Invented</span></div>
+    <div>
+      <p class="de"><b>Was stattdessen stimmt:</b> 1860, siebzehn Jahre vor Edison, zeichnete Édouard-Léon Scott eine Stimme als Wellenlinie auf berußtem Papier auf. Abspielen konnte er sie nie. 2008 machten Physiker sie mit Kameras hörbar.</p>
+      <p class="en"><b>What is true instead:</b> in 1860, seventeen years before Edison, Édouard-Léon Scott recorded a voice as a wavy line on soot-blackened paper. He could never play it back. In 2008, physicists made it audible using cameras.</p>
+      <a href="../stauner.html?nr=446" data-story><span class="de">Die korrigierte Geschichte lesen →</span><span class="en">Read the corrected story →</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="case" id="nr-248">
+  <div class="case-head">
+    <div class="no">02</div>
+    <div class="yl"><span class="de">Die umgedrehte Wahrheit</span><span class="en">The reversed truth</span></div>
+    <div class="meta"><span class="de">Nr. 248 · erschienen am 1. August 2026 · Forstwirtschaft</span><span class="en">No. 248 · published 1 August 2026 · forestry</span></div>
+  </div>
+  <div class="page sheet grain">
+    <p class="orig en">Translated from the German original. Marks as in the edit.</p>
+    <div class="label"><span class="de">Der Stauner</span><span class="en">The hook</span></div>
+    <div class="row">
+      <div class="t">
+        <span class="de">Breite Jahrringe gelten als Zeichen gesunden Wachstums. Doch Forschung zeigt: <span class="x">Sie entstehen oft unter Wassermangel, wenn Bäume schnell viel Holz mit großen Poren bilden</span> – eine Notreaktion, keine Wohltat.</span>
+        <span class="en">Wide tree rings are seen as a sign of healthy growth. But research shows: <span class="x">they often form under water shortage, when trees quickly build a lot of wood with large pores</span> – an emergency response, not a blessing.</span>
+      </div>
+      <div class="note"><span class="de">Umgekehrt. Dürre macht schmale Ringe. Darauf beruht die ganze Jahrringforschung.</span><span class="en">The other way round. Drought makes narrow rings. All of tree-ring science rests on that.</span></div>
+    </div>
+    <div class="row">
+      <div class="t">
+        <span class="de">Sie bauen schnell Holz mit größeren Zellstrukturen […] Es ist eine <span class="o">Überlebenskompression</span>, keine Prosperität.</span>
+        <span class="en">They quickly build wood with larger cell structures […] It is a <span class="o">survival compression</span>, not prosperity.</span>
+      </div>
+      <div class="note"><span class="de">Klingt nach Fachwort. Ist keins.</span><span class="en">Sounds like a technical term. Isn’t one.</span></div>
+    </div>
+    <div class="label"><span class="de">Schon gewusst?</span><span class="en">Did you know?</span></div>
+    <div class="row">
+      <div class="t">
+        <span class="de">Manche Bäume bilden unter extremem Wasserstress sogenannte 'Traumaringe' – <span class="hl">mehrere dünne Ringe in einem einzigen Jahr</span> […] Diese mikroskopischen Pausen-Muster sind wie <span class="u">psychologische Narben</span> […]</span>
+        <span class="en">Under extreme water stress, some trees form so-called ‘trauma rings’ – <span class="hl">several thin rings in a single year</span> […] These microscopic pause patterns are like <span class="u">psychological scars</span> […]</span>
+      </div>
+      <div class="note keep"><span class="de">Das gibt es wirklich: „falsche Jahrringe“. Psyche haben Bäume keine.</span><span class="en">This is real: “false rings”. Trees don’t have a psyche.</span></div>
+    </div>
+    <div class="label"><span class="de">Quelle</span><span class="en">Source</span></div>
+    <div class="row">
+      <div class="t src"><span class="hl">Babst et al. (2018): Twentieth century redistribution in climatic drivers of global tree growth. Science Advances 4(11).</span></div>
+      <div class="note keep"><span class="de">Echt. Sagt nur etwas anderes.</span><span class="en">Real. It just says something else.</span></div>
+    </div>
+  </div>
+  <div class="yl callout left">
+    <span class="de">Die Quelle ist echt.<br>Sie sagt nur etwas anderes.</span>
+    <span class="en">The source is real.<br>It just says something else.</span>
+    <small><span class="de">Schwerer zu erkennen als eine erfundene Studie: Der Link funktioniert, der Titel passt zum Thema, die Aussage stammt trotzdem nicht daher.</span><span class="en">Harder to spot than an invented study: the link works, the title fits the topic, and the claim still doesn’t come from it.</span></small>
+    <svg viewBox="0 0 80 70" fill="none" stroke="#ffd60a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M74 62 C 50 58 22 40 12 8"/><path d="M4 20 L 11.5 7 L 22 17"/></svg>
+  </div>
+  <div class="verdict">
+    <div class="stamp"><span class="de">Umgedreht</span><span class="en">Reversed</span></div>
+    <div>
+      <p class="de"><b>Was stattdessen stimmt:</b> Jahrringe speichern mehr als nur die Breite. Frostringe in alten Grannenkiefern verraten Kälteeinbrüche nach großen Vulkanausbrüchen, teils Jahrtausende zurück.</p>
+      <p class="en"><b>What is true instead:</b> tree rings record more than their width. Frost rings in old bristlecone pines reveal cold snaps after major volcanic eruptions, some of them thousands of years ago.</p>
+      <a href="../stauner.html?nr=248" data-story><span class="de">Die korrigierte Geschichte lesen →</span><span class="en">Read the corrected story →</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="case" id="nr-1">
+  <div class="case-head">
+    <div class="no">03</div>
+    <div class="yl"><span class="de">Der zu schöne Fakt</span><span class="en">The fact too good to be true</span></div>
+    <div class="meta"><span class="de">Nr. 1 · erschienen am 30. März 2026 · Ökologie · die allererste Geschichte</span><span class="en">No. 1 · published 30 March 2026 · ecology · the very first story</span></div>
+  </div>
+  <div class="page sheet grain">
+    <p class="orig en">Translated from the German original. Marks as in the edit.</p>
+    <div class="label"><span class="de">Absatz 2</span><span class="en">Paragraph 2</span></div>
+    <div class="row">
+      <div class="t">
+        <span class="de">Der Biologe Tobias Kuemmerle dokumentiert an europäischen Naturwäldern, dass die Artenvielfalt nach Jahrzehnten der 'vollständigen Ruhe' oft sinkt.</span>
+        <span class="en">The biologist Tobias Kuemmerle documents in European natural forests that biodiversity often declines after decades of ‘complete rest’.</span>
+      </div>
+      <div class="note"><span class="de">Den Forscher gibt es. Eine Belegstelle für diesen Satz: nicht gefunden.</span><span class="en">The researcher exists. Evidence for this sentence: not found.</span></div>
+    </div>
+    <div class="label"><span class="de">Schon gewusst?</span><span class="en">Did you know?</span></div>
+    <div class="row">
+      <div class="t">
+        <span class="de">In <span class="u">rumänischen Schutzgebieten</span>, in denen traditionelle Schafhaltung beendet wurde, verschwanden innerhalb von 20 Jahren <span class="o">über 30 Prozent</span> der charakteristischen Blütenpflanzen.</span>
+        <span class="en">In <span class="u">Romanian nature reserves</span> where traditional sheep farming ended, <span class="o">more than 30 percent</span> of the characteristic flowering plants disappeared within 20 years.</span>
+      </div>
+      <div class="note"><span class="de">Welche Gebiete? Welche Studie? Keine Spur.</span><span class="en">Which reserves? Which study? No trace.</span></div>
+    </div>
+  </div>
+  <div class="yl callout">
+    <span class="de">Den hier haben wir erst<br>beim zweiten Lesen erwischt.</span>
+    <span class="en">We only caught this one<br>on the second read.</span>
+    <small><span class="de">Beim ersten Durchgang als korrekt durchgewunken. Aufgefallen ist er erst beim Gegenlesen der englischen Übersetzung. Der Satz, den man am liebsten weitererzählt, war fast immer der am schlechtesten belegte.</span><span class="en">Waved through as correct on the first pass. It only stood out while checking the English translation. The line you most want to repeat to someone was almost always the worst-sourced one.</span></small>
+    <svg viewBox="0 0 80 70" fill="none" stroke="#ffd60a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M74 62 C 50 58 22 40 12 8"/><path d="M4 20 L 11.5 7 L 22 17"/></svg>
+  </div>
+  <div class="verdict">
+    <div class="stamp"><span class="de">Zu schön</span><span class="en">Too good</span></div>
+    <div>
+      <p class="de"><b>Was stattdessen stimmt:</b> Der Kern war richtig. Viele der artenreichsten Lebensräume Mitteleuropas, etwa Magerrasen und Heiden, gibt es nur, weil Menschen sie über Jahrhunderte beweidet haben. Wie offen Europa vor dem Ackerbau war, ist dagegen umstritten.</p>
+      <p class="en"><b>What is true instead:</b> the kernel was right. Many of Central Europe’s most species-rich habitats, such as dry grasslands and heaths, only exist because people grazed them for centuries. How open Europe was before farming, on the other hand, is disputed.</p>
+      <a href="../stauner.html?nr=1" data-story><span class="de">Die korrigierte Geschichte lesen →</span><span class="en">Read the corrected story →</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="case" id="nr-341">
+  <div class="case-head">
+    <div class="no">04</div>
+    <div class="yl"><span class="de">Der Kern, der sich retten ließ</span><span class="en">The kernel worth saving</span></div>
+    <div class="meta"><span class="de">Nr. 341 · erschienen am 17. September 2026 · Chemie</span><span class="en">No. 341 · published 17 September 2026 · chemistry</span></div>
+  </div>
+  <div class="page sheet grain">
+    <p class="orig en">Translated from the German original. Marks as in the edit.</p>
+    <div class="label"><span class="de">Titel</span><span class="en">Title</span></div>
+    <div class="row">
+      <div class="t title">
+        <span class="de">Die Lüge der Ölfilm-Umweltkatastrophe: Warum dünne Ölschichten auf Wasser nicht Ökosysteme vernichten, sondern <span class="x">Algenblüten verhindern – und damit Küstengewässer stabilisieren</span></span>
+        <span class="en">The Myth of the Oil-Film Disaster: Why thin layers of oil on water don’t destroy ecosystems but <span class="x">prevent algal blooms – and so stabilise coastal waters</span></span>
+      </div>
+      <div class="note"><span class="de">Nein.</span><span class="en">No.</span></div>
+    </div>
+    <div class="row">
+      <div class="t">
+        <span class="de">Studien zeigen, dass moderate Ölkonzentrationen in Küstengewässern die Häufigkeit von Rot- und Grünalgenblüten <span class="o">um 30–50 % senken</span> können […]</span>
+        <span class="en">Studies show that moderate oil concentrations in coastal waters can <span class="o">reduce</span> red and green algal blooms <span class="o">by 30–50%</span> […]</span>
+      </div>
+      <div class="note"><span class="de">Welche Studien? Keine.</span><span class="en">Which studies? None.</span></div>
+    </div>
+    <div class="row">
+      <div class="t">
+        <span class="de"><span class="hl">Dünn verteilte Ölschichten</span> […] wirken wie eine chemische Barriere auf der Meeresoberfläche.</span>
+        <span class="en"><span class="hl">Thinly spread layers of oil</span> […] act like a chemical barrier on the sea surface.</span>
+      </div>
+      <div class="note keep"><span class="de">Hier steckt was Echtes drin ↓</span><span class="en">There’s something real in here ↓</span></div>
+    </div>
+    <div class="label"><span class="de">Schon gewusst?</span><span class="en">Did you know?</span></div>
+    <div class="row">
+      <div class="t">
+        <span class="de"><span class="x">Einige Küstengemeinden in Skandinavien dosieren gezielt ultradünne Biodiesel-Schichten auf Brackwasserbereichen, um Cyanobakterienblüten zu unterdrücken</span> […]</span>
+        <span class="en"><span class="x">Some coastal communities in Scandinavia deliberately apply ultra-thin layers of biodiesel to brackish waters to suppress cyanobacteria blooms</span> […]</span>
+      </div>
+      <div class="note"><span class="de">Frei erfunden.</span><span class="en">Made up.</span></div>
+    </div>
+  </div>
+  <div class="yl callout left">
+    <span class="de">Ölfilme glätten Wellen.<br>Das ist echt, seit 1773.</span>
+    <span class="en">Oil films calm waves.<br>That’s real, since 1773.</span>
+    <small><span class="de">Benjamin Franklin goss einen Teelöffel Öl auf einen windigen Teich in London, und die Wellen wurden glatt wie Glas. Aus genau solchen Versuchen schätzte man später zum ersten Mal die Größe von Molekülen. So sahen die meisten Rettungen aus: Fast immer steckte unter der erfundenen These eine echte Beobachtung.</span><span class="en">Benjamin Franklin poured a teaspoon of oil onto a windy pond in London, and the waves went smooth as glass. Experiments like this later gave the first estimate of the size of a molecule. That’s what most rescues looked like: under the invented thesis there was almost always a real observation.</span></small>
+    <svg viewBox="0 0 80 70" fill="none" stroke="#ffd60a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M74 62 C 50 58 22 40 12 8"/><path d="M4 20 L 11.5 7 L 22 17"/></svg>
+  </div>
+  <div class="verdict">
+    <div class="stamp green"><span class="de">Gerettet</span><span class="en">Saved</span></div>
+    <div>
+      <p class="de"><b>Was daraus wurde:</b> „Die Lüge vom wirkungslosen Tropfen: Wie Benjamin Franklin mit einem Teelöffel Öl einen Teich glättete.“ Mit der Forscherin Agnes Pockels, die in ihrer Küche in Braunschweig Ölfilme vermaß, und einer ehrlichen Zeile dazu, warum Öl im Meer trotzdem schadet.</p>
+      <p class="en"><b>What it became:</b> “The Myth of the Useless Drop: How Benjamin Franklin calmed a pond with a teaspoon of oil.” With Agnes Pockels, who measured oil films in her kitchen in Braunschweig, and an honest line on why oil in the sea still does harm.</p>
+      <a href="../stauner.html?nr=341" data-story><span class="de">Die korrigierte Geschichte lesen →</span><span class="en">Read the corrected story →</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="case" id="nr-74">
+  <div class="case-head">
+    <div class="no">05</div>
+    <div class="yl"><span class="de">Kein Kern. Raus.</span><span class="en">No kernel. Out.</span></div>
+    <div class="meta"><span class="de">Nr. 74 · erschienen am 6. Mai 2026 · Anthropologie · heute ausgeblendet</span><span class="en">No. 74 · published 6 May 2026 · anthropology · now hidden</span></div>
+  </div>
+  <div class="page sheet grain">
+    <p class="orig en">Translated from the German original. Marks as in the edit.</p>
+    <div class="label"><span class="de">Der Stauner</span><span class="en">The hook</span></div>
+    <div class="row">
+      <div class="t">
+        <span class="de">Menschen mit besonders schwer lesbarer Handschrift sind nicht unorganisiert oder unbegabt – <span class="x">sie denken oft schneller, als ihre Hand schreiben kann</span>.</span>
+        <span class="en">People with especially illegible handwriting are not disorganised or untalented – <span class="x">they often think faster than their hand can write</span>.</span>
+      </div>
+      <div class="note"><span class="de">Wäre schön. Belegt ist es nicht.</span><span class="en">Would be nice. There’s no evidence.</span></div>
+    </div>
+    <div class="row">
+      <div class="t">
+        <span class="de">[…] ist das häufig ein Zeichen dafür, dass die kognitiven Prozesse dem motorischen System voraus sind – ein <span class="o">neurologisches Privileg</span>, keine Schwäche.</span>
+        <span class="en">[…] this is often a sign that cognitive processes are ahead of the motor system – a <span class="o">neurological privilege</span>, not a weakness.</span>
+      </div>
+      <div class="note"><span class="de">Wunschdenken mit Fachwort.</span><span class="en">Wishful thinking with a technical term.</span></div>
+    </div>
+    <div class="row">
+      <div class="t">
+        <span class="de">Eine Studie von Peverly et al. (2007) untersuchte die Schreibgeschwindigkeit von <span class="u">College-Studierenden</span> […]</span>
+        <span class="en">A study by Peverly et al. (2007) examined the writing speed of <span class="u">college students</span> […]</span>
+      </div>
+      <div class="note"><span class="de">Laut ihrer eigenen Quellenangabe: Neuntklässler.</span><span class="en">According to its own source line: ninth-graders.</span></div>
+    </div>
+    <div class="label"><span class="de">Schon gewusst?</span><span class="en">Did you know?</span></div>
+    <div class="row">
+      <div class="t">
+        <span class="de">Historische Führungspersonen wie <span class="o">Thomas Jefferson</span> und Albert Einstein waren bekannt für ihre nahezu unlesbare Handschrift […]</span>
+        <span class="en">Historical leaders such as <span class="o">Thomas Jefferson</span> and Albert Einstein were known for their almost illegible handwriting […]</span>
+      </div>
+      <div class="note"><span class="de">Jeffersons Briefe gelten als sauber und gut lesbar.</span><span class="en">Jefferson’s letters are known for being neat and legible.</span></div>
+    </div>
+  </div>
+  <div class="yl callout">
+    <span class="de">Hier blieb nichts übrig,<br>das man nicht hätte erfinden müssen.</span>
+    <span class="en">Nothing was left here<br>that didn’t need inventing.</span>
+    <small><span class="de">Eine von 41 Geschichten, die ausgeblendet wurden. Gelöscht ist keine: Alle Originale liegen weiter im Archiv, auch diese.</span><span class="en">One of 41 stories that were hidden. None were deleted: all originals stay in the archive, this one too.</span></small>
+    <svg viewBox="0 0 80 70" fill="none" stroke="#ffd60a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M74 62 C 50 58 22 40 12 8"/><path d="M4 20 L 11.5 7 L 22 17"/></svg>
+  </div>
+  <div class="verdict">
+    <div class="stamp"><span class="de">Ausgeblendet</span><span class="en">Hidden</span></div>
+    <div>
+      <p class="de"><b>Warum nicht retten?</b> Bei den anderen ließ sich ein echter Befund finden, um den man die Geschichte neu bauen konnte. Hier hätte jede neue Fassung entweder etwas Banales gesagt oder wieder etwas erfinden müssen.</p>
+      <p class="en"><b>Why not save it?</b> For the others, there was a real finding to rebuild the story around. Here, any new version would either have said something trivial or had to invent something again.</p>
+    </div>
+  </div>
+</section>
+
+<section class="lessons">
+  <h2><span class="de">Was wir beim <span class="red">Redmarken</span> gelernt haben.</span><span class="en">What we learned with the <span class="red">red pen</span>.</span></h2>
+  <ol>
+    <li><span class="de"><b>Die KI erfindet dort, wo sie konkret wird.</b> Namen, Jahreszahlen, Prozente, Heftnummern. Genau die Details, die einen Text glaubwürdig machen.</span><span class="en"><b>The AI invents where it gets specific.</b> Names, years, percentages, issue numbers. Exactly the details that make a text believable.</span></li>
+    <li><span class="de"><b>Eine echte Quelle beweist nichts.</b> Oft existierte die Studie, aber sie sagte etwas anderes. Prüfen heißt: nachlesen, nicht nur nachschlagen.</span><span class="en"><b>A real source proves nothing.</b> Often the study existed but said something else. Checking means reading it, not just looking it up.</span></li>
+    <li><span class="de"><b>„Die Lüge vom …“ war oft selbst die Lüge.</b> Das Format verlangte jeden Tag einen Irrtum, den es aufzudecken gilt. Wenn keiner da war, wurde einer gebaut.</span><span class="en"><b>“The Myth of …” was often the myth.</b> The format demanded a misconception to debunk every day. When there wasn’t one, one got built.</span></li>
+    <li><span class="de"><b>Retten ist besser als löschen.</b> In fast allen Geschichten steckte eine wahre Beobachtung. Die neuen Fassungen sind oft überraschender als die erfundenen.</span><span class="en"><b>Saving beats deleting.</b> Almost every story had a true observation in it. The new versions are often more surprising than the invented ones.</span></li>
+  </ol>
+</section>
+
+<section class="now">
+  <div class="sheet grain">
+    <h3><span class="de">Wie Hirnholz jetzt entsteht</span><span class="en">How Brainwood is made now</span></h3>
+    <p class="de">Es wird nichts mehr automatisch erzeugt. Jeden Tag erscheint eine der 230 geprüften Geschichten, in fester Reihenfolge. Jede verweist auf veröffentlichte Forschung, wenn möglich direkt auf die Studie.</p>
+    <p class="en">Nothing is generated automatically any more. Every day, one of the 230 checked stories appears, in a fixed order. Each one points to published research, directly to the study wherever possible.</p>
+    <p class="de">Das Lektorat im Dezember 2026 hat eine zweite KI übernommen, Satz für Satz gegen veröffentlichte Forschung geprüft und von einem echten Menschen abgenommen. Fehler bleiben möglich. Wer einen findet, hat den roten Stift jetzt selbst in der Hand.</p>
+    <p class="en">The edit in December 2026 was done by a second AI, checked line by line against published research and signed off by a real person. Mistakes are still possible. If you find one, the red pen is in your hand now.</p>
+    <div class="sign">— Re[d]marks</div>
+  </div>
+</section>
+
+<footer>
+  <a href="../index.html" class="wm"><span class="de">Hirnholz</span><span class="en">Brainwood</span></a>
+  <span class="brand-sm" aria-label="Re[d]marks">Re<i>[<b>d</b>]</i>marks</span>
+  <a href="../sammlung.html"><span class="de">Alle 230 Geschichten →</span><span class="en">All 230 stories →</span></a>
+  <button type="button" class="share" id="share"><span class="de">Re[d]marks teilen</span><span class="en">Share Re[d]marks</span></button>
+</footer>
+
+<script>
+  // language buttons; the choice is shared with the story pages
+  const html = document.documentElement;
+  function setLang(l) {
+    html.lang = html.dataset.lang = l;
+    document.querySelectorAll('[data-set]').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === l));
+    document.querySelectorAll('[data-story]').forEach(a => { a.href = a.href.replace(/&lang=\w+$/, '') + '&lang=' + l; });
+    try { localStorage.setItem('hirnholz-lang', l); } catch (e) {}
+  }
+  document.querySelectorAll('[data-set]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.set)));
+  setLang(html.dataset.lang);
+
+  // the wordmark gets its "d" shortly after load
+  setTimeout(() => document.getElementById('hero').classList.add('drawn'), 350);
+
+  // each page starts drawing its marks once it scrolls into view
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
+  }), { threshold: .25 });
+  document.querySelectorAll('.sheet').forEach(el => io.observe(el));
+
+  // share: the system sheet on phones, otherwise the link is copied
+  document.getElementById('share').addEventListener('click', async () => {
+    const url = location.origin + location.pathname, de = html.dataset.lang === 'de';
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+      try { await navigator.share({ title: 'Re[d]marks', url }); return; } catch (e) { if (e.name === 'AbortError') return; }
+    }
+    try { await navigator.clipboard.writeText(url); toast(de ? 'Link kopiert.' : 'Link copied.'); }
+    catch (e) { window.prompt(de ? 'Der Link:' : 'The link:', url); }
+  });
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('on');
+    clearTimeout(toast.t);
+    toast.t = setTimeout(() => el.classList.remove('on'), 2600);
+  }
+</script>
+<div class="toast" id="toast" role="status"></div>
+</body>
+</html>

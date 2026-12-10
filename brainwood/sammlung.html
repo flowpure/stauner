@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="de" data-look="holz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Sammlung · Hirnholz</title>
+<meta name="description" content="Alle Geschichten des täglichen Stauners, nach Bereich sortiert und durchsuchbar.">
+<meta property="og:site_name" content="Brainwood · Hirnholz">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Die Sammlung · Hirnholz">
+<meta property="og:description" content="Alle geprüften Geschichten des täglichen Stauners, durchsuchbar, jede mit Quelle.">
+<meta property="og:url" content="https://brainwood.org/sammlung.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="stauner.css">
+</head>
+<body>
+
+<nav class="top" aria-label="Hirnholz">
+  <div class="bar">
+    <a href="index.html" class="logo" data-i18n="brand">Hirnholz</a>
+    <ul>
+      <li><a href="stauner.html" data-i18n="navToday">Heute</a></li>
+      <li><a href="sammlung.html" aria-current="page" data-i18n="navCollection">Sammlung</a></li>
+      <li><a href="zeitsprung.html" data-i18n="navTime">Zeitsprung</a></li>
+      <li class="rm"><a href="redmarks/">Re<i>[d]</i>marks</a></li>
+    </ul>
+    <div class="lang" role="group" aria-label="Sprache / Language">
+      <button type="button" data-lang="de">DE</button><button type="button" data-lang="en">EN</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="mast small reveal">
+      <h1><span data-i18n="daily">Der tägliche Stauner</span><span class="dot">.</span></h1>
+      <div class="meta"><b data-i18n="brand">Hirnholz</b><span data-i18n="dailySub">Jeden Tag eine neue Geschichte.</span></div>
+    </div>
+    <h2 class="headline story reveal"><span data-i18n="collection">Die Sammlung</span><span class="soft" id="lead">&nbsp;</span></h2>
+
+    <div class="tools reveal">
+      <label class="search">
+        <input id="q" type="search" data-i18n-ph="searchPh" data-i18n-label="searchLabel" autocomplete="off">
+        <span class="count" id="count" aria-live="polite"></span>
+      </label>
+      <div class="chips" id="chips" role="group"></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="list"></main>
+
+<footer>
+  <div class="wrap">
+    <a href="index.html" class="logo" data-i18n="brand">Hirnholz</a>
+    <span class="links">
+      <a href="stauner.html" data-i18n="todayStory">Heutige Geschichte</a>
+      <a href="redmarks/">Re<i>[d]</i>marks</a>
+      <a href="index.html#kontakt" data-i18n="menuContact">Kontakt</a>
+    </span>
+  </div>
+</footer>
+
+<script src="stauner.js"></script>
+<script>
+  const list = document.getElementById('list'), q = document.getElementById('q');
+  const chips = document.getElementById('chips'), count = document.getElementById('count');
+  const areas = Object.keys(STAUNER.areas);
+  let stories = null, todayNr = 0, area = '';
+
+  // search ignores case and umlaut spelling (ae/ä) and finds both languages
+  const norm = s => s.toLowerCase()
+    .replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/ß/g, 'ss')
+    .replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u');
+
+  function renderChips() {
+    const n = a => stories.filter(s => s.area === a).length;
+    chips.innerHTML = `<button class="chip" type="button" data-a="" aria-pressed="${!area}">${esc(t('all'))} <small>${stories.length}</small></button>` +
+      areas.map(a => `<button class="chip" type="button" data-a="${esc(a)}" aria-pressed="${area === a}">${esc(nameOf(a))} <small>${n(a)}</small></button>`).join('');
+  }
+
+  function row(s) {
+    const v = view(s);
+    const [main, rest] = splitTitle(plain(v.titel));
+    const pills = (s.nr === todayNr ? `<span class="pill today">${esc(t('pillToday'))}</span>` : '') +
+      (v.fallback ? '<span class="pill de">DE</span>' : '');
+    return `<a class="entry" href="stauner.html?nr=${s.nr}"${v.fallback ? ' lang="de"' : ''}>
+      <span class="no">${esc(t('nr'))} ${s.nr}</span>
+      <span class="t">${pills}${esc(main)}${rest ? `<span>${esc(rest)}</span>` : ''}</span>
+      <span class="m">${esc(nameOf(s.kategorie || ''))}</span>
+      <span class="go" aria-hidden="true">↗</span>
+    </a>`;
+  }
+
+  function render() {
+    if (!stories) return;
+    document.getElementById('lead').textContent = t('lead', stories.length, areas.length);
+    document.title = t('collection') + ' · ' + t('brand');
+    renderChips();
+    const words = norm(q.value.trim()).split(/\s+/).filter(Boolean);
+    const hits = stories.filter(s => (!area || s.area === area) && words.every(w => s._q.includes(w)));
+    count.textContent = t('stories', hits.length);
+    if (!hits.length) { list.innerHTML = `<p class="empty">${esc(t('none'))}</p>`; return; }
+    list.innerHTML = areas.filter(a => !area || a === area).map(a => {
+      const group = hits.filter(s => s.area === a)
+        .sort((x, y) => view(x).titel.localeCompare(view(y).titel, t('locale')));
+      if (!group.length) return '';
+      return `<section class="group">
+        <div class="group-head"><h2>${esc(nameOf(a))}</h2><span>${esc(STAUNER.areas[a].map(nameOf).join(', '))}</span><span class="n">${group.length}</span></div>
+        ${group.map(row).join('')}
+      </section>`;
+    }).join('');
+  }
+
+  chips.onclick = e => {
+    const b = e.target.closest('.chip');
+    if (!b) return;
+    area = b.dataset.a;
+    render();
+  };
+  let timer;
+  q.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(render, 120); });
+
+  lookSwitcher();
+  initLang(render);
+
+  (async () => {
+    try {
+      const data = await loadStories();
+      stories = data.stories;
+      const order = cycleOrder(stories, data.total);
+      todayNr = order[todayPosition(order.length)].nr;
+      stories.forEach(s => {
+        const en = s.en || {};
+        s._q = norm(plain([s.titel, s.stauner, en.titel, en.stauner, s.kategorie, s.area, NAMES_EN[s.kategorie], NAMES_EN[s.area], 'nr ' + s.nr].join(' ')));
+      });
+      render();
+    } catch (err) {
+      console.error(err);
+      list.innerHTML = `<p class="empty">${esc(t('collError'))}</p>`;
+    }
+    revealAll();
+  })();
+</script>
+</body>
+</html>
